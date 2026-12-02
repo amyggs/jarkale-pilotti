@@ -153,6 +153,19 @@ details.older .ver{font-size:12px;color:var(--dim);letter-spacing:.06em;text-tra
 .step:last-of-type{margin-bottom:0;}
 .step .num{flex:none;width:28px;height:28px;border-radius:6px;background:var(--y);color:var(--ink);font:800 15px/28px Manrope,system-ui,sans-serif;text-align:center;}
 .steps-note{font-size:12px;color:var(--dim);margin-top:14px;padding-top:12px;border-top:1px solid var(--bord);}
+/* Miksi Järkäle: kolme lukua, ei kortteja */
+.miksi{display:grid;gap:26px;margin-top:8px;}
+.mk{border-top:3px solid var(--y);padding-top:16px;}
+.mk .big{font:800 58px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;color:var(--text);display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
+.mk .big small{font:700 15px/1.2 Manrope,system-ui,sans-serif;letter-spacing:0;color:var(--dim);}
+.mk b{display:block;font:800 17px/1.25 Manrope,system-ui,sans-serif;margin-bottom:6px;}
+.mk span{display:block;font-size:14px;line-height:1.55;color:var(--dim);}
+@media (min-width:900px){
+  .miksi{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px;}
+  .mk .big{font-size:76px;}
+  .mk b{font-size:19px;}
+  .mk span{font-size:15px;}
+}
 /* QR-koodi: vain tietokoneella (hiiri), puhelimessa ja tabletilla kotinäyttöohjeet */
 .qr{display:none;}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
@@ -312,6 +325,17 @@ details.older summary{transition:border-color .25s;}
 <div class="stripes b top-stripes"></div>
 </div>
 
+<!-- MIKSI JÄRKÄLE -->
+<section class="section rv" id="miksi">
+  <span class="tag">Miksi Järkäle</span>
+  <h2>Kevyt kuin muistiinpanot</h2>
+  <div class="miksi">
+    <div class="mk"><div class="big">1<small>napautus</small></div><b>Nopea salilla</b><span>Treeni alkaa yhdellä napautuksella, ja sama sarja kuin viimeksi kuitataan yhdellä. Puhelin ei vie huomiota treeniltä.</span></div>
+    <div class="mk"><div class="big">0<small>käyttäjätiliä</small></div><b>Tiedot pysyvät sinulla</b><span>Ei käyttäjätiliä eikä omaa palvelinta. Tiedot ovat puhelimessasi ja halutessasi omassa Google Drivessasi.</span></div>
+    <div class="mk"><div class="big">0<small>painoehdotusta</small></div><b>Näyttää, ei neuvo</b><span>Ei painoehdotuksia eikä pisteitä. Ohjelma on sinun tai valmentajasi, ja Järkäle näyttää, mitä tapahtuu.</span></div>
+  </div>
+</section>
+
 <!-- SALITREENI -->
 <section class="section rv" id="sali">
   <span class="tag">Salitreeni</span>
@@ -466,7 +490,7 @@ function toggleTheme(){ setT(html.getAttribute('data-theme')==='dark'?'light':'d
 try{ setT(localStorage.getItem('esittely-theme')||'light'); }catch(_){}
 // Paljastus vierittäessä
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.grid,.why,.shots,.pills').forEach(g=>[...g.children].forEach((c,i)=>{ c.classList.add('st'); c.style.setProperty('--i',Math.min(i,8)); }));
+document.querySelectorAll('.miksi,.grid,.why,.shots,.pills').forEach(g=>[...g.children].forEach((c,i)=>{ c.classList.add('st'); c.style.setProperty('--i',Math.min(i,8)); }));
 const io='IntersectionObserver' in window&&!rm?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const t=e.target; t.classList.add('in'); io.unobserve(t); setTimeout(()=>t.classList.add('settled'),1600); } }),{threshold:.08,rootMargin:'0px 0px -6% 0px'}):null;
 // Yläpalkki saa varjon ja himmennyksen, kun sivua on vieritetty
 const hdr=document.querySelector('header'); const onSc=()=>hdr.classList.toggle('sc',scrollY>8); addEventListener('scroll',onSc,{passive:true}); onSc();
