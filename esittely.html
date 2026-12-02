@@ -124,9 +124,7 @@ details.older[open] summary::after{content:"−";}
 details.older .sub{margin-top:18px;}
 details.older h3{font:800 19px/1.2 Manrope,system-ui,sans-serif;margin:20px 0 4px;}
 details.older .ver{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;}
-.ai{background:var(--surf);border:1px solid var(--bord);border-left:5px solid var(--y);border-radius:12px;padding:14px 16px;}
-.ai b{font:800 16px/1 Manrope,system-ui,sans-serif;}
-.ai .price{float:right;font-size:12px;font-weight:700;color:var(--green);}
+.section p.note{margin:22px 0 0;padding-left:14px;border-left:3px solid var(--y);}
 
 /* Teemakuvat: vaakarulla */
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:6px -16px 0;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -189,7 +187,7 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   .card{padding:8px 24px;}
   #uutta .card,details.older .card{column-count:2;column-gap:40px;}
   .card .update{break-inside:avoid;}
-  .ai{max-width:720px;}
+  .section p.note{max-width:720px;}
   .m-only{display:none;}
   .shots{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;overflow:visible;margin:10px 0 0;padding:0;}
   .shots.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;max-width:1100px;}
@@ -313,6 +311,11 @@ details.older summary{transition:border-color .25s;}
     <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><b>Treeni ilman ohjelmaa</b><span>Aloita tyhjä treeni ja lisää liikkeet sitä mukaa kuin teet. Aiemmat liikkeet ja niiden tulokset ovat mukana. Tallenna treeni halutessasi ohjelmaksi.</span></div></div>
     <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div><b>Vanha treenihistoria mukaan</b><span>Tuo aiemmat treenisi Strongista tai Hevystä. Vanhat ja uudet tulokset samassa historiassa.</span></div></div>
   </div>
+  <div class="shots big">
+    <figure class="shot"><img src="kuvat/sali-tuonti.webp" alt="Ohjelman tuonnin esikatselu: kaksi treenipäivää ja liikkeet tavoitteineen" loading="lazy" width="420" height="855"><figcaption>1. Lisää ohjelma<span>Liitä ohjelma tekstinä ja tarkista tunnistetut päivät, liikkeet ja sarjat.</span></figcaption></figure>
+    <figure class="shot"><img src="kuvat/sali-treeni.webp" alt="Treeni käynnissä: viime kerran luvut valmiina ja ennätysmerkki" loading="lazy" width="420" height="855"><figcaption>2. Kirjaa treeni<span>Tallenna tekemäsi painot ja toistot. Seuraavalla kerralla ne ovat valmiina pohjalla.</span></figcaption></figure>
+    <figure class="shot"><img src="kuvat/sali-kehitys.webp" alt="Liikkeen kehitys: paras sarja, viimeksi, arvioitu 1RM ja käyrä" loading="lazy" width="420" height="855"><figcaption>3. Katso aiemmat tulokset<span>Avaa liikkeen historia ja vertaa sarjoja eri treenikerroilta.</span></figcaption></figure>
+  </div>
   <details class="older guide"><summary>Treenin käyttöohjeet</summary>
   <div class="sub">
     <p><strong>Treeniseurannan käyttöönotto:</strong> valitse aloituksessa <strong>Kirjata treenejä</strong> tai <strong>Molempia</strong>. Myöhemmin: <strong>Asetukset → Treenit, cardio ja kaudet → Saliohjelmat ja treeniseuranta</strong>.</p>
@@ -350,17 +353,6 @@ details.older summary{transition:border-color .25s;}
   </details>
 </section>
 
-<!-- KOLME VAIHETTA -->
-<section class="section rv">
-  <span class="tag">Näin pääset alkuun</span>
-  <h2>Näin kirjaat ensimmäisen treenin</h2>
-  <div class="shots big">
-    <figure class="shot"><img src="kuvat/sali-tuonti.webp" alt="Ohjelman tuonnin esikatselu: kaksi treenipäivää ja liikkeet tavoitteineen" loading="lazy" width="420" height="855"><figcaption>1. Lisää ohjelma<span>Liitä ohjelma tekstinä ja tarkista tunnistetut päivät, liikkeet ja sarjat.</span></figcaption></figure>
-    <figure class="shot"><img src="kuvat/sali-treeni.webp" alt="Treeni käynnissä: viime kerran luvut valmiina ja ennätysmerkki" loading="lazy" width="420" height="855"><figcaption>2. Kirjaa treeni<span>Tallenna tekemäsi painot ja toistot. Seuraavalla kerralla ne ovat valmiina pohjalla.</span></figcaption></figure>
-    <figure class="shot"><img src="kuvat/sali-kehitys.webp" alt="Liikkeen kehitys: paras sarja, viimeksi, arvioitu 1RM ja käyrä" loading="lazy" width="420" height="855"><figcaption>3. Katso aiemmat tulokset<span>Avaa liikkeen historia ja vertaa sarjoja eri treenikerroilta.</span></figcaption></figure>
-  </div>
-</section>
-
 <!-- OMAT SEURANNAT -->
 <section class="section rv">
   <span class="tag">Omat seurannat</span>
@@ -376,6 +368,7 @@ details.older summary{transition:border-color .25s;}
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M16.5 3c-1.7 1.2-2.5 3.6-2.5 6.5 0 1.4.9 2.5 2.5 2.5v9"/></svg> Ruokavalio</span>
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2H6.6A1.6 1.6 0 0 0 5 4.8v14.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6V7.7z"/><path d="M14.5 3.2v4.5H19M8.5 12.5h7M8.5 16h4.5"/></svg> Vapaa huomio</span>
   </div>
+  <p class="note"><strong>Havaintoja kirjauksistasi.</strong> Tallennuksen jälkeen Järkäle voi näyttää lyhyen huomion, esimerkiksi ”Uni alle tavoitteen kolme päivää putkeen.” Halutessasi tekoäly kirjoittaa yhteenvedon valitsemastasi jaksosta, vain pyynnöstäsi ja omalla API-avaimellasi (palveluntarjoaja veloittaa käytöstä).</p>
 </section>
 
 <!-- ULKOASU -->
@@ -409,14 +402,6 @@ details.older summary{transition:border-color .25s;}
     <p style="margin:0"><strong>Uusi puhelin:</strong> avaa Järkäle, yhdistä sama Google-tili, ja tiedot palaavat. Kehityskuvat palautat <strong>Palauta kuvat</strong> -toiminnolla tiedostosta, jonka tallensit aiemmin.</p>
   </div>
   </details>
-</section>
-
-<!-- YHTEENVEDOT -->
-<section class="section rv">
-  <span class="tag">Yhteenvedot</span>
-  <h2>Havaintoja omista kirjauksistasi</h2>
-  <p><strong>Päivän huomio.</strong> Tallennuksen jälkeen lyhyt havainto, esimerkiksi ”Uni alle tavoitteen kolme päivää putkeen.” Toimii ilman verkkoyhteyttä.</p>
-  <div class="ai"><b>Kirjallinen yhteenveto</b><p style="margin:6px 0 0;font-size:13px">Halutessasi tekoälyn kirjoittama yhteenveto valitsemastasi jaksosta, vain pyynnöstäsi. Vaatii oman API-avaimen; palveluntarjoaja veloittaa käytöstä.</p></div>
 </section>
 
 <!-- UUTTA -->
