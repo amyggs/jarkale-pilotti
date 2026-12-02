@@ -278,10 +278,10 @@ details.older summary{transition:border-color .25s;}
   .hero .hero-note{animation:fadeUp .9s var(--ease) both .8s;}
   /* Osiot ja niiden kortit nousevat porrastetusti näkyviin */
   html:not(.nojs) .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
-  .rv.in{opacity:1;transform:none;}
+  html:not(.nojs) .rv.in{opacity:1;transform:none;}
   html:not(.nojs) .rv .st{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease),box-shadow .35s var(--ease),border-color .35s;transition-delay:calc(var(--i,0) * 70ms + 150ms);}
-  .rv.in .st{opacity:1;transform:none;}
-  .rv.in.settled .st{transition-delay:0s;}
+  html:not(.nojs) .rv.in .st{opacity:1;transform:none;}
+  html:not(.nojs) .rv.in.settled .st{transition-delay:0s;}
   .top .demo-wrap.rv{transition-delay:.5s;}
   @media (min-width:900px){.top .demo-wrap{animation:float 7s ease-in-out infinite 1.6s;}}
 }
@@ -391,8 +391,8 @@ details.older summary{transition:border-color .25s;}
 <!-- OMAT SEURANNAT -->
 <section class="section rv">
   <span class="tag">Omat seurannat</span>
-  <h2>Valitse omat seurannat</h2>
-  <p>Ota käyttöön vain tarvitsemasi. Treenin ja painon lisäksi esimerkiksi uni, vire ja palautuminen. Valintoja voi muuttaa myöhemmin.</p>
+  <h2>Se, mitä kello ei mittaa</h2>
+  <p>Uni, askeleet ja paino ovat kellossasi jo valmiina. Järkäleeseen kirjaat sen, mitä kello ei näe: miltä treeni tuntui, mihin sattui ja mikä päivässä oli poikkeavaa. Ota käyttöön vain tarvitsemasi seurannat.</p>
   <div class="pills">
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 8.8c0 5-8.4 10.7-8.4 10.7S3.6 13.8 3.6 8.8A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 8.4 2.2z"/><path d="M6.5 12.2h2.7l1.4-2.2 2.3 4.4 1.4-2.2h3.2"/></svg> Verenpaine</span>
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.6 12 3.2 12 3.2z"/><path d="M9.3 14.4a2.8 2.8 0 0 0 2.4 2.6"/></svg> Verensokeri</span>
