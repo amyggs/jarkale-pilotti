@@ -1154,11 +1154,6 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .news-card.sv .sv-o{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
 .news-card.sv .sv-o .tr-pill{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:42px;padding:8px 14px;}
 .news-card.sv .na{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;}
-.news-card.sv .sv-th{display:flex;align-items:center;gap:12px;}
-.news-card.sv .sv-th b{display:block;font:700 14px Manrope,system-ui,sans-serif;}
-.news-card.sv .sv-th small{display:block;font:500 12px/1.35 Manrope,system-ui,sans-serif;opacity:.75;}
-.news-card.sv .sv-sw{display:flex;flex:0 0 auto;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(128,128,128,.35);}
-.news-card.sv .sv-sw i{width:12px;height:30px;}
 .news-card.sv .tr-pill.on{box-shadow:inset 0 0 0 2px currentColor;}
 .news-card .ni button{border:none;background:none;padding:4px 0;font:700 13px Manrope,system-ui,sans-serif;color:var(--text);text-decoration:underline;}
 .news-card .na{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
@@ -2571,7 +2566,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.248</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.249</span>
       </div>
     </div>
   </div>
@@ -2636,8 +2631,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.248", d:"joulukuu 2026", items:[
-    "Treenin yhteenveto: kun kaikki liikkeet tehtiin ensimmäistä kertaa (ensimmäinen treeni tai uusi ohjelmapäivä), juuri tallennetun treenin selite kertoo, että seuraavalla kerralla painot ja toistot ovat valmiina pohjalla. Hyöty näkyy vasta toisella kerralla, joten se kerrotaan etukäteen. Testi: test-gymonly.js."
+  {v:"2.18.249", d:"joulukuu 2026", items:[
+    "Kirjaa: Terveys-otsikko näkyy myös, kun seurannoista vain Lääkkeet on päällä. Ennen lääkerivi jäi Kivut-otsikon alle ja näytti kuuluvan siihen. Testi: test-polish.js.",
+    "Kysely kehittäjälle, versio 2: kolme kysymystä entisen kahdeksan sijaan. 1) Mitä olet katsonut viimeisen viikon aikana (monivalinta, vain käytössä olevat seurannat), 2) todennäköisin syy lopettaa, 3) mitä muuttaisit ensimmäisenä (vapaa teksti). Ensimmäiseen kyselyyn vastanneet saavat uuden kyselyn aikaisintaan 30 päivän päästä. Testi: test-survey.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3139,7 +3135,7 @@ function applyTrackingVisibility(){
   const hasTrainingExtras=trk("training")||trk("cardio");
   const trainHdr=document.getElementById("group-training-hdr");
   if(trainHdr) trainHdr.style.display=hasTrainingExtras?"":"none";
-  const hasHealthExtras=trk("bp")||trk("bloodSugar")||trk("migraine")||trk("menstrual");
+  const hasHealthExtras=trk("bp")||trk("bloodSugar")||trk("migraine")||trk("menstrual")||trk("medications"); // v2.18.249: myös pelkät lääkkeet (muuten lääkerivi näytti kuuluvan Kivut-ryhmään)
   const healthHdr=document.getElementById("group-health-hdr");
   if(healthHdr) healthHdr.style.display=hasHealthExtras?"":"none";
   renderReadiness(); // hoitaa oman näkyvyytensä (Vaihe 6/7)
@@ -12133,24 +12129,32 @@ function newsDismiss(){
   haptic(8); renderNewsCard(); if(S.tab==="treeni"&&GU.mode==="home") renderGym();
 }
 // v2.18.175: kysely kehittäjälle (vain käyttäjien versio). Ei palvelinta: vastaukset kootaan sähköpostiin, jonka käyttäjä lähettää itse.
-// Kysymykset mukautuvat: salikysymys vain salin käyttäjille, päiväseurantakysymys vain kehoa seuraaville. Vastaukset talteen laitteelle.
-const SURVEY_ID="v1", SURVEY_KEY="jarkale-survey-"+SURVEY_ID;
+// v2.18.249: kysely v2, kolme kysymystä (pitkässä kyselyssä vastaukset hiipuvat). Kysytään tekemistä eikä mielipidettä:
+// mitä on katsottu (vaihtoehdot vain käytössä olevista seurannoista), todennäköisin lopettamisen syy, yksi vapaa vastaus.
+// v1:n lähettäneet saavat v2:n aikaisintaan 30 päivän päästä tästä versiosta (v1 ei tallentanut lähetysaikaa).
+const SURVEY_ID="v2", SURVEY_KEY="jarkale-survey-"+SURVEY_ID, SURVEY_NONE="En mitään näistä";
 const SURVEY_QS=[
-  {id:"why",t:"Miksi käytät Järkälettä etkä muuta sovellusta tai muistiinpanoja?",o:["Viime kerran luvut valmiina","Ohjelman tuonti tekstinä","Kirjaus on nopeaa","Ei tiliä eikä maksua","Tuntemukset ja kivut samassa paikassa","Muu syy"]},
-  {id:"slow",t:"Missä kohdassa salilla menee turhaa aikaa?",o:["Treenin aloitus","Painon tai toistojen muutos","Liikkeen vaihto","Treenin lopetus","Ei missään"],when:()=>gymOn()},
-  {id:"daily",t:"Onko päivittäisestä seurannasta (uni, palautuminen, vire, kivut) ollut sinulle hyötyä?",o:["Kyllä, näen mikä vaikuttaa mihin","Kirjaan, mutta en juuri katso tuloksia","Kirjaan vain treenejä","Ei ole"],when:()=>["weight","sleep","recovery","motivation","injury"].some(k=>trk(k))},
-  {id:"themes",t:"Teemoja karsitaan. Mitkä haluat säilyttää?",themes:true},
-  {id:"extra",t:"Mikä tuntuu sovelluksessa turhalta tai sekavalta?",text:true},
-  {id:"switch",t:"Mikä saisi sinut vaihtamaan toiseen sovellukseen?",text:true},
-  {id:"pay",t:"Maksaisitko Järkäleestä?",o:["En maksaisi","1–2 € kuukaudessa","3–5 € kuukaudessa","Kertamaksun, en kuukausimaksua"]},
-  {id:"rec",t:"Kenelle suosittelisit Järkälettä?",o:["Treenikaverille, jolla on valmentaja","Kenelle tahansa salilla kävijälle","Hyvinvointia seuraavalle","En kenellekään vielä"]}
+  {id:"look",t:"Mitä olet katsonut Järkäleestä viimeisen viikon aikana?",multi:true,o:[
+    ["Viime kerran tulokset salilla",()=>gymOn()],["Ennätykset tai liikkeen kehityskäyrä",()=>gymOn()],["Painon kehitys",()=>trk("weight")],
+    ["Mitat tai kehityskuvat",()=>trk("body")||trk("photos")],["Unen, vireen tai kipujen kehitys",()=>["sleep","recovery","motivation","injury"].some(k=>trk(k))],
+    ["Lääkkeiden kirjaukset",()=>trk("medications")],[SURVEY_NONE]]},
+  {id:"quit",t:"Jos lopettaisit Järkäleen käytön, mikä olisi todennäköisin syy?",o:["Kirjaaminen unohtuu","En saa kirjauksista tarpeeksi irti","Toinen sovellus tekee jotain paremmin","Pelko tietojen katoamisesta","En usko lopettavani"]},
+  {id:"change",t:"Mitä muuttaisit ensimmäisenä?",text:true}
 ];
-function surveyState(){ try{ return {a:{},step:0,sent:false,snooze:0,...JSON.parse(localStorage.getItem(SURVEY_KEY)||"{}")}; }catch(_){ return {a:{},step:0,sent:false,snooze:0}; } }
+function surveyOpts(q){ return q.o.map(o=>Array.isArray(o)?o:[o]).filter(o=>!o[1]||o[1]()).map(o=>o[0]); }
+function surveyState(){
+  const base={a:{},step:0,sent:false,snooze:0};
+  try{
+    const raw=localStorage.getItem(SURVEY_KEY);
+    if(raw) return {...base,...JSON.parse(raw)};
+    const v1=JSON.parse(localStorage.getItem("jarkale-survey-v1")||"{}");
+    if(v1.sent){ const st={...base,snooze:Date.now()+30*864e5}; surveySave(st); return st; }
+  }catch(_){}
+  return base;
+}
 function surveySave(st){ try{ localStorage.setItem(SURVEY_KEY,JSON.stringify(st)); }catch(_){} }
 function surveyQs(){ return SURVEY_QS.filter(q=>!q.when||q.when()); }
-// v2.18.176: lisäkysymykset jo vastanneille. Lähetetyt kysymykset muistetaan (sentQs); v2.18.175:n lähettäjillä kaikki paitsi teemat.
-const SURVEY_V175=["why","slow","daily","extra","switch","rec"]; // v2.18.175:n kysymykset (lähettäjillä ei sentQs-listaa)
-function surveySentQs(st){ return st.sentQs||(st.sent?SURVEY_V175:[]); }
+function surveySentQs(st){ return st.sentQs||[]; }
 function surveyPending(st){ const sq=surveySentQs(st); return surveyQs().filter(q=>!sq.includes(q.id)); }
 function surveyUse(){
   const days=new Set(Object.keys(S.entries||{}).filter(d=>hasMeaningfulEntry(S.entries[d])));
@@ -12169,23 +12173,22 @@ function surveyCardHTML(){
   if(!surveyDue()) return "";
   const st=surveyState(), qs=surveyPending(st), n=qs.length, extra=surveySentQs(st).length>0;
   const head=(r)=>`<span class="nk">Kysely kehittäjälle${r?` · ${r}`:""}</span>`;
-  if(!st.started) return `<div class="news-card sv">${head("")}<div class="ni"><b>${extra?(n===1?"Yksi lisäkysymys":n+" lisäkysymystä"):n+" kysymystä, alle minuutti"}</b><p>${extra?"Kiitos aiemmista vastauksista! ":""}Vastauksesi ohjaavat, mitä Järkäleessä korjataan seuraavaksi. Vastaukset lähtevät vasta, kun lähetät ne itse sähköpostilla.</p></div><div class="na"><button class="tr-pill" onclick="surveySnooze()">Ei nyt</button><button class="tr-go" onclick="surveyGo(0)">Vastaa</button></div></div>`;
+  if(!st.started) return `<div class="news-card sv">${head("")}<div class="ni"><b>${extra?(n===1?"Yksi lisäkysymys":n+" lisäkysymystä"):(n===1?"Yksi kysymys":n+" kysymystä")+", alle minuutti"}</b><p>${extra?"Kiitos aiemmista vastauksista! ":""}Vastauksesi ohjaavat, mitä Järkäleessä korjataan seuraavaksi. Vastaukset lähtevät vasta, kun lähetät ne itse sähköpostilla.</p></div><div class="na"><button class="tr-pill" onclick="surveySnooze()">Ei nyt</button><button class="tr-go" onclick="surveyGo(0)">Vastaa</button></div></div>`;
   if(st.step>=n) return `<div class="news-card sv">${head("valmis")}<div class="ni"><b>Kiitos vastauksista!</b><p>Lähetä ne sähköpostilla. Näet viestin ennen lähettämistä, ja mukana on vain vastauksesi, versio ja kirjausten lukumäärät.</p></div><div class="na"><button class="tr-pill" onclick="surveyGo(0)">Muuta vastauksia</button><button class="tr-go" onclick="surveySend()">Avaa sähköposti</button></div></div>`;
   const q=qs[st.step], cur=st.a[q.id]||"";
-  const body=q.themes?`<div class="sv-o">${PALETTES.map(pl=>{ const on=cur.split(", ").includes(pl.l); return `<button class="tr-pill sv-th${on?" on":""}" aria-pressed="${on}" data-v="${esc(pl.l)}" onclick="surveyToggle('${q.id}',this.dataset.v)"><span class="sv-sw">${pl.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span><b>${on?"✓\u00a0":""}${esc(pl.l)}${curPalette()===pl.id?" · käytössä":""}</b><small>${esc(pl.d)}</small></span></button>`; }).join("")}
-      <button class="tr-pill${cur==="En välitä teemoista"?" on":""}" onclick="surveyToggle('${q.id}','En välitä teemoista')">${cur==="En välitä teemoista"?"✓\u00a0":""}En välitä teemoista</button></div>
+  const body=q.multi?`<div class="sv-o">${surveyOpts(q).map(o=>{ const on=cur.split(", ").includes(o); return `<button class="tr-pill${on?" on":""}" aria-pressed="${on}" data-v="${esc(o)}" onclick="surveyToggle('${q.id}',this.dataset.v)">${on?"✓\u00a0":""}${esc(o)}</button>`; }).join("")}</div>
       <div class="na"><button class="tr-pill" onclick="surveyAns('${q.id}','')">Ohita</button><button class="tr-go" onclick="surveyAns('${q.id}',surveyState().a['${q.id}']||'')">Seuraava</button></div>`
     :q.text?`<textarea id="sv-txt" class="g-in" rows="3" placeholder="Vapaaehtoinen" style="width:100%;margin-top:8px">${esc(cur)}</textarea>
       <div class="na"><button class="tr-pill" onclick="surveyAns('${q.id}','')">Ohita</button><button class="tr-go" onclick="surveyAns('${q.id}',document.getElementById('sv-txt').value)">Seuraava</button></div>`
     :`<div class="sv-o">${q.o.map(o=>`<button class="tr-pill${cur===o?" on":""}" data-v="${esc(o)}" onclick="surveyAns('${q.id}',this.dataset.v)">${esc(o)}</button>`).join("")}</div>
       <div class="na"><button class="tr-pill" onclick="surveyAns('${q.id}','')">Ohita</button></div>`;
-  return `<div class="news-card sv">${head(`${st.step+1}/${n}`)}<div class="ni"><b>${esc(q.t)}</b></div>${body}</div>`;
+  return `<div class="news-card sv">${head(`${st.step+1}/${n}`)}<div class="ni"><b>${esc(q.t)}</b>${q.multi?"<p>Voit valita useita.</p>":""}</div>${body}</div>`;
 }
 function surveyRender(){ renderNewsCard(); if(S.tab==="treeni"&&GU.mode==="home") renderGym(); }
 function surveyGo(step){ const st=surveyState(); st.started=true; st.step=step; surveySave(st); haptic(8); surveyRender(); }
 function surveyAns(id,v){ const st=surveyState(); v=(v||"").trim(); if(v) st.a[id]=v; else delete st.a[id]; st.step++; surveySave(st); haptic(8); surveyRender(); }
 function surveyToggle(id,v){ const st=surveyState(); let a=(st.a[id]||"").split(", ").filter(Boolean);
-  if(v==="En välitä teemoista") a=a.includes(v)?[]:[v]; else { a=a.filter(x=>x!=="En välitä teemoista"); a=a.includes(v)?a.filter(x=>x!==v):[...a,v]; }
+  if(v===SURVEY_NONE) a=a.includes(v)?[]:[v]; else { a=a.filter(x=>x!==SURVEY_NONE); a=a.includes(v)?a.filter(x=>x!==v):[...a,v]; }
   if(a.length) st.a[id]=a.join(", "); else delete st.a[id]; surveySave(st); haptic(6); surveyRender(); }
 function surveySnooze(){ const st=surveyState(); st.snooze=Date.now()+7*864e5; surveySave(st); haptic(8); surveyRender(); }
 function surveyBody(){
@@ -12196,7 +12199,7 @@ function surveyBody(){
 }
 function surveySend(){
   const st=surveyState(), body=surveyBody(), extra=surveySentQs(st).length>0;
-  st.sentQs=[...new Set([...surveySentQs(st),...surveyPending(st).map(q=>q.id)])]; st.sent=true; st.started=false; st.step=0; surveySave(st);
+  st.sentQs=[...new Set([...surveySentQs(st),...surveyPending(st).map(q=>q.id)])]; st.sent=true; st.sentAt=Date.now(); st.started=false; st.step=0; surveySave(st); // sentAt: seuraavan kyselyn tauko lasketaan tästä
   location.href="mailto:"+FEEDBACK_TO+"?subject="+encodeURIComponent("Järkäle-kysely "+SURVEY_ID+(extra?" (lisäkysymys)":""))+"&body="+encodeURIComponent(body);
   setTimeout(surveyRender,300);
 }
