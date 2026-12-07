@@ -926,13 +926,15 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .hist-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -2px 0;padding:2px;}
 .hist-f::-webkit-scrollbar{display:none;}
 .hist-f .chip{flex-shrink:0;white-space:nowrap;min-height:40px;}
-.hist-m{font:600 12px Manrope,system-ui,sans-serif;color:var(--dim);margin:14px 2px 6px;}
+.hist-card{margin-top:8px;} .hist-card .tr-grp{padding-top:14px;} /* v2.18.256: kuukaudet avattavina riveinä samassa kortissa (ent. .hist-m erilliset otsikot) */
 .tr-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--surf2);width:100%;text-align:left;background:transparent;border-left:none;border-right:none;border-bottom:none;font:inherit;color:inherit;}
 .tr-row:first-child{border-top:none;}
 .tr-row .t{flex:1;min-width:0;}
 .tr-row .n{font:700 15px Manrope,system-ui,sans-serif;color:var(--text);}
 .tr-row .s{font:500 13px Manrope,system-ui,sans-serif;color:var(--dim);margin-top:2px;}
 .tr-row .chev{color:var(--dim);font-size:20px;}
+.stg-t{font-weight:700;font-size:16px;} .stg-t .stg-st{display:block;font-weight:500;font-size:13px;opacity:.72;margin-top:1px;}
+.stg-chev{flex:none;margin-left:8px;color:var(--dim);font-size:20px;line-height:1;display:inline-block;transition:transform .15s;} .stg-chev.open{transform:rotate(90deg);}
 .tr-row .n.tr-more{font:700 14px Manrope,system-ui,sans-serif;color:var(--dim);text-decoration:underline;text-underline-offset:3px;}
 .g-trend{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 16px Manrope,system-ui,sans-serif;flex-shrink:0;background:var(--surf2);color:var(--dim);}
 .g-trend.up{background:var(--hi,var(--seg-on));color:var(--hi-ink,var(--on-accent));}
@@ -2571,7 +2573,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.254</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.256</span>
       </div>
     </div>
   </div>
@@ -2636,9 +2638,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.254", d:"joulukuu 2026", items:[
-    "Treeni-sivun luettavuus: osioiden otsikot (Valitse treenipäivä, Tehdyt treenit, Liikkeiden tulokset ja kehitys) 17 px lihavina tekstin värillä. Ennen ne olivat 12 px himmeitä, näkymän pienintä tekstiä ja samannäköisiä kuin kuukausiotsikot, joten osion vaihtumista ei erottanut. Ryhmäotsikot (Rinta, 12 treeniä) kevyemmiksi kuin osion otsikot, Näytä lisää linkkinä eikä rivinä. Avattavien laatikoiden nuoli on sama › kuin muualla ja kääntyy alas, kun laatikko on auki (ennen ▸/▾ piirtyi varafontilla isona kolmiona).",
-    "Kuusnelonen: Tehdyt treenit -otsikko samalla fontilla kuin muut otsikot (teeman yleinen fonttisääntö osui otsikon sisäelementtiin). Fosforissa osion otsikko 14 px, koska teema käyttää suuraakkosia ja leveää välistystä."
+  {v:"2.18.256", d:"joulukuu 2026", items:[
+    "Tehdyt treenit yhtenä korttina: ylimpänä viisi viimeisintä treeniä (kattaa 3–4 päivän jaon kierroksen), sen alla kuukaudet avattavina riveinä (Marraskuu 2026 · 14 treeniä), jotka avautuvat paikalleen. Ennen jokainen kuukausi oli oma korttinsa ja vanhempiin pääsi Näytä lisää -napilla, joten lista kasvoi koko ajan. Viimeisimmän treenin avaus ei vaadi lisänapautusta. Treenisuodattimella (esim. Jalat) kuukaudet ovat valmiiksi auki. Testit: test-histfilter.js (uudistettu), test-exmeta.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -2849,7 +2850,7 @@ function renderCardioZoneSettings() {
   // v2.18.246: ikä ja maksimisyke annetaan kohdassa Omat tiedot; täällä näkyy, mistä raja lasketaan
   const pf=S.settings.profile||{};
   let h = `<div id="hr-src" style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim);margin-bottom:14px"><span>${maxHR?`Maksimisyke <b style="color:var(--text)">${maxHR}</b> ${pf.maxHR?"(oma arvo)":`(220 − ${pf.age})`}`:"Maksimisykettä ei ole annettu."}</span><button class="own-lnk" onclick="openOwnInfo()">Omat tiedot</button></div>`;
-  h += `<div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px">Vyöhykkeiden rajat (bpm)</div>`;
+  h += `<div class="lbl-small" style="margin-bottom:10px">Vyöhykkeiden rajat (bpm)</div>`;
   if(!maxHR && !zones) {
     h += `<div style="font-size:13px;color:var(--dim)">Anna ikä tai maksimisyke kohdassa Omat tiedot, niin rajat lasketaan automaattisesti.</div>`;
   } else {
@@ -6736,12 +6737,14 @@ function renderTheme(){
 let CTYPE_FORM={show:false,editing:null,value:""};
 let SETTINGS_TOGGLES={meds:false,training:false,technical:false,data:false,lisaseuranta:false,goals:false,tracking:false,changelog:false,appearance:false,profile:false};
 
+// v2.18.255: otsikko lihavana, tila (esim. "Drive ei käytössä") himmeänä perässä; ennen kaikki samalla 400-painolla ja sisäotsikot lihavampia kuin pääotsikko
+function stgTitle(lbl){ const i=lbl.indexOf(" · "); return i<0?lbl:`${lbl.slice(0,i)}<span class="stg-st">${lbl.slice(i+3)}</span>`; }
 function renderSettingsToggle(key, lbl, icon){
   const open = SETTINGS_TOGGLES[key];
   const el = document.getElementById("stgl-"+key);
   if(!el) return;
-  el.innerHTML=`<button onclick="SETTINGS_TOGGLES['${key}']=!SETTINGS_TOGGLES['${key}'];renderAsetukset()" style="width:100%;min-height:52px;border-radius:12px;border:1.5px solid ${open?"var(--orange)":"var(--bord)"};background:${open?"rgba(249,115,22,.06)":"transparent"};color:${open?"var(--orange)":"var(--text)"};font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;cursor:pointer;margin-bottom:0">
-    <span class="ttl-ico" style="flex:1;min-width:0;text-align:left">${ICONS[icon]?ico(icon,18):icon}${lbl}</span><span style="font-size:13px;color:var(--dim);flex:none;margin-left:8px">${open?"▴":"▾"}</span>
+  el.innerHTML=`<button onclick="SETTINGS_TOGGLES['${key}']=!SETTINGS_TOGGLES['${key}'];renderAsetukset()" aria-label="${esc(lbl)}" aria-expanded="${open}" style="width:100%;min-height:52px;border-radius:12px;border:1.5px solid ${open?"var(--orange)":"var(--bord)"};background:${open?"rgba(249,115,22,.06)":"transparent"};color:${open?"var(--orange)":"var(--text)"};font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;cursor:pointer;margin-bottom:0">
+    <span class="ttl-ico stg-t" style="flex:1;min-width:0;text-align:left">${ICONS[icon]?ico(icon,18):icon}<span>${stgTitle(lbl)}</span></span><span class="stg-chev${open?" open":""}" aria-hidden="true">›</span>
   </button>`;
   const contentEl = document.getElementById("stgl-content-"+key);
   if(contentEl) contentEl.style.display = open ? "block" : "none";
@@ -7086,7 +7089,8 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"7.12.2026", items:[
-    "Treeni-sivulla osioiden otsikot ovat isompia, joten Tehdyt treenit ja Liikkeiden tulokset erottuvat listoista selvemmin.",
+    "Tehdyt treenit on nyt yksi lista: viisi viimeisintä ylimpänä ja vanhemmat kuukausittain avattavina riveinä.",
+    "Treeni-sivulla osioiden otsikot ovat isompia, joten Tehdyt treenit ja Liikkeiden tulokset erottuvat listoista selvemmin. Asetuksissa osioiden otsikot ovat lihavia ja tila (esim. Drive ei käytössä) näkyy otsikon alla.",
     "Mitoissa FFMI ja FMI on nimetty selvemmin: Lihasmassa (FFMI) ja Rasvamassa (FMI). Kohdassa Mistä luvut tulevat? on nyt myös FMI:n yleiset viiterajat.",
     "Mitoissa taulukon muutos kertoo nyt muutoksen edelliseen mittaukseen yksikön kanssa, esimerkiksi +3,5 cm (ennen ensimmäiseen mittaukseen ja ilman yksikköä). Muutos alusta näkyy Kokonaiskuvassa.",
     "Mitoissa kehityskuvat ovat mittausten alla, joten Lisää mittaus ja uusimmat mitat ovat ylimpänä.",
@@ -9329,7 +9333,7 @@ const GYM_KEY="jarkale-gym";
 let G={v:1,programs:[],sessions:[],activeId:null,curProgramId:null,exMeta:{},timer:{dur:120,endsAt:null,pausedLeft:null,notified:null}};
 let LOG_STALE=false; // v2.18.5: sali muutti Kirjaa-lomaketta toisessa välilehdessä → piirretään palatessa
 let G_FLASH=new Set(); // v2.18.5: renderöinnissä kerran animoitavat kohteet
-const GU={goalEdit:null,pinEdit:{},editPast:null,exAll:false,mode:"home",progId:null,sessionId:null,exKey:null,menu:null,rename:null,note:{},prevNote:{},expanded:{},finishing:false,updateTpl:false,openEx:null,showArchived:false,newOpen:false,prShown:{},prMsg:{},importText:null,importPreview:null,histN:8,histF:null,exSearch:""};
+const GU={goalEdit:null,pinEdit:{},editPast:null,exAll:false,mode:"home",progId:null,sessionId:null,exKey:null,menu:null,rename:null,note:{},prevNote:{},expanded:{},finishing:false,updateTpl:false,openEx:null,showArchived:false,newOpen:false,prShown:{},prMsg:{},importText:null,importPreview:null,histMon:{},histF:null,exSearch:""};
 function gymOn(){ return !!(S.settings.gym&&S.settings.gym.enabled); }
 function gymCfg(){ return {enabled:false,wakeLock:true,sound:true,soundLevel:"normal",vibrate:true,autoRest:false,kgStep:1.25,effort:"",...(S.settings.gym||{})}; }
 function gymLoad(){
@@ -10808,23 +10812,31 @@ function gymHomeHTML(){
 // v2.18.235: Tehdyt treenit suodatettavaksi (ChatGPT-määrittelyn kriteeri "löydän tietyn treenin päivämäärä- ja treenisuodattimilla").
 // Sirut treenin nimistä (viimeksi tehty ensin, vain jos nimiä on vähintään kaksi) + kuukausiotsikot. Valinta vain istunnon ajan (GU.histF).
 function gHistNames(hist){ const seen=new Set(), out=[]; hist.forEach(s=>{ const n=s.dayName||"Treeni"; if(!seen.has(n)){ seen.add(n); out.push(n); } }); return out; }
-function gHistFilter(n){ GU.histF=GU.histF===n?null:n; GU.histN=8; haptic(10); renderGym(); }
+function gHistFilter(n){ GU.histF=GU.histF===n?null:n; GU.histMon={}; haptic(10); renderGym(); }
 function gHistListHTML(hist){
   hist=hist.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.startedAt-a.startedAt); // päivän mukaan, ettei kuukausi toistu (päivä voi olla siirretty)
   const names=gHistNames(hist); if(GU.histF!=null&&!names.includes(GU.histF)) GU.histF=null;
   let h="";
   if(names.length>=2) h+=`<div class="hist-f" role="group" aria-label="Suodata treenin mukaan"><button class="chip${GU.histF==null?" on":""}" aria-pressed="${GU.histF==null}" onclick="gHistFilter(null)">Kaikki</button>${names.map(n=>`<button class="chip${GU.histF===n?" on":""}" aria-pressed="${GU.histF===n}" onclick='gHistFilter(${esc(JSON.stringify(n))})'>${esc(n)}</button>`).join("")}</div>`;
   const list=GU.histF==null?hist:hist.filter(s=>(s.dayName||"Treeni")===GU.histF);
-  const cnt={}; list.forEach(s=>{ const k=s.date.slice(0,7); cnt[k]=(cnt[k]||0)+1; });
-  let cur=null;
-  list.slice(0,GU.histN).forEach(s=>{ const k=s.date.slice(0,7);
-    if(k!==cur){ if(cur) h+=`</div>`; cur=k; h+=`<div class="hist-m">${MTHS_L[+k.slice(5)-1]} ${k.slice(0,4)} · ${cnt[k]}</div><div class="tr-list">`; }
-    const st=sessionStats(s);
-    h+=`<button class="tr-row tr-btn" onclick="openSession('${s.id}')"><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${gDay(s.date)} · ${st.done<st.exN?`${st.done}/${st.exN}`:st.done} liikettä · ${st.sets} sarjaa${s.endedAt-s.startedAt>60000&&s.endedAt-s.startedAt<6*3600000?` · ${durTxt(s.endedAt-s.startedAt)}`:""}</div></div><span class="chev">›</span></button>`; });
-  if(list.length>GU.histN) h+=`<button class="tr-row tr-btn" onclick="GU.histN+=20;renderGym()"><div class="t"><div class="n tr-more">Näytä lisää (${list.length-GU.histN})</div></div></button>`;
-  if(cur) h+=`</div>`;
-  return h;
+  const row=(s,sub)=>{ const st=sessionStats(s);
+    return `<button class="tr-row tr-btn${sub?" tr-sub":""}" onclick="openSession('${s.id}')"><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${gDay(s.date)} · ${st.done<st.exN?`${st.done}/${st.exN}`:st.done} liikettä · ${st.sets} sarjaa${s.endedAt-s.startedAt>60000&&s.endedAt-s.startedAt<6*3600000?` · ${durTxt(s.endedAt-s.startedAt)}`:""}</div></div><span class="chev">›</span></button>`; };
+  // v2.18.256: yksi kortti. Ylimpänä viisi viimeisintä (kattaa 3–4 päivän jaon kierroksen), sen alla kaikki kuukaudet avattavina riveinä
+  // (myös viisi viimeisintä kuukautensa alla: ylin ryhmä on pikakatsaus, kuukaudet arkisto). Suodatettuna kuukaudet ovat valmiiksi auki.
+  // Ennen kuukaudet olivat erillisinä kortteina ja vanhempiin pääsi Näytä lisää -napilla, jolloin lista kasvoi koko ajan.
+  const filt=GU.histF!=null, recent=filt?[]:list.slice(0,HIST_RECENT);
+  h+=`<div class="tr-list hist-card">`+recent.map(s=>row(s,false)).join("");
+  if(filt||list.length>HIST_RECENT){
+    const by=[]; list.forEach(s=>{ const k=s.date.slice(0,7); const g=by[by.length-1]; if(g&&g.k===k) g.s.push(s); else by.push({k,s:[s]}); });
+    if(!filt) h+=`<div class="tr-grp">Kuukausittain</div>`;
+    by.forEach(g=>{ const open=filt?GU.histMon[g.k]!==false:!!GU.histMon[g.k];
+      h+=`<button class="tr-row tr-btn hist-m" aria-expanded="${open}" onclick="gHistMon('${g.k}',${!open})"><div class="t"><div class="n">${MTHS_L[+g.k.slice(5)-1]} ${g.k.slice(0,4)}</div><div class="s">${g.s.length} ${g.s.length===1?"treeni":"treeniä"}</div></div><span class="chev${open?" open":""}">›</span></button>`;
+      if(open) h+=g.s.map(s=>row(s,true)).join(""); });
+  }
+  return h+`</div>`;
 }
+const HIST_RECENT=5;
+function gHistMon(k,open){ GU.histMon[k]=open; haptic(10); renderGym(); }
 function exerciseIndex(){
   const m={};
   G.sessions.filter(s=>s.endedAt).forEach(s=>s.exercises.forEach(e=>{ if(!doneSets(e).length) return; const o=m[e.key]||(m[e.key]={key:e.key,name:e.name,n:0,last:""}); o.n++; if(s.date>=o.last){ o.last=s.date; o.name=e.name; } }));
