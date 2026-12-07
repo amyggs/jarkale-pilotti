@@ -2416,7 +2416,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div id="backup-reminder" style="display:none;margin-bottom:10px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);border-radius:12px;padding:7px 12px;align-items:center;justify-content:space-between;cursor:pointer" onclick="goBackup()">
         <div style="display:flex;align-items:center;gap:7px;min-width:0">
-          <span style="color:var(--yellow);font-size:13px;font-weight:600;white-space:nowrap"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h12.3l2.7 2.7v11.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M8 4.5v4h7v-4M7.8 20v-5.5h8.4V20"/></svg> Tee varmuuskopio</span>
+          <span style="color:var(--yellow);font-size:13px;font-weight:600;white-space:nowrap"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h12.3l2.7 2.7v11.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M8 4.5v4h7v-4M7.8 20v-5.5h8.4V20"/></svg> <span id="backup-act">Tee varmuuskopio</span></span>
           <span id="backup-days-text" style="color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
         </div>
         <button onclick="event.stopPropagation();document.getElementById('backup-reminder').style.display='none'" aria-label="Sulje muistutus" style="background:none;border:none;color:var(--dim);font-size:15px;line-height:1;padding:2px 6px;cursor:pointer">×</button>
@@ -2568,7 +2568,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.250</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.251</span>
       </div>
     </div>
   </div>
@@ -2633,9 +2633,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.250", d:"joulukuu 2026", items:[
-    "Palautuminen ja vire: asteikko on suhteessa omaan tavalliseen päivään, ja se näkyy nappien alla, kun arvoa ei ole valittu (1 huonompi · 3 tavallinen · 5 parempi). Valitun arvon selite kertoo saman suhteessa tavalliseen (esim. hieman tavallista raskaampi). i-napin selitys päivitetty: 3 = tavallinen päivä, 2 = hieman tavallista raskaampi, esimerkiksi kovan treenin tai huonon yön jälkeen. Ennen asteikko oli vain i-napin takana, ja arvot jäivät käytännössä 3:een ja 4:ään. Vanhat arvot pysyvät vertailukelpoisina, koska 3 tarkoittaa edelleen tavallista.",
-    "Uuden käyttäjän oletusseurannoista poistettu Yleinen vire. Se kulki käytännössä samaa linjaa palautumisen kanssa, ja yksi päivittäinen napautus vähemmän. Vire on edelleen valittavissa asetuksista, eikä nykyisten käyttäjien valintoihin kosketa. Testit: test-polish.js, test-r1.js."
+  {v:"2.18.251", d:"joulukuu 2026", items:[
+    "Varmuuskopiomuistutus: kun Google Drive ei ole käytössä, muistutuksessa lukee Yhdistä Google Drive eikä Tee varmuuskopio. Ennen varmuuskopiotiedoston kerran ladannut ei nähnyt Drive-ehdotusta enää koskaan, vaan sai vain viikoittaisen muistutuksen tehdä uusi tiedosto. Tiedosto vanhenee heti, Drive päivittyy itsestään. Testi: test-backup.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -4134,7 +4133,7 @@ function renderLog() {
     showBk=bn!==null;
     const bkEl=document.getElementById("backup-reminder");
     bkEl.style.display=showBk?"flex":"none";
-    if(showBk) document.getElementById("backup-days-text").textContent=bn;
+    if(showBk){ document.getElementById("backup-days-text").textContent=bn; const a=document.getElementById("backup-act"); if(a) a.textContent=backupActTxt(); }
   } else {
     document.getElementById("backup-reminder").style.display="none";
   }
@@ -12295,6 +12294,9 @@ function renderFirstBackup(){
   if(wr){ wr.innerHTML=w; wr.style.display=w?"block":"none"; }
   el.innerHTML=h; el.style.display=h?"block":"none";
 }
+// v2.18.251: ilman Drivea muistutus ohjaa Driveen. Ennen tiedoston kerran ladannut ei nähnyt Drive-korttia enää koskaan,
+// vaan sai vain viikoittaisen "Tee varmuuskopio" -muistutuksen (tiedosto vanhenee heti, Drive päivittyy itsestään).
+function backupActTxt(){ return SYNC_AVAILABLE&&!syncState().enabled?"Yhdistä Google Drive":"Tee varmuuskopio"; }
 function backupNudge(){
   if(localStorage.getItem("seuranta-setup-done")!=="1") return null;
   if(firstBackupDue()) return null;
@@ -12322,7 +12324,7 @@ function gSafetyHTML(){
 function goBackup(){ openSettingsSection("data"); }
 function gBackupNudgeHTML(){
   const t=backupNudge(); if(t===null||GU.bkHide) return "";
-  return `<div class="bk-nudge" role="button" tabindex="0" onclick="goBackup()"><span class="bk-t"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h12.3l2.7 2.7v11.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M8 4.5v4h7v-4M7.8 20v-5.5h8.4V20"/></svg> Tee varmuuskopio</span><span class="bk-d">${t}</span>
+  return `<div class="bk-nudge" role="button" tabindex="0" onclick="goBackup()"><span class="bk-t"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h12.3l2.7 2.7v11.8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/><path d="M8 4.5v4h7v-4M7.8 20v-5.5h8.4V20"/></svg> ${backupActTxt()}</span><span class="bk-d">${t}</span>
     <button onclick="event.stopPropagation();GU.bkHide=true;renderGym()" aria-label="Sulje muistutus">×</button></div>`;
 }
 function syncOnStart(){ renderSyncUI(); try{ renderNewsCard(); }catch(_){} if(SYNC_AVAILABLE&&syncState().enabled){ loadGis().catch(()=>{}); if(syncTokenValid()) syncNow({silent:true}); } }
