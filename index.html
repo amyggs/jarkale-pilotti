@@ -2568,7 +2568,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.252</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.253</span>
       </div>
     </div>
   </div>
@@ -2633,9 +2633,10 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.252", d:"joulukuu 2026", items:[
-    "Mitat: Kaikki mittaukset -taulukon muutos on nyt edelliseen mittaukseen (sarake Edellisestä). Ennen sarake Muutos vertasi ensimmäiseen mittaukseen, mikä ei näkynyt otsikosta. Muutos alkuun näkyy edelleen Kokonaiskuvassa. Muutoksessa on nyt myös yksikkö (+3,5 cm, +1,2 %).",
-    "Mitat: kehityskuvat mittausten alla eikä ylimpänä, jolloin + Lisää mittaus ja juuri kirjatut mitat ovat ensimmäisenä. Pelkkiä kuvia seuraavalle ei näytetä tyhjää mittaustilaa kuvien yläpuolella. Testit: test-photos.js, test-r1.js."
+  {v:"2.18.253", d:"joulukuu 2026", items:[
+    "Mitat: FFMI ja FMI selitteillä, koska pelkät lyhenteet menivät sekaisin (FFMI 23 luettiin FMI:ksi). Kokonaiskuvassa Lihasmassa (FFMI), taulukossa lasketut omiin ryhmiinsä: Rasvaprosentti, Lihasmassa (FFMI), Rasvamassa (FMI) ja Paino (rivi Lähin punnitus).",
+    "Mitat, Mistä luvut tulevat?: FMI:lle oma kappale ja yleiset viiterajat (DXA-väestötutkimus, Kelly ym. 2009) sukupuolen mukaan sekä varaus, että Navy-arviosta laskettu FMI näyttää lihaksikkaalla usein todellista korkeampaa. FFMI määritelty tarkemmin: rasvaton massa sisältää myös luut, veden ja elimet. Lomakkeen ohjeessa Navy-metodi → Navy-kaava kuten muualla.",
+    "Poistettu käyttämättömät rasvaprosentin, FFMI:n ja FMI:n luokitusfunktiot (luokkamerkki poistettiin v2.18.218; FMI-funktion naisten rajat eivät vastanneet tutkimusta)."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -2748,38 +2749,6 @@ function calcFMI(weight, bf, heightCm){
   const fmi=fatMass/(hM*hM);
   return {fmi:+fmi.toFixed(1), fatMassKg:+fatMass.toFixed(1)};
 }
-function fmiCategory(fmi, gender){
-  // Karkeat viitteelliset rajat (Kelly et al. -tyyppinen FMI-luokittelu), sukupuolittain
-  const g=gender||S.settings.gender;
-  if(g!=='male'&&g!=='female'||fmi==null) return null;
-  if(g==='female'){
-    if(fmi<3) return {lbl:"Matala",col:"var(--blue)"};
-    if(fmi<9) return {lbl:"Tavanomainen",col:"var(--text)"};
-    if(fmi<13) return {lbl:"Koholla",col:"var(--yellow)"};
-    return {lbl:"Korkea",col:"var(--red)"};
-  } else {
-    if(fmi<3) return {lbl:"Matala",col:"var(--blue)"};
-    if(fmi<6) return {lbl:"Tavanomainen",col:"var(--text)"};
-    if(fmi<9) return {lbl:"Koholla",col:"var(--yellow)"};
-    return {lbl:"Korkea",col:"var(--red)"};
-  }
-}
-function ffmiCategory(norm, gender){
-  const g=gender||S.settings.gender;
-  if(g!=='male'&&g!=='female') return null;
-  if(g==='female'){
-    if(norm<15) return {lbl:"Matala",col:"var(--blue)"};
-    if(norm<18) return {lbl:"Keskitaso",col:"var(--yellow)"};
-    if(norm<21) return {lbl:"Korkea",col:"var(--green)"};
-    return {lbl:"Erittäin korkea",col:"var(--green)"};
-  } else {
-    if(norm<18) return {lbl:"Matala",col:"var(--blue)"};
-    if(norm<20) return {lbl:"Keskitaso",col:"var(--yellow)"};
-    if(norm<23) return {lbl:"Korkea",col:"var(--green)"};
-    if(norm<25) return {lbl:"Erittäin korkea",col:"var(--green)"};
-    return {lbl:"Poikkeuksellinen",col:"var(--green)"};
-  }
-}
 function calcNavyBF(wn, neck, height, hips, gender){
   // Hodgdon & Beckett (1984) tiheys-kaava — cm-natiivi
   // Miehillä: D = 1.0324 - 0.19077×log10(vyötärö−kaula) + 0.15456×log10(pituus)
@@ -2830,22 +2799,6 @@ function calcJPBodyFat(sf, gender, age){
   }catch(_){ return null; }
 }
 
-function bfCategory(bf, gender){
-  const g = gender||S.settings.gender||'male';
-  if(g==='female'){
-    if(bf<14) return {lbl:"Hyvin matala",col:"var(--blue)"};
-    if(bf<21) return {lbl:"Matala",col:"var(--green)"};
-    if(bf<25) return {lbl:"Melko matala",col:"var(--green)"};
-    if(bf<32) return {lbl:"Keskitaso",col:"var(--yellow)"};
-    return {lbl:"Korkea",col:"var(--red)"};
-  } else {
-    if(bf<6)  return {lbl:"Hyvin matala",col:"var(--blue)"};
-    if(bf<14) return {lbl:"Matala",col:"var(--green)"};
-    if(bf<18) return {lbl:"Melko matala",col:"var(--green)"};
-    if(bf<25) return {lbl:"Keskitaso",col:"var(--yellow)"};
-    return {lbl:"Korkea",col:"var(--red)"};
-  }
-}
 
 
 
@@ -6380,11 +6333,11 @@ function renderMeasurementsInner(){
 
     // 2) Kokonaiskuva
     const kpis=[
-      {l:"Vyötärö napa", u:" cm", dir:-1, get:(m)=>m.wn, cat:null},
-      {l:"Rasvaprosentti · Navy", u:" %", dir:-1, get:(m,d)=>d.navy, cat:v=>bfCategory(v)},
-      {l:"Rasvaprosentti · ihopoimu", u:" %", dir:-1, get:(m,d)=>d.jp, cat:v=>bfCategory(v)},
-      {l:"FFMI · Navy", u:"", dir:1, get:(m,d)=>d.ffmi, cat:v=>ffmiCategory(v)},
-      {l:"FFMI · ihopoimu", u:"", dir:1, get:(m,d)=>d.ffmiJP, cat:v=>ffmiCategory(v)},
+      {l:"Vyötärö napa", u:" cm", dir:-1, get:(m)=>m.wn},
+      {l:"Rasvaprosentti · Navy", u:" %", dir:-1, get:(m,d)=>d.navy},
+      {l:"Rasvaprosentti · ihopoimu", u:" %", dir:-1, get:(m,d)=>d.jp},
+      {l:"Lihasmassa (FFMI) · Navy", u:"", dir:1, get:(m,d)=>d.ffmi},
+      {l:"Lihasmassa (FFMI) · ihopoimu", u:"", dir:1, get:(m,d)=>d.ffmiJP},
     ];
     let rows="";
     kpis.forEach(k=>{
@@ -6415,9 +6368,11 @@ function renderMeasurementsInner(){
       ${window._measInfoOpen?`<div class="mo-info">
         <p><b>Navy-rasvaprosentti</b> lasketaan vyötäröstä, kaulasta${S.settings.gender==="female"?", lantiosta":""} ja pituudesta. Karkea arvio, ei huomioi lihasmassaa.</p>
         <p><b>Ihopoimu (Jackson-Pollock 3-kohta)</b> on erillinen, rinnakkainen arvio. Tulos riippuu eniten siitä, osuuko poimu joka kerta samaan kohtaan.</p>
-        <p><b>FFMI</b> on rasvaton massa suhteessa pituuteen (normalisoitu 180 cm:iin). Laskettu painosta (±3 pv mittauksesta) ja Navy-rasvaprosentista, ja jos ihopoimut on mitattu, erikseen myös ihopoimuarviosta. Rasvaprosenttiarviot voivat erota selvästi: lihaksikkaalla Navy-kaava arvioi rasvaprosentin usein korkeammaksi, koska vyötärönympärys kasvaa myös lihaksista. <b>FMI</b> on sama rasvamassasta (Navy).</p>
+        <p><b>Lihasmassa (FFMI)</b> on rasvattoman massan indeksi: paino ilman rasvaa jaettuna pituuden neliöllä ja normalisoitu 180 cm:iin. Rasvattomaan massaan kuuluvat lihasten lisäksi luut, vesi ja elimet, mutta sen muutokset johtuvat käytännössä lihaksista. Laskettu painosta (±3 pv mittauksesta) ja Navy-rasvaprosentista, ja jos ihopoimut on mitattu, erikseen myös ihopoimuarviosta. Rasvaprosenttiarviot voivat erota selvästi: lihaksikkaalla Navy-kaava arvioi rasvaprosentin usein korkeammaksi, koska vyötärönympärys kasvaa myös lihaksista.</p>
+        <p><b>Rasvamassa (FMI)</b> on rasvan määrä kiloina jaettuna pituuden neliöllä (Navy-arviosta). Toisin kuin rasvaprosentti, se ei muutu sen mukaan, kasvaako lihasmassa.</p>
         <p>Muutoksen etumerkki kertoo suunnan (+ kasvanut, − pienentynyt). Seuraa ennen kaikkea omaa suuntaasi samalla mittaustavalla: arviot voivat heittää 3–4 prosenttiyksikköä, mutta toistuva virhe on yleensä samaan suuntaan.</p>
-        <p><b>Yleiset viiterajat rasvaprosentille</b> (karkeita, mittaustapa vaikuttaa enemmän kuin raja): ${S.settings.gender==="female"?"naisilla alle 21 % matala, 21–25 % melko matala, 25–32 % keskitaso ja yli 32 % korkea":"miehillä alle 14 % matala, 14–18 % melko matala, 18–25 % keskitaso ja yli 25 % korkea"}. Elimistölle välttämätön rasva on ${S.settings.gender==="female"?"noin 10–13 %":"noin 2–5 %"}. FFMI:lle ei ole tutkimukseen perustuvia luokkia.</p>
+        <p><b>Yleiset viiterajat rasvaprosentille</b> (karkeita, mittaustapa vaikuttaa enemmän kuin raja): ${S.settings.gender==="female"?"naisilla alle 21 % matala, 21–25 % melko matala, 25–32 % keskitaso ja yli 32 % korkea":"miehillä alle 14 % matala, 14–18 % melko matala, 18–25 % keskitaso ja yli 25 % korkea"}. Elimistölle välttämätön rasva on ${S.settings.gender==="female"?"noin 10–13 %":"noin 2–5 %"}. </p>
+        <p><b>Yleiset viiterajat FMI:lle</b> (DXA-mittauksiin perustuva väestötutkimus): ${S.settings.gender==="female"?"naisilla 5–9 tavanomainen, 9–13 koholla ja yli 13 korkea":"miehillä 3–6 tavanomainen, 6–9 koholla ja yli 9 korkea"}. Tässä FMI lasketaan Navy-arviosta, joten lihaksikkaalla se näyttää usein todellista korkeampaa. FFMI:lle ei ole tutkimukseen perustuvia luokkia.</p>
       </div>`:""}
     </div>`;
 
@@ -6434,14 +6389,11 @@ function renderMeasurementsInner(){
     const grp=(t,body)=>body?`<tr class="mo-grp"><th scope="rowgroup">${t}</th><td colspan="${cols.length+1}"></td></tr>${body}`:"";
     const circ=MEAS_FIELDS.map(f=>mkRow(f.l,all.map(m=>m[f.k]??null),MEAS_LIMB_KEYS.includes(f.k)?1:(["neck","chest"].includes(f.k)?0:-1),"cm")).join("");
     const sf=SKINFOLD_FIELDS_ALL.map(f=>mkRow(f.l.replace(" (ihopoimu)",""),all.map(m=>m[f.k]??null),-1,"mm")).join("");
-    const calc=[
-      mkRow("Navy",der.map(d=>d.navy),-1,"%"),
-      mkRow("Ihopoimu (JP)",der.map(d=>d.jp),-1,"%"),
-      mkRow("FFMI (Navy)",der.map(d=>d.ffmi),1,""),
-      mkRow("FFMI (ihopoimu)",der.map(d=>d.ffmiJP),1,""),
-      mkRow("FMI",der.map(d=>d.fmi),-1,""),
-      mkRow("Paino",der.map(d=>d.weight),0,"kg"),
-    ].join("");
+    // v2.18.253: lasketut omiin ryhmiinsä selitteellä, koska FFMI ja FMI menivät sekaisin pelkkinä lyhenteinä
+    const bfR=mkRow("Navy",der.map(d=>d.navy),-1,"%")+mkRow("Ihopoimu (JP)",der.map(d=>d.jp),-1,"%");
+    const ffmiR=mkRow("Navy",der.map(d=>d.ffmi),1,"")+mkRow("Ihopoimu",der.map(d=>d.ffmiJP),1,"");
+    const fmiR=mkRow("Navy",der.map(d=>d.fmi),-1,"");
+    const wR=mkRow("Lähin punnitus",der.map(d=>d.weight),0,"kg");
     const head=`<tr><th scope="col" class="mo-corner"></th><th scope="col" class="mo-ch">Edelli­sestä</th>${cols.map(i=>{
       const m=all[i], editable=!m.h;
       return `<th scope="col">${editable?`<button class="mo-date${MEAS_FORM.editing===m.date?" on":""}" onclick="startEditMeas('${m.date}')" aria-label="Muokkaa mittausta ${measFmtDate(m.date,true)}">${measFmtDate(m.date,multiYear)}</button>`:`<span class="mo-date">${measFmtDate(m.date,multiYear)}</span>`}</th>`;
@@ -6453,7 +6405,7 @@ function renderMeasurementsInner(){
       </div>
       <div class="mo-scroll"><table class="mo-table">
         <thead>${head}</thead>
-        <tbody>${grp("Ympärysmitat",circ)}${grp("Ihopoimut",sf)}${grp("Lasketut",calc)}</tbody>
+        <tbody>${grp("Ympärysmitat",circ)}${grp("Ihopoimut",sf)}${grp("Rasvaprosentti",bfR)}${grp("Lihasmassa (FFMI)",ffmiR)}${grp("Rasvamassa (FMI)",fmiR)}${grp("Paino",wR)}</tbody>
       </table></div>
       ${all.some(m=>m.comment)?`<div class="mo-notes">${[...all].reverse().filter(m=>m.comment).map(m=>`<div><b>${measFmtDate(m.date,true)}</b> ${esc(m.comment)}</div>`).join("")}</div>`:""}
     </div>`;
@@ -6475,7 +6427,7 @@ function buildMeasFormHTML(){
   const fv=k=>f.values[k]==null?"":String(f.values[k]).replace(".",",");
   const bfHint=!genderSet
     ? `${ico("alert",13)} Rasvaprosentti- ja FFMI-arvio tarvitsevat sukupuolen (laskentakaava) ja pituuden. Mittaukset tallentuvat silti normaalisti.`
-    : `${ico("bulb",13)} Navy-metodi: ${isFemale?"Vyötärö (napa) + kaula + lantio + pituus = rasvaprosentti.":"Vyötärö (napa) + kaula + pituus = rasvaprosentti."} Karkea arvio — ei huomioi lihasmassaa.<br>${ico("dumbbell",13)} FFMI: lasketaan automaattisesti painosta, rasvaprosentista ja pituudesta, erikseen Navy-arviosta ja ihopoimuista, jos ne on mitattu. Kertoo lihasmassan suhteessa pituuteen — hyvä tapa seurata kehittyykö lihasmassa vai vain paino.`;
+    : `${ico("bulb",13)} Navy-kaava: ${isFemale?"Vyötärö (napa) + kaula + lantio + pituus = rasvaprosentti.":"Vyötärö (napa) + kaula + pituus = rasvaprosentti."} Karkea arvio, ei huomioi lihasmassaa.<br>${ico("dumbbell",13)} Lihasmassa (FFMI) lasketaan automaattisesti painosta, rasvaprosentista ja pituudesta, erikseen Navy-arviosta ja ihopoimuista, jos ne on mitattu. Näyttää, kasvaako lihasmassa vai vain paino.`;
   return `<div class="card" style="margin-bottom:14px;border-color:rgba(249,115,22,.4)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <span style="color:var(--text);font-weight:600">${f.editing?"Muokkaa mittausta":"Uusi mittaus"}</span>
@@ -7132,6 +7084,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"7.12.2026", items:[
+    "Mitoissa FFMI ja FMI on nimetty selvemmin: Lihasmassa (FFMI) ja Rasvamassa (FMI). Kohdassa Mistä luvut tulevat? on nyt myös FMI:n yleiset viiterajat.",
     "Mitoissa taulukon muutos kertoo nyt muutoksen edelliseen mittaukseen yksikön kanssa, esimerkiksi +3,5 cm (ennen ensimmäiseen mittaukseen ja ilman yksikköä). Muutos alusta näkyy Kokonaiskuvassa.",
     "Mitoissa kehityskuvat ovat mittausten alla, joten Lisää mittaus ja uusimmat mitat ovat ylimpänä.",
     "Palautumisen ja vireen asteikko näkyy nyt nappien alla: 1 huonompi · 3 tavallinen · 5 parempi. Vertaa omaan tavalliseen päivääsi: 3 on tavallinen päivä, ja esimerkiksi raskas aamu kovan treenin tai huonon yön jälkeen on 2."
