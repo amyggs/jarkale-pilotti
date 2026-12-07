@@ -800,10 +800,10 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .tr-h2.nw{white-space:nowrap;}
 .tr-pill{border:none;border-radius:999px;background:var(--surf2);color:var(--text);font:700 13px Manrope,system-ui,sans-serif;padding:0 16px;min-height:40px;white-space:nowrap;flex-shrink:0;}
 /* v2.18.128 treenipäivän esikatselu listassa */
-.tr-row .chev{transition:transform .15s;} .tr-row .chev.open{transform:rotate(90deg);}
+.tr-row .chev{transition:transform .15s;display:inline-block;} .tr-row .chev.open{transform:rotate(90deg);}
 .ed-hist{font:500 13px/1.45 Manrope,system-ui,sans-serif;color:var(--dim);margin:2px 0 4px;} .ed-hist b{color:var(--text);} .ed-hist .tr-pill{display:block;margin-top:8px;}
 .ed-note.ed-hl{color:var(--orange);}
-.tr-sec-act{display:flex;justify-content:space-between;align-items:center;gap:10px;} .tr-seclink{border:none;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;letter-spacing:0;text-transform:none;padding:8px 0;min-height:36px;}
+.tr-sec-act{display:flex;justify-content:space-between;align-items:center;gap:10px;} .tr-seclink{border:none;background:transparent;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;font:600 13px Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:8px 0;min-height:36px;}
 #month-card .tr-pill{min-height:40px;padding:0 12px;margin-left:6px;}
 .tr-pv{margin:0 10px 12px;padding:2px 14px 14px;border-radius:14px;background:color-mix(in srgb,var(--text) 5%,transparent);border-left:3px solid var(--orange);}
 .tr-row.tr-open .n{font-weight:800;}
@@ -920,7 +920,7 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .bk-nudge button{background:none;border:none;color:var(--dim);font-size:18px;line-height:1;padding:8px 10px;margin:-8px -6px -8px 0;cursor:pointer;}
 .tr-grp{font:700 12px Manrope,system-ui,sans-serif;color:var(--dim);padding:12px 14px 4px;border-top:1px solid var(--surf2);}
 .tr-list>.tr-grp:first-child{border-top:none;}
-.tr-sec{font:600 12px Manrope,system-ui,sans-serif;letter-spacing:.02em;color:var(--dim);margin:20px 2px 8px;} /* v2.18.216: tavallisin kirjaimin kuten muut alaotsikot */
+.tr-sec{font:800 17px/1.3 Manrope,system-ui,sans-serif;letter-spacing:-.01em;color:var(--text);margin:26px 2px 10px;} /* v2.18.254: osion otsikko isompi kuin rivit (ennen 12 px himmeä, pienintä tekstiä näkymässä ja sama kuin kuukausiotsikko) */
 .tr-list{background:var(--surf);border-radius:16px;overflow:hidden;}
 /* v2.18.235: Tehdyt treenit -suodatus */
 .hist-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -2px 0;padding:2px;}
@@ -933,6 +933,7 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .tr-row .n{font:700 15px Manrope,system-ui,sans-serif;color:var(--text);}
 .tr-row .s{font:500 13px Manrope,system-ui,sans-serif;color:var(--dim);margin-top:2px;}
 .tr-row .chev{color:var(--dim);font-size:20px;}
+.tr-row .n.tr-more{font:700 14px Manrope,system-ui,sans-serif;color:var(--dim);text-decoration:underline;text-underline-offset:3px;}
 .g-trend{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 16px Manrope,system-ui,sans-serif;flex-shrink:0;background:var(--surf2);color:var(--dim);}
 .g-trend.up{background:var(--hi,var(--seg-on));color:var(--hi-ink,var(--on-accent));}
 .g-trend.down{background:transparent;box-shadow:inset 0 0 0 1.5px var(--bord);color:var(--dim);}
@@ -1241,6 +1242,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="fosfori"] :is(.tr-h1,.big-val,.val,.stepper-val,#header-title,.app-title,.g-sum-kpi b,.lbl-big){font-family:"VT323",monospace!important;letter-spacing:.04em;}
 [data-palette="fosfori"] :is(.tr-sec,.section-head,.lbl-small,.tr-nx,.tc-h b){text-transform:uppercase;letter-spacing:.14em;}
 [data-palette="fosfori"] .tr-sec::before{content:"> ";}
+[data-palette="fosfori"] .tr-sec{font-size:14px;}
 [data-palette="fosfori"] :is(.card,.tr-list,.tw,.g-empty,.ed-day,.g-chart,.wr-banner,.ex){border:1px solid var(--ph-lo)!important;border-radius:2px!important;background:var(--ph-card)!important;box-shadow:none!important;}
 [data-palette="fosfori"] :is(button,input,select,textarea,.chip,.ws-dot,.pill-btn,.tr-go,.tr-pill,.tr-pick,.tr-tag,.pr-tag,.set .pr){border-radius:2px!important;}
 [data-palette="fosfori"] .tr-row{border-top-color:var(--ph-lo)!important;}
@@ -1308,6 +1310,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="kuusnelonen"] #view-log button[onclick^="toggleFieldHint"]{flex-shrink:0;width:26px;height:26px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-width:2px!important;}
 [data-palette="kuusnelonen"] .tr-h1{font-size:15px;line-height:1.35;}
 [data-palette="kuusnelonen"] :is(.tr-sec,.section-head,.tr-nx){font-size:11px!important;text-transform:none;letter-spacing:0!important;}
+[data-palette="kuusnelonen"] .tr-sec{font-weight:400;} [data-palette="kuusnelonen"] .tr-sec>span{font-family:"Sixtyfour",monospace!important;} /* v2.18.254: Sixtyfour-fontissa on yksi paino; 800 lihavoi keinotekoisesti ja levittää otsikon */
 /* kehys ja ruutu: otsikko- ja alapalkki kehyksen väriä, sisältö ruudun väriä */
 [data-palette="kuusnelonen"] #header{background:var(--k-frame)!important;border-bottom:none!important;}
 [data-palette="kuusnelonen"] :is(#nav,nav){background:var(--k-frame)!important;border-top:none!important;}
@@ -1634,7 +1637,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 .g-pinbtn:disabled{opacity:.45;}
 .ex-grp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px;font:600 13px Manrope,system-ui,sans-serif;color:var(--dim);}
 .ex-grp-row select{width:auto;min-width:140px;height:38px;padding:0 10px;}
-.ex-grp-h .n{font-weight:800!important;}
+.ex-grp-h .n{font-weight:700!important;}
 .ex-grp-c{font:700 13px Manrope,system-ui,sans-serif;color:var(--dim);min-width:22px;text-align:right;}
 .ex-grp-h[aria-expanded="true"]{background:var(--surf2);}
 .g-editpast{width:100%;height:46px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;}
@@ -2568,7 +2571,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.253</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.254</span>
       </div>
     </div>
   </div>
@@ -2633,10 +2636,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.253", d:"joulukuu 2026", items:[
-    "Mitat: FFMI ja FMI selitteillä, koska pelkät lyhenteet menivät sekaisin (FFMI 23 luettiin FMI:ksi). Kokonaiskuvassa Lihasmassa (FFMI), taulukossa lasketut omiin ryhmiinsä: Rasvaprosentti, Lihasmassa (FFMI), Rasvamassa (FMI) ja Paino (rivi Lähin punnitus).",
-    "Mitat, Mistä luvut tulevat?: FMI:lle oma kappale ja yleiset viiterajat (DXA-väestötutkimus, Kelly ym. 2009) sukupuolen mukaan sekä varaus, että Navy-arviosta laskettu FMI näyttää lihaksikkaalla usein todellista korkeampaa. FFMI määritelty tarkemmin: rasvaton massa sisältää myös luut, veden ja elimet. Lomakkeen ohjeessa Navy-metodi → Navy-kaava kuten muualla.",
-    "Poistettu käyttämättömät rasvaprosentin, FFMI:n ja FMI:n luokitusfunktiot (luokkamerkki poistettiin v2.18.218; FMI-funktion naisten rajat eivät vastanneet tutkimusta)."
+  {v:"2.18.254", d:"joulukuu 2026", items:[
+    "Treeni-sivun luettavuus: osioiden otsikot (Valitse treenipäivä, Tehdyt treenit, Liikkeiden tulokset ja kehitys) 17 px lihavina tekstin värillä. Ennen ne olivat 12 px himmeitä, näkymän pienintä tekstiä ja samannäköisiä kuin kuukausiotsikot, joten osion vaihtumista ei erottanut. Ryhmäotsikot (Rinta, 12 treeniä) kevyemmiksi kuin osion otsikot, Näytä lisää linkkinä eikä rivinä. Avattavien laatikoiden nuoli on sama › kuin muualla ja kääntyy alas, kun laatikko on auki (ennen ▸/▾ piirtyi varafontilla isona kolmiona).",
+    "Kuusnelonen: Tehdyt treenit -otsikko samalla fontilla kuin muut otsikot (teeman yleinen fonttisääntö osui otsikon sisäelementtiin). Fosforissa osion otsikko 14 px, koska teema käyttää suuraakkosia ja leveää välistystä."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7084,6 +7086,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"7.12.2026", items:[
+    "Treeni-sivulla osioiden otsikot ovat isompia, joten Tehdyt treenit ja Liikkeiden tulokset erottuvat listoista selvemmin.",
     "Mitoissa FFMI ja FMI on nimetty selvemmin: Lihasmassa (FFMI) ja Rasvamassa (FMI). Kohdassa Mistä luvut tulevat? on nyt myös FMI:n yleiset viiterajat.",
     "Mitoissa taulukon muutos kertoo nyt muutoksen edelliseen mittaukseen yksikön kanssa, esimerkiksi +3,5 cm (ennen ensimmäiseen mittaukseen ja ilman yksikköä). Muutos alusta näkyy Kokonaiskuvassa.",
     "Mitoissa kehityskuvat ovat mittausten alla, joten Lisää mittaus ja uusimmat mitat ovat ylimpänä.",
@@ -10791,7 +10794,7 @@ function gymHomeHTML(){
     // v2.18.56: "Tehdyt treenit" avattavana laatikkona (oletuksena kiinni, tila muistetaan)
     const hOpen=histOpen();
     if(!act) h+=monthShareCardHTML();
-    h+=`<div class="tr-sec tr-sec-act"><span>Tehdyt treenit</span><button class="tr-seclink" onclick="gShareMonth()">Jaa kuukausi</button></div><div class="tr-list"><button class="tr-row tr-btn ex-grp-h" aria-expanded="${hOpen}" onclick="histToggle()"><div class="t"><div class="n">${hist.length} ${hist.length===1?"treeni":"treeniä"}</div><div class="s">Viimeksi ${gDay(hist[0].date)} · ${esc(hist[0].dayName)}</div></div><span class="chev">${hOpen?"▾":"▸"}</span></button>`;
+    h+=`<div class="tr-sec tr-sec-act"><span>Tehdyt treenit</span><button class="tr-seclink" onclick="gShareMonth()">Jaa kuukausi</button></div><div class="tr-list"><button class="tr-row tr-btn ex-grp-h" aria-expanded="${hOpen}" onclick="histToggle()"><div class="t"><div class="n">${hist.length} ${hist.length===1?"treeni":"treeniä"}</div><div class="s">Viimeksi ${gDay(hist[0].date)} · ${esc(hist[0].dayName)}</div></div><span class="chev${hOpen?" open":""}">›</span></button>`;
     h+=`</div>`;
     if(hOpen) h+=gHistListHTML(hist);
     const keys=exerciseIndex();
@@ -10818,7 +10821,7 @@ function gHistListHTML(hist){
     if(k!==cur){ if(cur) h+=`</div>`; cur=k; h+=`<div class="hist-m">${MTHS_L[+k.slice(5)-1]} ${k.slice(0,4)} · ${cnt[k]}</div><div class="tr-list">`; }
     const st=sessionStats(s);
     h+=`<button class="tr-row tr-btn" onclick="openSession('${s.id}')"><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${gDay(s.date)} · ${st.done<st.exN?`${st.done}/${st.exN}`:st.done} liikettä · ${st.sets} sarjaa${s.endedAt-s.startedAt>60000&&s.endedAt-s.startedAt<6*3600000?` · ${durTxt(s.endedAt-s.startedAt)}`:""}</div></div><span class="chev">›</span></button>`; });
-  if(list.length>GU.histN) h+=`<button class="tr-row tr-btn" onclick="GU.histN+=20;renderGym()"><div class="t"><div class="n" style="font-weight:600;color:var(--dim)">Näytä lisää (${list.length-GU.histN})</div></div></button>`;
+  if(list.length>GU.histN) h+=`<button class="tr-row tr-btn" onclick="GU.histN+=20;renderGym()"><div class="t"><div class="n tr-more">Näytä lisää (${list.length-GU.histN})</div></div></button>`;
   if(cur) h+=`</div>`;
   return h;
 }
@@ -10833,7 +10836,7 @@ function gymExListHTML(){
   if(!list.length) return `<div class="tr-row"><div class="t"><div class="s">Ei osumia</div></div></div>`;
   // v2.18.55: ilman hakua liikkeet lihasryhmittäin avattaviin ryhmiin; haulla tasainen lista
   if(!q){ const open=exGrpOpen(), by={}; list.forEach(o=>{ const g=exGroup(o.key,o.name); (by[g]=by[g]||[]).push(o); });
-    return EX_GROUPS.filter(g=>by[g]).map(g=>`<button class="tr-row tr-btn ex-grp-h" aria-expanded="${!!open[g]}" onclick="exGrpToggle('${g}')"><div class="t"><div class="n">${g}</div></div><span class="ex-grp-c">${by[g].length}</span><span class="chev">${open[g]?"▾":"▸"}</span></button>`+(open[g]?gExRowsHTML(by[g]):"")).join(""); }
+    return EX_GROUPS.filter(g=>by[g]).map(g=>`<button class="tr-row tr-btn ex-grp-h" aria-expanded="${!!open[g]}" onclick="exGrpToggle('${g}')"><div class="t"><div class="n">${g}</div></div><span class="ex-grp-c">${by[g].length}</span><span class="chev${open[g]?" open":""}">›</span></button>`+(open[g]?gExRowsHTML(by[g]):"")).join(""); }
   return gExRowsHTML(list);
 }
 function gExRowsHTML(shown){
