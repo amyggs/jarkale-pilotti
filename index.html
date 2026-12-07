@@ -358,6 +358,8 @@ html,body{font-family:Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;font
 .stars button{height:44px;border:none;border-radius:10px;background:transparent;color:var(--dim);font-size:15px;font-weight:700;}
 .stars button.active{background:var(--seg-on);color:var(--text);box-shadow:none;animation:none;border:none;}
 #track-recovery-wrap{padding-top:14px;}
+/* v2.18.250: asteikko suhteessa omaan tavalliseen päivään näkyviin (ennen vain i-napin takana, ja arvot jäivät 3–4:ään) */
+.scale-lbl.sc-ax{opacity:.75;}
 
 /* Painikkeet ja pillerit */
 .pill-btn{border:none;background:var(--surf);color:var(--dim);font-weight:600;height:36px;}
@@ -2289,9 +2291,9 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
         </div>
         <div id="recovery-hint" style="display:none;margin-bottom:10px;padding:10px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--bord)">
           <div style="font-size:11px;color:var(--dim);margin-bottom:6px;line-height:1.7">
-            1 = hyvin kuormittunut<br>2 = melko kuormittunut<br>3 = tavanomainen<br>4 = hyvin palautunut<br>5 = erittäin hyvin palautunut
+            1 = selvästi tavallista raskaampi<br>2 = hieman tavallista raskaampi<br>3 = tavallinen päivä<br>4 = hieman tavallista paremmin palautunut<br>5 = selvästi tavallista paremmin palautunut
           </div>
-          <div style="font-size:11px;color:var(--dim);border-top:1px solid var(--bord);padding-top:6px;line-height:1.6">Arvioi, miltä keho tuntuu fyysisesti tänään. Älä arvioi tässä tekemisen halua tai yleistä energiatasoa — ne kirjataan Yleiseen vireeseen.</div>
+          <div style="font-size:11px;color:var(--dim);border-top:1px solid var(--bord);padding-top:6px;line-height:1.6">Vertaa omaan tavalliseen päivääsi. Esimerkiksi raskas aamu kovan treenin tai huonon yön jälkeen on 2. Arvioi, miltä keho tuntuu fyysisesti tänään. Älä arvioi tässä tekemisen halua tai yleistä energiatasoa — ne kirjataan Yleiseen vireeseen.</div>
         </div>
         <div class="stars" id="stars-recovery" style="--accent:var(--green)">
         <button onclick="setStars('recovery',1)">1</button>
@@ -2309,7 +2311,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
         </div>
         <div id="motivation-hint" style="display:none;margin-bottom:10px;padding:10px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--bord)">
           <div style="font-size:11px;color:var(--dim);margin-bottom:6px;line-height:1.7">
-            1–2 = matala vire<br>3 = tavanomainen vire<br>4–5 = korkea vire
+            1 = selvästi tavallista matalampi<br>2 = hieman tavallista matalampi<br>3 = tavallinen päivä<br>4 = hieman tavallista korkeampi<br>5 = selvästi tavallista korkeampi
           </div>
           <div style="font-size:11px;color:var(--dim);border-top:1px solid var(--bord);padding-top:6px;line-height:1.6">Arvioi, kuinka virkeältä, energiseltä ja käynnistyneeltä olosi tuntuu tänään. Kyse ei ole siitä, huvittaako jokin yksittäinen tehtävä tai treeni, vaan päivän yleisestä vireestä.</div>
         </div>
@@ -2566,7 +2568,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.249</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.250</span>
       </div>
     </div>
   </div>
@@ -2631,9 +2633,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.249", d:"joulukuu 2026", items:[
-    "Kirjaa: Terveys-otsikko näkyy myös, kun seurannoista vain Lääkkeet on päällä. Ennen lääkerivi jäi Kivut-otsikon alle ja näytti kuuluvan siihen. Testi: test-polish.js.",
-    "Kysely kehittäjälle, versio 2: kolme kysymystä entisen kahdeksan sijaan. 1) Mitä olet katsonut viimeisen viikon aikana (monivalinta, vain käytössä olevat seurannat), 2) todennäköisin syy lopettaa, 3) mitä muuttaisit ensimmäisenä (vapaa teksti). Ensimmäiseen kyselyyn vastanneet saavat uuden kyselyn aikaisintaan 30 päivän päästä. Testi: test-survey.js."
+  {v:"2.18.250", d:"joulukuu 2026", items:[
+    "Palautuminen ja vire: asteikko on suhteessa omaan tavalliseen päivään, ja se näkyy nappien alla, kun arvoa ei ole valittu (1 huonompi · 3 tavallinen · 5 parempi). Valitun arvon selite kertoo saman suhteessa tavalliseen (esim. hieman tavallista raskaampi). i-napin selitys päivitetty: 3 = tavallinen päivä, 2 = hieman tavallista raskaampi, esimerkiksi kovan treenin tai huonon yön jälkeen. Ennen asteikko oli vain i-napin takana, ja arvot jäivät käytännössä 3:een ja 4:ään. Vanhat arvot pysyvät vertailukelpoisina, koska 3 tarkoittaa edelleen tavallista.",
+    "Uuden käyttäjän oletusseurannoista poistettu Yleinen vire. Se kulki käytännössä samaa linjaa palautumisen kanssa, ja yksi päivittäinen napautus vähemmän. Vire on edelleen valittavissa asetuksista, eikä nykyisten käyttäjien valintoihin kosketa. Testit: test-polish.js, test-r1.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3154,7 +3156,7 @@ function setupPick(mode){
   if(!S.settings.tracking) S.settings.tracking={};
   const t=S.settings.tracking;
   // v2.18.243: oletuksiin myös kivut ja mitat (Järkäleen oma arvo: mitä kello ei mittaa)
-  if(!Object.values(t).some(v=>v===true)) ["weight","sleep","recovery","motivation","injury","body"].forEach(k=>{ t[k]=true; });
+  if(!Object.values(t).some(v=>v===true)) ["weight","sleep","recovery","injury","body"].forEach(k=>{ t[k]=true; }); // v2.18.250: vire pois oletuksista (kulki käytännössä samaa linjaa palautumisen kanssa)
   renderSetupScreen();
 }
 function renderSetupScreen(){
@@ -4460,8 +4462,8 @@ function renderSteppers() {
 
 // v2.13.0: valitun arvon sanallinen merkitys (samat määritelmät kuin ℹ-ohjeissa)
 const SCALE_LABELS={
-  recovery:{1:"hyvin kuormittunut",2:"melko kuormittunut",3:"tavanomainen",4:"hyvin palautunut",5:"erittäin hyvin palautunut"},
-  motivation:{1:"matala vire",2:"matala vire",3:"tavanomainen vire",4:"korkea vire",5:"korkea vire"}
+  recovery:{1:"selvästi tavallista raskaampi",2:"hieman tavallista raskaampi",3:"tavallinen päivä",4:"hieman tavallista paremmin palautunut",5:"selvästi tavallista paremmin palautunut"},
+  motivation:{1:"selvästi tavallista matalampi",2:"hieman tavallista matalampi",3:"tavallinen päivä",4:"hieman tavallista korkeampi",5:"selvästi tavallista korkeampi"}
 };
 function renderStars(field,value,accent) {
   const container=document.getElementById("stars-"+field); if(!container)return;
@@ -4473,8 +4475,9 @@ function renderStars(field,value,accent) {
   const L=SCALE_LABELS[field]; if(!L) return;
   let lbl=document.getElementById("scale-lbl-"+field);
   if(!lbl){ lbl=document.createElement("div"); lbl.id="scale-lbl-"+field; lbl.className="scale-lbl"; container.after(lbl); }
-  lbl.style.display=value?"block":"none";
-  lbl.textContent=value?L[value]:"";
+  // v2.18.250: ilman valintaa asteikko näkyy (suhteessa omaan tavalliseen päivään); ennen vain i-napin takana
+  lbl.style.display="block"; lbl.classList.toggle("sc-ax",!value);
+  lbl.textContent=value?L[value]:"1 huonompi · 3 tavallinen · 5 parempi";
 }
 
 
@@ -7125,6 +7128,9 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"7.12.2026", items:[
+    "Palautumisen ja vireen asteikko näkyy nyt nappien alla: 1 huonompi · 3 tavallinen · 5 parempi. Vertaa omaan tavalliseen päivääsi: 3 on tavallinen päivä, ja esimerkiksi raskas aamu kovan treenin tai huonon yön jälkeen on 2."
+  ]},
   {d:"3.12.2026", items:[
     "Treenissä painon ja toistojen − / + -napit juoksevat, kun pidät niitä pohjassa, samoin kuin aamupainossa. Isot painonmuutokset käyvät nopeasti.",
     "Pituus, ikä, laskentakaava ja maksimisyke löytyvät nyt yhdestä paikasta: Asetukset → Omat tiedot. Jos ikä puuttuu, cardion kirjaus kysyy sen suoraan, niin sykevyöhykkeet saa käyttöön heti.",
