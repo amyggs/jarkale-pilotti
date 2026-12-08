@@ -2252,7 +2252,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
       <!-- Weight -->
       <div id="track-weight-wrap"><div class="stepper">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
-          <span class="lbl-small" style="margin:0">Aamupaino</span>
+          <span class="w-lblrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%"><span class="lbl-small" style="margin:0">Aamupaino</span><button class="hint-i" onclick="toggleFieldHint('weight-hint')" aria-label="Miten aamupaino punnitaan" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;padding:2px 6px;border-radius:5px;border:1px solid var(--bord);line-height:1.4;font-weight:700;font-family:Georgia,'Times New Roman',serif">i</button></span>
           <span id="weight-ma-hint" style="display:none;color:var(--dim);font-size:11px"></span><span id="weight-ghost-hint" class="ghost-hint" style="display:none"></span>
         </div>
         <div class="stepper-row">
@@ -2263,6 +2263,11 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
           </div>
           <button class="stepper-btn" onclick="adj('weight',0.1)">+</button>
         </div>
+      </div>
+      <!-- v2.18.258: mittaustapa ja väliin jäänyt punnitus (mittaustapa, ei valmennusta) -->
+      <div id="weight-hint" style="display:none;margin:10px 0 0;padding:10px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--bord)">
+        <div style="font-size:11px;color:var(--dim);line-height:1.6">Punnitse aamulla samaan aikaan: vessassa käynnin jälkeen, ennen syömistä ja juomista, samoissa vaatteissa tai ilman. Paino vaihtelee päivästä toiseen noin 0,5–1 kg nesteen ja ruoan mukaan, joten suunnan näkee 7 päivän keskiarvosta paremmin kuin yksittäisestä luvusta.</div>
+        <div style="font-size:11px;color:var(--dim);border-top:1px solid var(--bord);padding-top:6px;margin-top:6px;line-height:1.6">Jos punnitus jää väliin, jätä kenttä tyhjäksi. Keskiarvo lasketaan vain punnituista päivistä, eikä yksi puuttuva aamu muuta sitä. Myöhemmin päivällä otettu paino on yleensä selvästi aamupainoa korkeampi, joten sitä ei kannata kirjata aamupainoksi.</div>
       </div></div>
 
       <!-- Sleep -->
@@ -2573,7 +2578,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.257</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.258</span>
       </div>
     </div>
   </div>
@@ -2638,8 +2643,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.257", d:"joulukuu 2026", items:[
-    "Asetukset: osioiden otsikot 15 px (v2.18.255:ssä 16 px, isompi kuin listarivit muualla) ja väli yläpalkin ja ensimmäisen osion välissä."
+  {v:"2.18.258", d:"joulukuu 2026", items:[
+    "Aamupainolle ⓘ-selite samaan tapaan kuin palautumisessa: miten punnitaan (aamulla samaan aikaan, vessan jälkeen, ennen syömistä), päivittäinen vaihtelu 0,5–1 kg ja 7 päivän keskiarvo, sekä mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä; iltapäivän painoa ei kirjata aamupainoksi). Mittaustapa, ei valmennusta. Testi: test-polish.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7089,6 +7094,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"7.12.2026", items:[
+    "Aamupainon vieressä on i-nappi: miten punnitaan, ja mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä).",
     "Tehdyt treenit on nyt yksi lista: viisi viimeisintä ylimpänä ja vanhemmat kuukausittain avattavina riveinä.",
     "Treeni-sivulla osioiden otsikot ovat isompia, joten Tehdyt treenit ja Liikkeiden tulokset erottuvat listoista selvemmin. Asetuksissa osioiden otsikot ovat lihavia ja tila (esim. Drive ei käytössä) näkyy otsikon alla.",
     "Mitoissa FFMI ja FMI on nimetty selvemmin: Lihasmassa (FFMI) ja Rasvamassa (FMI). Kohdassa Mistä luvut tulevat? on nyt myös FMI:n yleiset viiterajat.",
@@ -12415,7 +12421,7 @@ function logFit(){ try{
   const labs=["track-weight-wrap","track-sleep-wrap","track-steps-wrap"].map(id=>document.getElementById(id)).filter(vis).map(w=>w.querySelector(".lbl-small")).filter(Boolean);
   // Otsikko saa viedä enintään 30 % rivistä; pidempi otsikko pienenee (luvut ovat tärkeämpiä kuin otsikot). Teksti-TV: otsikko palkkina rivin yläpuolella.
   const ttv=de.dataset.palette==="tekstitv"; vl.classList.toggle("lstack",ttv);
-  if(labs.length&&!ttv){ const cap=Math.round(vl.clientWidth*0.30), nat=Math.max(...labs.map(l=>tw(l,l.textContent).w));
+  if(labs.length&&!ttv){ const cap=Math.round(vl.clientWidth*0.30), nat=Math.max(...labs.map(l=>tw(l,l.textContent).w)); // v2.18.258: aamupainon i-nappi ei levennä saraketta, vaan rivittyy otsikon alle
     if(nat>cap){ const f=cap/nat; lcss=labs.map(l=>`#view-log#view-log #${l.closest("[id^=track-]").id} .lbl-small{font-size:${(0.75*parseFloat(getComputedStyle(l).fontSize)*f*0.98).toFixed(2)}pt!important;}`).join(""); }
     vl.style.setProperty("--lw",(Math.ceil(Math.min(nat,cap))+2)+"px"); }
   st.textContent=lcss; void vl.offsetWidth;
