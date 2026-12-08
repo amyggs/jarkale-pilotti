@@ -933,7 +933,7 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .tr-row .n{font:700 15px Manrope,system-ui,sans-serif;color:var(--text);}
 .tr-row .s{font:500 13px Manrope,system-ui,sans-serif;color:var(--dim);margin-top:2px;}
 .tr-row .chev{color:var(--dim);font-size:20px;}
-.stg-t{font-weight:700;font-size:16px;} .stg-t .stg-st{display:block;font-weight:500;font-size:13px;opacity:.72;margin-top:1px;}
+.stg-t{font-weight:700;font-size:15px;} .stg-t .stg-st{display:block;font-weight:500;font-size:13px;opacity:.72;margin-top:1px;}
 .stg-chev{flex:none;margin-left:8px;color:var(--dim);font-size:20px;line-height:1;display:inline-block;transition:transform .15s;} .stg-chev.open{transform:rotate(90deg);}
 .tr-row .n.tr-more{font:700 14px Manrope,system-ui,sans-serif;color:var(--dim);text-decoration:underline;text-underline-offset:3px;}
 .g-trend{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 16px Manrope,system-ui,sans-serif;flex-shrink:0;background:var(--surf2);color:var(--dim);}
@@ -2467,7 +2467,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
     <div id="view-asetukset" class="view">
 
       <!-- Mitä seuraat toggle -->
-      <div id="stgl-tracking" style="margin-bottom:8px"></div>
+      <div id="stgl-tracking" style="margin:14px 0 8px"></div><!-- v2.18.257: väli yläpalkkiin (ennen ensimmäinen rajattu laatikko heti palkin alla) -->
       <div id="stgl-content-tracking" style="display:none;margin-bottom:4px">
         <div class="card">
           <div style="color:var(--dim);font-size:13px;line-height:1.6;margin-bottom:14px">Kirjausnäkymä näyttää vain valitut kentät. Voit muuttaa milloin tahansa.</div>
@@ -2573,7 +2573,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.256</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.257</span>
       </div>
     </div>
   </div>
@@ -2638,8 +2638,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.256", d:"joulukuu 2026", items:[
-    "Tehdyt treenit yhtenä korttina: ylimpänä viisi viimeisintä treeniä (kattaa 3–4 päivän jaon kierroksen), sen alla kuukaudet avattavina riveinä (Marraskuu 2026 · 14 treeniä), jotka avautuvat paikalleen. Ennen jokainen kuukausi oli oma korttinsa ja vanhempiin pääsi Näytä lisää -napilla, joten lista kasvoi koko ajan. Viimeisimmän treenin avaus ei vaadi lisänapautusta. Treenisuodattimella (esim. Jalat) kuukaudet ovat valmiiksi auki. Testit: test-histfilter.js (uudistettu), test-exmeta.js."
+  {v:"2.18.257", d:"joulukuu 2026", items:[
+    "Asetukset: osioiden otsikot 15 px (v2.18.255:ssä 16 px, isompi kuin listarivit muualla) ja väli yläpalkin ja ensimmäisen osion välissä."
   ]},
 ];
 const TRAINING_TYPES=[
