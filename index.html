@@ -441,7 +441,7 @@ html,body{font-family:Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;font
 #view-log .stars.choice-wrap{margin:0 0 8px;}
 [data-palette="tekstitv"] #view-log .log-grp{text-transform:uppercase;color:var(--t-lbl);}
 /* v2.18.244: Kirjaa-sivun ryhmäotsikot (Treeni ja kuormitus, Terveys, Huomio) */
-.log-grp{font-size:13px;font-weight:700;color:var(--text);margin:6px 0 10px;padding-top:14px;border-top:1px solid var(--bord);}
+.log-grp{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--text);margin:8px 0 10px;padding-top:16px;border-top:1px solid var(--bord);} /* v2.18.259: ryhmän otsikko isompi kuin korttien otsikot (ennen 13 px, pienempi kuin niiden alla olevat 15 px) */
 .move-card{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:900;margin:0;box-shadow:0 10px 40px rgba(0,0,0,.45);max-width:520px;margin-inline:auto;}
 .move-t{font:800 17px/1.3 Manrope,system-ui,sans-serif;color:var(--text);margin-bottom:6px;}
 .move-s{font:500 14px/1.5 Manrope,system-ui,sans-serif;color:var(--dim);margin-bottom:12px;}
@@ -2359,7 +2359,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
       <div id="day-factors" style="display:none;margin-bottom:12px"></div>
       <!-- v2.18.243: kivut näkyvissä (ydintä), ei lisäseurantojen takana -->
       <div id="track-injury-wrap"><div style="margin-bottom:12px">
-          <div class="lbl-small" style="margin-bottom:6px">Kivut</div>
+          <div class="log-grp">Kivut</div><!-- v2.18.259: ryhmäotsikko kuten Päivässä poikkeavaa (ennen kortin otsikkotyyli, isompi kuin ryhmät) -->
           <!-- Jatkuvat kivut (renderPainCarry): edellisten päivien ratkaisemattomat kivut yhdellä napautuksella. v2.18.245: Kivut-osion sisällä, ei erillisenä korttina -->
           <div id="pain-carry" style="display:none" class="card"></div>
           <div id="injury-selector"></div>
@@ -2578,7 +2578,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.258</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.259</span>
       </div>
     </div>
   </div>
@@ -2643,8 +2643,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.258", d:"joulukuu 2026", items:[
-    "Aamupainolle ⓘ-selite samaan tapaan kuin palautumisessa: miten punnitaan (aamulla samaan aikaan, vessan jälkeen, ennen syömistä), päivittäinen vaihtelu 0,5–1 kg ja 7 päivän keskiarvo, sekä mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä; iltapäivän painoa ei kirjata aamupainoksi). Mittaustapa, ei valmennusta. Testi: test-polish.js."
+  {v:"2.18.259", d:"joulukuu 2026", items:[
+    "Kirjaa-sivun ryhmäotsikot (Treeni ja kuormitus, Päivässä poikkeavaa, Kivut, Terveys, Huomio) 17 px lihavina kuten Treeni-sivun osioiden otsikot. Ennen ne olivat 13 px eli pienempiä kuin korttien otsikot niiden alla (Aamupaino, Palautumisen tunne 15 px), ja Kivut oli kortin otsikkotyylillä isompi kuin samantasoiset ryhmät. Testi: test-polish.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7096,7 +7096,7 @@ const PILOT_CHANGELOG=[
   {d:"7.12.2026", items:[
     "Aamupainon vieressä on i-nappi: miten punnitaan, ja mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä).",
     "Tehdyt treenit on nyt yksi lista: viisi viimeisintä ylimpänä ja vanhemmat kuukausittain avattavina riveinä.",
-    "Treeni-sivulla osioiden otsikot ovat isompia, joten Tehdyt treenit ja Liikkeiden tulokset erottuvat listoista selvemmin. Asetuksissa osioiden otsikot ovat lihavia ja tila (esim. Drive ei käytössä) näkyy otsikon alla.",
+    "Treeni-sivulla ja Kirjaa-sivulla osioiden otsikot ovat isompia, joten osiot erottuvat toisistaan selvemmin. Asetuksissa osioiden otsikot ovat lihavia ja tila (esim. Drive ei käytössä) näkyy otsikon alla.",
     "Mitoissa FFMI ja FMI on nimetty selvemmin: Lihasmassa (FFMI) ja Rasvamassa (FMI). Kohdassa Mistä luvut tulevat? on nyt myös FMI:n yleiset viiterajat.",
     "Mitoissa taulukon muutos kertoo nyt muutoksen edelliseen mittaukseen yksikön kanssa, esimerkiksi +3,5 cm (ennen ensimmäiseen mittaukseen ja ilman yksikköä). Muutos alusta näkyy Kokonaiskuvassa.",
     "Mitoissa kehityskuvat ovat mittausten alla, joten Lisää mittaus ja uusimmat mitat ovat ylimpänä.",
