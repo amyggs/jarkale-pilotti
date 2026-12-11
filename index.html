@@ -1175,7 +1175,8 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .news-card .ni button{border:none;background:none;padding:4px 0;font:700 13px Manrope,system-ui,sans-serif;color:var(--text);text-decoration:underline;}
 .news-card .na{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
 .news-card .na a{font:600 13px Manrope,system-ui,sans-serif;color:var(--dim);}
-.g-prog{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 14%,transparent);margin-top:12px;overflow:hidden;}
+/* v2.18.268: margin-bottom erottaa palkin aktiivisen liikekortin keltaisesta reunasta */
+.g-prog{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 14%,transparent);margin-top:12px;margin-bottom:14px;overflow:hidden;}
 .g-prog span{display:block;height:100%;background:currentColor;border-radius:3px;transition:width .35s ease;}
 [data-palette="ampiainen"]:not([data-theme="light"]) .g-prog span{background:var(--hi);}
 .g-tot{margin-top:8px;border-top:1px solid var(--surf2);}
@@ -2611,7 +2612,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.267</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.268</span>
       </div>
     </div>
   </div>
@@ -2676,8 +2677,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.267", d:"joulukuu 2026", items:[
-    "Treenin kesto korjautuu itse: jos treeni tallennettiin yli 15 min viimeisen sarjan jälkeen (esim. akku loppui salilla ja tallennus vasta kotona), kesto lasketaan viimeiseen sarjaan asti; jos aloitettiin yli 15 min ennen ensimmäistä sarjaa, kesto alkaa ensimmäisestä sarjasta. Laskenta sarjojen kellonajoista, tallennettu data ennallaan, joten myös vanhat treenit näkyvät oikein. Ilman sarja-aikoja (tuodut treenit) kesto ennallaan. Ei muokattavaa kenttää (harvinainen tilanne, ei uusia vaiheita)."
+  {v:"2.18.268", d:"joulukuu 2026", items:[
+    "Treenin edistymispalkin ja ensimmäisen liikekortin väliin tilaa: palkki ja aktiivisen kortin keltainen reuna eivät enää liity toisiinsa kulmaksi (Akun huomio esittelysivun kuvasta). test-hold: ajoitusrajat väljemmiksi."
   ]},
 ];
 const TRAINING_TYPES=[
