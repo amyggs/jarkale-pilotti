@@ -1177,6 +1177,15 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .g-seg button{flex:1;min-height:40px;border:1.5px solid var(--bord);border-radius:10px;background:transparent;color:var(--text);font:700 13px Manrope,system-ui,sans-serif;padding:0 4px;}
 .g-seg button.on{background:var(--seg-on);border-color:var(--seg-on);color:var(--on-accent);}
 .su-head{margin:4px 0 18px;}
+/* v2.18.260: aloitusnäkymä esittelysivun ilmeellä: nostajan kuva ja nimi, aina tumma (teema ei ole vielä valittu) */
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;}
+html.su-on #header{display:none!important;}
+.su-hero{position:relative;margin:-8px -16px 18px;padding:0 20px 46px;background:linear-gradient(to bottom,#000 calc(100% - 44px),var(--bg));color:#f3f2ee;overflow:hidden;min-height:min(62vh,540px);display:flex;flex-direction:column;justify-content:flex-end;}
+.su-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 48%);mask-image:linear-gradient(to top,transparent 4%,#000 48%);}
+.su-hero>*:not(img){position:relative;}
+.su-mark{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:20px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#ffcf1f;color:#111;font:900 19px/1 Manrope,system-ui,sans-serif;}
+.su-name{font-family:"Archivo",Manrope,system-ui,sans-serif;font-weight:820;font-stretch:72%;font-size:clamp(68px,21vw,110px);line-height:.9;letter-spacing:-.012em;}
+.su-tag{margin-top:12px;font:700 18px/1.3 Manrope,system-ui,sans-serif;max-width:20em;}
 .su-h1{font:800 22px/1.2 Manrope,system-ui,sans-serif;color:var(--text);letter-spacing:-.01em;}
 .su-sub{font:500 14px/1.55 Manrope,system-ui,sans-serif;color:var(--dim);margin-top:6px;}
 .su-lbl{font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:18px 0 6px;}
@@ -1189,6 +1198,8 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .su-row:active{background:var(--surf2);}
 .su-privacy{margin:16px 2px 0;font:500 13px/1.55 Manrope,system-ui,sans-serif;color:var(--dim);}
 .su-privacy b{color:var(--text);font-weight:700;}
+.su-ask{font:800 18px/1.3 Manrope,system-ui,sans-serif;color:var(--text);margin:0 2px 4px;}
+.su-ask+.su-sub{margin:0 2px 14px;}
 .su-choice{display:block;width:100%;text-align:left;min-height:76px;padding:14px 16px;margin:0 0 10px;border-radius:16px;border:1.5px solid var(--bord);background:var(--surf);color:var(--text);font:inherit;cursor:pointer;}
 .su-choice b{display:block;font:800 17px/1.25 Manrope,system-ui,sans-serif;margin-bottom:3px;}
 .su-choice span{display:block;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:var(--dim);}
@@ -1643,7 +1654,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 .ex-grp-c{font:700 13px Manrope,system-ui,sans-serif;color:var(--dim);min-width:22px;text-align:right;}
 .ex-grp-h[aria-expanded="true"]{background:var(--surf2);}
 .g-editpast{width:100%;height:46px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;}
-.ios-card{border:1.5px solid var(--orange);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--surf);} .ios-h{display:flex;gap:8px;align-items:center;font:800 15px Manrope,system-ui,sans-serif;color:var(--text);} .ios-t{font:500 13px/1.5 Manrope,system-ui,sans-serif;color:var(--dim);margin-top:6px;} .ios-steps{margin:8px 0 0;padding-left:20px;font:500 13px/1.55 Manrope,system-ui,sans-serif;color:var(--text);} .ios-steps li{margin:3px 0;} .ios-share{display:inline-block;font-size:15px;line-height:1;} .ios-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;} .ios-b .tr-go{height:44px;padding:0 18px;}
+.ios-card{border:1.5px solid var(--orange);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--surf);} .ios-h{display:flex;gap:8px;align-items:center;font:800 15px Manrope,system-ui,sans-serif;color:var(--text);} .ios-t{font:500 13px/1.5 Manrope,system-ui,sans-serif;color:var(--dim);margin-top:6px;} .ios-steps{margin:8px 0 0;padding-left:20px;font:500 13px/1.55 Manrope,system-ui,sans-serif;color:var(--text);} .ios-steps li{margin:3px 0;} .ios-steps b{font-weight:600;} .ios-share{display:inline-block;font-size:15px;line-height:1;} .ios-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;} .ios-b .tr-go{height:44px;padding:0 18px;}
 .g-safe{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:12px;border-radius:12px;border:1.5px solid var(--orange);font:500 13px/1.45 Manrope,system-ui,sans-serif;color:var(--text);} .g-safe>svg{flex:none;color:var(--orange);margin-top:2px;} .g-safe b{font-weight:700;} .g-safe .tr-go{display:block;margin-top:10px;min-height:42px;height:auto;padding:2px 16px;box-sizing:border-box;}
 .g-editbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:10px 12px;border-radius:12px;background:var(--surf2);font:600 13px/1.4 Manrope,system-ui,sans-serif;color:var(--text);}
 .g-editbar span{flex:1;}
@@ -2578,7 +2589,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.259</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.260</span>
       </div>
     </div>
   </div>
@@ -2643,8 +2654,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.259", d:"joulukuu 2026", items:[
-    "Kirjaa-sivun ryhmäotsikot (Treeni ja kuormitus, Päivässä poikkeavaa, Kivut, Terveys, Huomio) 17 px lihavina kuten Treeni-sivun osioiden otsikot. Ennen ne olivat 13 px eli pienempiä kuin korttien otsikot niiden alla (Aamupaino, Palautumisen tunne 15 px), ja Kivut oli kortin otsikkotyylillä isompi kuin samantasoiset ryhmät. Testi: test-polish.js."
+  {v:"2.18.260", d:"joulukuu 2026", items:[
+    "Aloitusnäkymä esittelysivun ilmeellä: yläosassa pystypunnertavan nostajan kuva, iso nimi Archivo-fontilla ja teksti Treenipäiväkirja niille, jotka haluavat kehittyä. Näkymä on aina tumma, koska teemaa ei ole vielä valittu. Yläpalkki on piilossa aloituksen ajan.",
+    "Aloituksen tietosuojateksti ilman lihavointia, ja iPhonen Koti-valikko-ohje tiiviimmäksi. iPhone-korttien vaiheissa lihavointi kevyemmäksi."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3135,12 +3147,14 @@ function renderSetupScreen(){
   if(!S.settings.tracking) S.settings.tracking={};
   const t=S.settings.tracking;
   if(SU_STEP!=="list"){
-    el.innerHTML=`<div class="su-head"><div class="su-h1">Tervetuloa Järkäleeseen</div>
-      <div class="su-sub">Mitä haluat tehdä ensin? Valinnan voi muuttaa milloin tahansa Asetuksista.</div></div>${inAppBrowser()?IN_APP_HTML():iosNeedsInstall()?IOS_SETUP_HTML():""}
-      <button class="su-choice" onclick="setupPick('gym')"><b>Kirjata treenejä</b><span>Oma tai valmentajan ohjelma, sarjat ja kilot salilla. Ohjelmaksi riittävät liikkeet, joita teet nyt. Vanhan historian voi tuoda Strongista tai Hevystä.</span></button>
+    el.innerHTML=`<div class="su-hero"><img src="aloitus.webp" alt="" width="720" height="900"><span class="su-mark" aria-hidden="true">J.</span>
+        <h1 class="su-name">Järkäle.</h1><div class="su-tag">Treenipäiväkirja niille, jotka haluavat kehittyä.</div></div>
+      ${inAppBrowser()?IN_APP_HTML():iosNeedsInstall()?IOS_SETUP_HTML():""}
+      <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan voi muuttaa myöhemmin Asetuksista.</div>
+      <button class="su-choice" onclick="setupPick('gym')"><b>Kirjata treenejä</b><span>Oma tai valmentajan ohjelma, sarjat ja kilot salilla. Vanhan historian voi tuoda Strongista tai Hevystä.</span></button>
       <button class="su-choice" onclick="setupPick('body')"><b>Seurata kehoa ja vointia</b><span>Paino, uni, palautuminen, kivut ja muut valitsemasi asiat.</span></button>
       <button class="su-choice" onclick="setupPick('both')"><b>Molempia</b><span>Treenit ja päiväseuranta samassa sovelluksessa.</span></button>
-      <div class="su-privacy"><b>Tietosi pysyvät sinulla.</b> Järkäleellä ei ole omaa palvelinta: kirjaukset tallentuvat tähän puhelimeen ja halutessasi omaan Google Driveesi. Ne eivät mene sovelluksen tekijälle eivätkä muille. (Valinnainen tekoälyanalyysi lähettää tietoja vain, jos otat sen itse käyttöön omalla avaimella.)</div>`;
+      <div class="su-privacy">Tietosi pysyvät sinulla. Järkäleellä ei ole omaa palvelinta: kirjaukset tallentuvat tähän puhelimeen ja halutessasi omaan Google Driveesi. Valinnainen tekoälyanalyysi lähettää tietoja vain, jos otat sen itse käyttöön omalla avaimella.</div>`;
     el.style.display="block"; return;
   }
   // v2.18.20: aloitusnäkymä samaan ilmeeseen muun sovelluksen kanssa (ryhmäkortit, kytkimet kuten Asetuksissa)
@@ -12233,7 +12247,7 @@ function iosDev(){ const u=navigator.userAgent||""; return /iPad/.test(u)||(navi
 function inAppBrowser(){ return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|LinkedInApp|Snapchat|TikTok|musical_ly|Line\//i.test(navigator.userAgent||""); }
 const IN_APP_HTML=()=>`<div class="ios-card"><div class="ios-h">Avaa Järkäle selaimessa</div><div class="ios-t">Olet sovelluksen sisäisessä selaimessa (esim. Instagram). Siinä tiedot voivat kadota, eikä Google Drive -varmuuskopio toimi.</div><ol class="ios-steps"><li>Paina oikean yläkulman <b>⋯</b>-valikkoa.</li><li>Valitse <b>Avaa selaimessa</b> (${isIOS()?"Safari":"Chrome"}).</li>${isIOS()?`<li>Lisää Järkäle sen jälkeen Koti-valikkoon: jakonappi <span class="ios-share" aria-hidden="true">⎙</span> → <b>Lisää Koti-valikkoon</b>.</li>`:`<li>Asenna Järkäle sen jälkeen Chromen valikosta: <b>Lisää aloitusnäyttöön</b>.</li>`}</ol></div>`;
 const IOS_STEPS=`<ol class="ios-steps"><li>Avaa tämä sivu <b>Safarissa</b>, jos käytät muuta selainta.</li><li>Paina jakonappia <span class="ios-share" aria-hidden="true">⎙</span> ja valitse <b>Lisää Koti-valikkoon</b>.</li><li>Avaa Järkäle Koti-valikosta ja käytä sitä jatkossa sieltä.</li></ol>`;
-const IOS_SETUP_HTML=()=>`<div class="ios-card"><div class="ios-h">${iosDev()==="iPad"?"iPadilla":"iPhonella"}: lisää Järkäle ensin Koti-valikkoon</div><div class="ios-t">Selaimessa käytettynä ${iosDev()} tai selain voi poistaa tietosi, esimerkiksi viikon käyttötauon jälkeen tai kun selaimen historia tyhjennetään. Koti-valikon Järkäle pitää ne tallessa, mutta aloittaa tyhjänä, joten tee tämä ennen kirjaamista.</div>${IOS_STEPS}</div>`;
+const IOS_SETUP_HTML=()=>`<div class="ios-card"><div class="ios-h">${iosDev()==="iPad"?"iPadilla":"iPhonella"}: lisää Järkäle ensin Koti-valikkoon</div><div class="ios-t">Selaimessa ${iosDev()} voi poistaa tietosi, esimerkiksi viikon tauon jälkeen. Koti-valikon Järkäle pitää ne tallessa, mutta aloittaa tyhjänä, joten tee tämä ennen kirjaamista.</div>${IOS_STEPS}</div>`;
 const IOS_LATER="jarkale-ios-later";
 // v2.18.187: riskissä oleva data konkreettisesti (iPhone, selain, ei Drivea): määrät ja aika, ja "Myöhemmin" lyhenee datan kertyessä
 function iosRiskStats(){
