@@ -466,7 +466,7 @@ html,body{font-family:Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;font
 .inj-addbtn{display:block;width:100%;min-height:44px;margin-bottom:8px;background:transparent;border:1.5px dashed var(--bord);border-radius:12px;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;text-align:left;padding:0 14px;}
 .inj-addbtn.open{border-style:solid;}
 .log-grp.grp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.grp-add{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--bord);background:transparent;color:var(--text);font:700 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;}
+.grp-add{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;text-align:center;border-style:solid;flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--bord);background:transparent;color:var(--text);font:700 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;}
 .grp-add:active{background:var(--surf2);}
 .inj-select{width:100%;min-height:44px;background:var(--surf2);border:none;border-radius:12px;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;box-sizing:border-box;}
 .inj-notes{width:100%;background:var(--surf2);border:none;border-radius:12px;color:var(--text);font:500 13px Manrope,system-ui,sans-serif;padding:10px 12px;resize:none;outline:none;box-sizing:border-box;margin-top:4px;}
@@ -2392,7 +2392,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
       <div id="day-factors" style="display:none;margin-bottom:12px"></div>
       <!-- v2.18.243: kivut näkyvissä (ydintä), ei lisäseurantojen takana -->
       <div id="track-injury-wrap"><div style="margin-bottom:12px">
-          <div class="log-grp">Kivut</div><!-- v2.18.259: ryhmäotsikko kuten Päivässä poikkeavaa (ennen kortin otsikkotyyli, isompi kuin ryhmät) -->
+          <div class="log-grp grp-row"><span>Kivut</span><span id="inj-add-slot"></span></div><!-- v2.18.266: + Lisää otsikon riville (renderInjurySelector) --><!-- v2.18.259: ryhmäotsikko kuten Päivässä poikkeavaa (ennen kortin otsikkotyyli, isompi kuin ryhmät) -->
           <!-- Jatkuvat kivut (renderPainCarry): edellisten päivien ratkaisemattomat kivut yhdellä napautuksella. v2.18.245: Kivut-osion sisällä, ei erillisenä korttina -->
           <div id="pain-carry" style="display:none" class="card"></div>
           <div id="injury-selector"></div>
@@ -2611,7 +2611,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.265</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.266</span>
       </div>
     </div>
   </div>
@@ -2676,8 +2676,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.265", d:"joulukuu 2026", items:[
-    "Päivässä poikkeavaa tiiviimmäksi: + Lisää on otsikon kanssa samalla rivillä (ennen erillinen koko levyinen katkoviivanappi otsikon alla). Avattuna samassa kohdassa Sulje."
+  {v:"2.18.266", d:"joulukuu 2026", items:[
+    "Kivut samaan malliin kuin Päivässä poikkeavaa: + Lisää on otsikon rivillä (ennen koko levyinen + Lisää kipupaikka -katkoviivanappi), avattuna samassa kohdassa Sulje. Pikavalinnat ja kipupaikkalista avautuvat otsikon alle kuten ennenkin."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -8755,9 +8755,12 @@ function renderInjurySelector(){
   // v2.16.7: kun kipuja on jo seurannassa, lisäysvalinnat piiloon yhden napin taakse
   // v2.18.245: lisäys aina napin takana (myös ilman kipuja): oletuksena näkyy vain tämän päivän ja jatkuvat kivut
   const addOpen=!!S.injuryAddOpen;
-  const addHTML=!addOpen?`<button class="inj-addbtn" onclick="S.injuryAddOpen=true;renderInjurySelector()">+ Lisää kipupaikka</button>`
+  // v2.18.266: + Lisää / Sulje otsikon rivillä kuten Päivässä poikkeavaa (ennen koko levyinen katkoviivanappi)
+  const slot=document.getElementById("inj-add-slot");
+  if(slot) slot.innerHTML=addOpen?`<button class="grp-add inj-addbtn open" onclick="S.injuryAddOpen=false;renderInjurySelector()">Sulje</button>`
+    :`<button class="grp-add inj-addbtn" aria-label="Lisää kipupaikka" onclick="S.injuryAddOpen=true;renderInjurySelector()">+ Lisää</button>`;
+  const addHTML=!addOpen?""
   :`<div style="margin-bottom:8px">
-    <button class="inj-addbtn open" onclick="S.injuryAddOpen=false;renderInjurySelector()">× Sulje lisäys</button>
     ${quick.length?`<div class="stars choice-wrap inj-quick">
       ${quick.map(p=>`<button onclick="addInjuryItem('${p.id}')">+ ${p.l}</button>`).join("")}
     </div>`:""}
