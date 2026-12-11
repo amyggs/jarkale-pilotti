@@ -2611,7 +2611,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.266</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.267</span>
       </div>
     </div>
   </div>
@@ -2676,8 +2676,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.266", d:"joulukuu 2026", items:[
-    "Kivut samaan malliin kuin Päivässä poikkeavaa: + Lisää on otsikon rivillä (ennen koko levyinen + Lisää kipupaikka -katkoviivanappi), avattuna samassa kohdassa Sulje. Pikavalinnat ja kipupaikkalista avautuvat otsikon alle kuten ennenkin."
+  {v:"2.18.267", d:"joulukuu 2026", items:[
+    "Treenin kesto korjautuu itse: jos treeni tallennettiin yli 15 min viimeisen sarjan jälkeen (esim. akku loppui salilla ja tallennus vasta kotona), kesto lasketaan viimeiseen sarjaan asti; jos aloitettiin yli 15 min ennen ensimmäistä sarjaa, kesto alkaa ensimmäisestä sarjasta. Laskenta sarjojen kellonajoista, tallennettu data ennallaan, joten myös vanhat treenit näkyvät oikein. Ilman sarja-aikoja (tuodut treenit) kesto ennallaan. Ei muokattavaa kenttää (harvinainen tilanne, ei uusia vaiheita)."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7134,7 +7134,8 @@ const PILOT_CHANGELOG=[
   {d:"11.12.2026", items:[
     "Kun tallennat treenin, yhteenvedon yläosassa on kuva ja treenin nimi. Kuva vaihtuu kerrasta toiseen.",
     "Treenin jakokuvassa on sama kuva ja treenin nimi isolla.",
-    "Tumma Järkäle-teema on rauhallisempi: keltaista on enää napeissa, valitussa välilehdessä ja ennätyksissä."
+    "Tumma Järkäle-teema on rauhallisempi: keltaista on enää napeissa, valitussa välilehdessä ja ennätyksissä.",
+    "Treenin kesto ei enää veny, jos tallennat treenin vasta myöhemmin: kesto lasketaan viimeiseen sarjaan asti. Korjaus näkyy myös aiemmissa treeneissä."
   ]},
   {d:"7.12.2026", items:[
     "Aamupainon vieressä on i-nappi: miten punnitaan, ja mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä).",
@@ -10724,7 +10725,7 @@ function renderLogGymCard(){
     // v2.18.149: päivän rasitus ja kulku näkyvät kortissa (samat tiedot kuin alla Treeni-osiossa), viimeisen treenin rivillä
     const oc=TRAINING_OUTCOMES.find(o=>o.id===S.training_outcome);
     const dayTxt=[S.training_load!=null?`rasitus ${S.training_load}`:"",oc?oc.kulku:""].filter(Boolean).map(t=>` · ${t}`).join("");
-    h=doneToday.map((s,i)=>{ const st=sessionStats(s); return `<div class="tw"><span class="ic done">${ico("check",20)}</span><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${st.done} liikettä · ${st.sets} sarjaa${s.endedAt?` · ${durTxt(s.endedAt-s.startedAt).replace(/ /g,"\u00a0")}`:""}${i===doneToday.length-1?dayTxt:""}</div></div><button class="tr-go ghost" onclick="openSession('${s.id}')">Avaa</button></div>`; }).join("");
+    h=doneToday.map((s,i)=>{ const st=sessionStats(s); return `<div class="tw"><span class="ic done">${ico("check",20)}</span><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${st.done} liikettä · ${st.sets} sarjaa${s.endedAt?` · ${durTxt(sessionDur(s)).replace(/ /g,"\u00a0")}`:""}${i===doneToday.length-1?dayTxt:""}</div></div><button class="tr-go ghost" onclick="openSession('${s.id}')">Avaa</button></div>`; }).join("");
   }
   // v2.18.17: ei Aloita-tilaa lepopäivinä (oli käytännössä kehote). v2.18.114: suunniteltuna treenipäivänä (Tavoitteet → treenipäivät)
   // näytetään seuraava treeni kierrossa. Ilman viikkorytmiä ei mitään, kuten ennenkin.
@@ -10874,7 +10875,7 @@ function gHistListHTML(hist){
   if(names.length>=2) h+=`<div class="hist-f" role="group" aria-label="Suodata treenin mukaan"><button class="chip${GU.histF==null?" on":""}" aria-pressed="${GU.histF==null}" onclick="gHistFilter(null)">Kaikki</button>${names.map(n=>`<button class="chip${GU.histF===n?" on":""}" aria-pressed="${GU.histF===n}" onclick='gHistFilter(${esc(JSON.stringify(n))})'>${esc(n)}</button>`).join("")}</div>`;
   const list=GU.histF==null?hist:hist.filter(s=>(s.dayName||"Treeni")===GU.histF);
   const row=(s,sub)=>{ const st=sessionStats(s);
-    return `<button class="tr-row tr-btn${sub?" tr-sub":""}" onclick="openSession('${s.id}')"><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${gDay(s.date)} · ${st.done<st.exN?`${st.done}/${st.exN}`:st.done} liikettä · ${st.sets} sarjaa${s.endedAt-s.startedAt>60000&&s.endedAt-s.startedAt<6*3600000?` · ${durTxt(s.endedAt-s.startedAt)}`:""}</div></div><span class="chev">›</span></button>`; };
+    return `<button class="tr-row tr-btn${sub?" tr-sub":""}" onclick="openSession('${s.id}')"><div class="t"><div class="n">${esc(s.dayName)}</div><div class="s">${gDay(s.date)} · ${st.done<st.exN?`${st.done}/${st.exN}`:st.done} liikettä · ${st.sets} sarjaa${sessionDur(s)>60000&&sessionDur(s)<6*3600000?` · ${durTxt(sessionDur(s))}`:""}</div></div><span class="chev">›</span></button>`; };
   // v2.18.256: yksi kortti. Ylimpänä viisi viimeisintä (kattaa 3–4 päivän jaon kierroksen), sen alla kaikki kuukaudet avattavina riveinä
   // (myös viisi viimeisintä kuukautensa alla: ylin ryhmä on pikakatsaus, kuukaudet arkisto). Suodatettuna kuukaudet ovat valmiiksi auki.
   // Ennen kuukaudet olivat erillisinä kortteina ja vanhempiin pääsi Näytä lisää -napilla, jolloin lista kasvoi koko ajan.
@@ -10986,6 +10987,18 @@ const setsTxt=sets=>{
 
 // ── Treenin yhteenveto (v2.17.8): näkyy lopetuksen jälkeen ja historiassa. Kuvaileva: mitä tehtiin, ennätykset
 // todellisista sarjoista (isPR) ja vertailu edelliseen kertaan. Jaettavissa tekstinä puhelimen jakovalikolla.
+// v2.18.267: kesto sarjojen kellonajoista, jos treeni tallennettiin selvästi viimeisen sarjan jälkeen (esim. akku loppui salilla,
+// tallennus vasta kotona) tai aloitettiin selvästi ennen ensimmäistä sarjaa. Tallennettuun dataan ei kosketa: laskenta vain näyttöä varten.
+// Ajat käytetään vain, jos ne osuvat treenin sisään (menneelle päivälle siirretyssä treenissä sarja-ajat eivät siirry → ei korjausta).
+const DUR_SLACK=15*60000;
+function sessionDur(s){
+  const st=s.startedAt, end=s.endedAt||Date.now(); let a=st, b=end, f=Infinity, l=-Infinity;
+  (s.exercises||[]).forEach(e=>(e.sets||[]).forEach(r=>{ if(r.done&&r.at&&r.at>=st&&r.at<=end){ if(r.at<f) f=r.at; if(r.at>l) l=r.at; } }));
+  if(f===Infinity) return end-st;
+  if(s.endedAt&&end-l>DUR_SLACK) b=l;
+  if(f-st>DUR_SLACK) a=f;
+  return Math.max(0,b-a);
+}
 function sessionSummary(s){
   const st=sessionStats(s);
   const rows=[], prs=[];
@@ -11013,7 +11026,7 @@ function sessionSummary(s){
     rows.push({ex,done,all:doneRows(ex),dir,prev,pr:prSets.length?prs[prs.length-1]:null});
   });
   const first=!G.sessions.some(x=>x.id!==s.id&&x.endedAt&&x.startedAt<s.startedAt);
-  return {st,rows,prs,first,dur:s.endedAt?s.endedAt-s.startedAt:Date.now()-s.startedAt};
+  return {st,rows,prs,first,dur:sessionDur(s)};
 }
 const DIR_SYM={up:"↑",down:"↓",same:"→"};
 // v2.18.96: ennätys näkyy liikkeen omalla rivillä (ei erillistä ennätyslistaa): ennätyssarja, aiempi paras ja arvioitu 1RM
