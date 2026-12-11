@@ -465,6 +465,9 @@ html,body{font-family:Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;font
 .inj-res{display:flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;border:none;background:transparent;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;padding:0;}
 .inj-addbtn{display:block;width:100%;min-height:44px;margin-bottom:8px;background:transparent;border:1.5px dashed var(--bord);border-radius:12px;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;text-align:left;padding:0 14px;}
 .inj-addbtn.open{border-style:solid;}
+.log-grp.grp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.grp-add{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--bord);background:transparent;color:var(--text);font:700 14px Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;}
+.grp-add:active{background:var(--surf2);}
 .inj-select{width:100%;min-height:44px;background:var(--surf2);border:none;border-radius:12px;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;padding:0 12px;outline:none;box-sizing:border-box;}
 .inj-notes{width:100%;background:var(--surf2);border:none;border-radius:12px;color:var(--text);font:500 13px Manrope,system-ui,sans-serif;padding:10px 12px;resize:none;outline:none;box-sizing:border-box;margin-top:4px;}
 .td-chips .chip{padding:6px 2px;}
@@ -2608,7 +2611,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.264</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.265</span>
       </div>
     </div>
   </div>
@@ -2673,8 +2676,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.264", d:"joulukuu 2026", items:[
-    "Vaalea Järkäle-teema: valittu välilehti alapalkissa keltainen (ennen musta), kuten tummassa. Muuten vaalea pysyy ennallaan."
+  {v:"2.18.265", d:"joulukuu 2026", items:[
+    "Päivässä poikkeavaa tiiviimmäksi: + Lisää on otsikon kanssa samalla rivillä (ennen erillinen koko levyinen katkoviivanappi otsikon alla). Avattuna samassa kohdassa Sulje."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -8332,10 +8335,11 @@ function renderDayFactors(){
   // v2.18.246: poikkeama on harvinainen, joten valinnat ovat napin takana (sama malli kuin Kivut: otsikko + "+ Lisää").
   // Valittu poikkeama pitää valinnat näkyvissä. (v2.18.244–245 valinnat olivat aina auki ja veivät tilaa joka päivä.)
   if(!sel.length&&!S.showDayFactors){
-    el.innerHTML=`<div class="log-grp">Päivässä poikkeavaa</div><button class="inj-addbtn df-add" onclick="S.showDayFactors=true;renderDayFactors()">+ Lisää poikkeama</button>`;
+    // v2.18.265: + Lisää otsikon kanssa samalle riville (Akun palaute: erillinen katkoviivanappi näytti orvolta ja vei tilaa)
+    el.innerHTML=`<div class="log-grp grp-row"><span>Päivässä poikkeavaa</span><button class="grp-add df-add" onclick="S.showDayFactors=true;renderDayFactors()">+ Lisää</button></div>`;
     return;
   }
-  el.innerHTML=`<div class="log-grp">Päivässä poikkeavaa</div>${sel.length?"":`<button class="inj-addbtn open df-add df-close2" onclick="S.showDayFactors=false;renderDayFactors()">× Sulje</button>`}
+  el.innerHTML=`<div class="log-grp grp-row"><span>Päivässä poikkeavaa</span>${sel.length?"":`<button class="grp-add df-add df-close2" onclick="S.showDayFactors=false;renderDayFactors()">Sulje</button>`}</div>
     <div class="stars choice-wrap">${vis.map(f=>`<button class="${sel.includes(f.id)?"active":""}" aria-pressed="${sel.includes(f.id)}" aria-label="${f.l}" onclick="toggleDayFactor('${f.id}')">${f.s||f.l}</button>`).join("")}</div>`;
 }
 
