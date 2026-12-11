@@ -2598,7 +2598,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.261</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.262</span>
       </div>
     </div>
   </div>
@@ -2663,8 +2663,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.261", d:"joulukuu 2026", items:[
-    "Nostajien kuvat sovellukseen kahteen kohtaan, joissa ei tehdä työtä: juuri tallennetun treenin yhteenvedon yläosassa matala kuvakaistale ja päivän nimi (kuva vaihtuu viiden välillä), ja tyhjällä Treeni-sivulla ennen ensimmäistä ohjelmaa kuva ja teksti Oma ohjelma. Viime kerran luvut valmiina salilla. Kuvakortti toimii kaikissa teemoissa. Historiasta avatussa treenissä kuvaa ei näytetä."
+  {v:"2.18.262", d:"joulukuu 2026", items:[
+    "Treenin jakokuvan otsakkeena kuvakaistale kuten yhteenvedossa: logo, treenin nimi Archivo-fontilla ja nostaja oikealla. Pitkä nimi jaetaan kahdelle riville ja fontti pienenee tarvittaessa. Leima kaistaleen alareunassa. Jokaisella treenillä on pysyvä kuva, joten yhteenveto ja jakokuva näyttävät saman."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3141,6 +3141,7 @@ function setupPick(mode){
   renderSetupScreen();
 }
 const G_PHOTOS=5;
+function gPhotoName(s){ const i=Math.max(0,(G.sessions||[]).findIndex(x=>x.id===s.id)); return "treeni-"+(1+i%G_PHOTOS); }
 function gPhoto(t,sub,img,tall){ return `<div class="g-photo${tall?" tall":""}"><img src="${img}.webp" alt="" width="${tall?800:840}" height="${tall?500:350}"><div class="t"><b>${t}</b>${sub?`<span>${sub}</span>`:""}</div></div>`; }
 function renderSetupScreen(){
   const el=document.getElementById("setup-screen"); if(!el) return;
@@ -7118,7 +7119,8 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"11.12.2026", items:[
-    "Kun tallennat treenin, yhteenvedon yläosassa on kuva ja treenin nimi. Kuva vaihtuu kerrasta toiseen."
+    "Kun tallennat treenin, yhteenvedon yläosassa on kuva ja treenin nimi. Kuva vaihtuu kerrasta toiseen.",
+    "Treenin jakokuvassa on sama kuva ja treenin nimi isolla."
   ]},
   {d:"7.12.2026", items:[
     "Aamupainon vieressä on i-nappi: miten punnitaan, ja mitä tehdä, jos punnitus jää väliin (jätä tyhjäksi, keskiarvo lasketaan vain punnituista päivistä).",
@@ -11104,10 +11106,13 @@ async function gSessionImage(s,opt){
   const FB=probe(".g-sum-list .nm",'Manrope, system-ui, sans-serif'), FN=probe(".g-sum-kpi b",FB), FH=probe(".tr-h1",FB);
   const K=2.6, W=412, P=20, IW=W-2*P;
   const logo=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src="./icon-192.png?v=4"; });
+  const photo=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src="./"+gPhotoName(s)+".webp"; });
+  try{ await document.fonts.load('820 40px "Archivo"'); }catch(_){}
+  const FA='"Archivo", '+FH, TW=Math.round(W*.6)-P;
   const stampSvg=gStampHTML(s,false).replace(/^[\s\S]*?(<svg)/,"$1").replace(/<\/div>\s*$/,"").replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" ').replace(/currentColor/g,C.acc).replace(/font-weight="800"/g,'font-weight="800" font-family="sans-serif"');
   const stamp=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(stampSvg); });
   const cv=document.createElement("canvas"), x=cv.getContext("2d");
-  const font=(w,sz,f)=>{ x.font=`${w} ${sz}px ${f}`; };
+  const font=(w,sz,f)=>{ x.font=`${w} ${sz}px ${f}`; if("fontStretch" in x) x.fontStretch=f===FA?"condensed":"normal"; };
   const wrap=(t,maxW)=>{ const out=[]; let line=""; String(t).split(/\s+/).forEach(wd=>{ const tst=line?line+" "+wd:wd; if(x.measureText(tst).width>maxW&&line){ out.push(line); line=wd; } else line=tst; }); if(line) out.push(line); return out.length?out:[""]; };
   const rr=(X,Y,w,h,r,fill)=>{ x.beginPath(); x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h); x.fillStyle=fill; x.fill(); };
   const durOk=S2.dur>60000&&S2.dur<6*3600000;
@@ -11116,15 +11121,19 @@ async function gSessionImage(s,opt){
   const render=M=>{
     const draw=!!M; let y=P;
     if(draw){ x.fillStyle=C.bg; x.fillRect(0,0,W,M.h); card(M); }
-    // otsake: logo + Järkäle, leima oikealle
-    if(draw&&logo) x.drawImage(logo,P,y,30,30);
-    font(800,18,FH); if(draw){ x.fillStyle=C.text; x.textBaseline="middle"; x.fillText("Järkäle",P+38,y+15); }
-    if(draw&&stamp){ x.save(); x.translate(W-P-40,y+38); x.rotate(-12*Math.PI/180); x.globalAlpha=.9; x.drawImage(stamp,-40,-40,80,80); x.restore(); }
-    y+=46;
-    font(800,24,FH); const tl=wrap(s.dayName,IW-90); x.textBaseline="top";
-    tl.forEach(l=>{ if(draw){ x.fillStyle=C.text; x.fillText(l,P,y); } y+=30; });
+    // v2.18.262: otsakkeena kuvakaistale kuten yhteenvedossa: sama kuva, treenin nimi Archivo-fontilla, logo vasemmalla ylhäällä
+    let fz=40; font(820,fz,FA); let tl=wrap((s.dayName||"Treeni")+".",TW);
+    while(tl.length>2&&fz>24){ fz-=2; font(820,fz,FA); tl=wrap((s.dayName||"Treeni")+".",TW); }
+    const lh=Math.round(fz*.95), bh=Math.max(190,P+30+18+tl.length*lh+20);
+    if(draw){ x.fillStyle="#000"; x.fillRect(0,0,W,bh);
+      if(photo){ const sc=Math.max(W/photo.width,bh/photo.height), dw=photo.width*sc, dh=photo.height*sc; x.drawImage(photo,W-dw,(bh-dh)/2,dw,dh); }
+      if(logo) x.drawImage(logo,P,P,30,30);
+      font(800,17,FH); x.fillStyle="#f3f2ee"; x.textBaseline="middle"; x.fillText("Järkäle",P+38,P+15);
+      font(820,fz,FA); x.textBaseline="alphabetic"; x.fillStyle="#f3f2ee"; tl.forEach((l,k)=>x.fillText(l,P,bh-18-(tl.length-1-k)*lh)); }
+    if(draw&&stamp){ x.save(); x.translate(W-P-40,bh); x.rotate(-12*Math.PI/180); x.drawImage(stamp,-40,-40,80,80); x.restore(); }
+    y=bh+16; x.textBaseline="top";
     if(sessionProgLine(s)){ font(700,14,FB); wrap(sessionProgLine(s),IW-90).forEach(l=>{ if(draw){ x.fillStyle=C.text; x.fillText(l,P,y+2); } y+=20; }); }
-    font(600,14,FB); if(draw){ x.fillStyle=C.dim; x.fillText(`${gDay(s.date)} · ${S2.st.done} liikettä · ${S2.st.sets} sarjaa${durOk?` · ${durTxt(S2.dur)}`:""}`,P,y+2); } y+=30;
+    font(600,14,FB); wrap(`${gDay(s.date)} · ${S2.st.done} liikettä · ${S2.st.sets} sarjaa${durOk?` · ${durTxt(S2.dur)}`:""}`,IW-90).forEach(l=>{ if(draw){ x.fillStyle=C.dim; x.fillText(l,P,y+2); } y+=20; }); y+=10;
     // v2.18.107: ennätykset isona ylös
     const bp=bestPR(S2);
     if(bp){ const hy=y; font(800,44,FN); const nw=x.measureText(String(S2.prs.length)).width;
@@ -11311,7 +11320,7 @@ function gymSessionHTML(s){
   let h=`<div class="view-hero">${gBackLink(live?"Treeni (jatkuu taustalla)":"Treeni")}<div class="tr-hero-row"><div style="min-width:0;flex:1"><div class="tr-h1">${esc(s.dayName)}</div>
     <div class="tr-h2">${live?`Aloitettu ${s.date===today()?"":gDay(s.date)+" "}<span data-raw>${hhmm(s.startedAt)}</span> · ${st.done}/${st.exN} liikettä`:`${gDay(s.date)} · ${st.done} liikettä · ${st.sets} sarjaa`}</div>${s.free&&(live||GU.editPast===s.id)?gSessDateHTML(s):""}</div>
     ${live&&!GU.finishing?`<button class="tr-pill dark" onclick="gOpenFinish()">Lopeta</button>`:""}</div>${live?gProgHTML(s):""}</div>`;
-  if(!live&&GU.editPast!==s.id&&GU.justFinished===s.id) h+=gPhoto(esc(s.dayName||"Treeni")+".","","treeni-"+(1+(G.sessions||[]).length%G_PHOTOS));
+  if(!live&&GU.editPast!==s.id&&GU.justFinished===s.id) h+=gPhoto(esc(s.dayName||"Treeni")+".","",gPhotoName(s));
   if(!live&&GU.editPast!==s.id) h+=gymSummaryHTML(s,GU.justFinished===s.id);   // v2.18.135: muokatessa yhteenveto piiloon, sarjat heti näkyviin
   // v2.18.56: tallennettu treeni avautuu vain luettavaksi; muokkaus erikseen, ettei vanhaa treeniä muuteta vahingossa
   if(!live&&GU.editPast!==s.id&&s.free&&!s.savedProgramId&&s.exercises.some(e=>doneSets(e).length)) h+=`<button class="tr-row tr-btn g-saveprog" onclick="gSaveAsProgram('${s.id}')"><div class="t"><div class="n">Tallenna ohjelmaksi</div><div class="s">Tee tämän treenin liikkeistä ja sarjamääristä ohjelma</div></div><span class="ch">›</span></button>`;
