@@ -977,6 +977,12 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 /* Treeni käynnissä */
 .ex{display:block;width:100%;box-sizing:border-box;text-align:left;border:none;font:inherit;background:var(--surf);border-radius:16px;padding:14px 14px 8px;margin-bottom:10px;position:relative;color:var(--text);}
 .ex.active{box-shadow:inset 4px 0 0 var(--hi,var(--seg-on));}
+/* v2.18.270: siirretyn liikkeen hetkellinen korostus (näkyy myös vähennetyillä animaatioilla) */
+@keyframes gMovedHi{0%,45%{outline-color:var(--mv)}100%{outline-color:transparent}}
+.g-moved{--mv:var(--hi,var(--seg-on));outline:2px solid transparent;outline-offset:-2px;animation:gMovedHi 1.2s ease-out;}
+[data-theme="light"] .g-moved{--mv:var(--text);}
+[data-exk],[data-edk]{scroll-margin-top:84px;}
+@media(prefers-reduced-motion:reduce){.g-moved{animation-duration:1.2s!important}}
 .ex.mini{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:13px 14px;}
 /* v2.18.93: nimelle vähintään 9 em ennen kuin sarjateksti siirtyy omalle rivilleen; ennen nimi puristui kapeaksi ja katkesi kesken sanan. */
 .ex.mini .ex-n{font-size:15px;flex:1 1 9em;min-width:0;overflow-wrap:break-word;}
@@ -2612,7 +2618,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.269</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.270</span>
       </div>
     </div>
   </div>
@@ -2677,8 +2683,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.269", d:"joulukuu 2026", items:[
-    "Treenin yhteenvedon ja jakokuvan kuva valitaan treenin mukaan: treenityypin (tai sen puuttuessa treenin nimen) ensimmäinen tunnistettu lihasryhmä ratkaisee (rinta, olkapäät, selkä, jalat, takaketju, kädet), muuten neutraali levypino. Uudet välinekuvat ilman ihmisiä korvaavat vaihtuvat kuvat treeni-1…5, joissa liike ei vastannut treeniä (esim. jalkatreenissä pystypunnerrus)."
+  {v:"2.18.270", d:"joulukuu 2026", items:[
+    "Liikkeen siirto ylös tai alas näkyy: kortit liukuvat uusille paikoilleen, siirretty liike korostuu hetken ja vierii tarvittaessa esiin. Treenin aikana liikkeen valikko jää auki, joten useamman paikan siirto onnistuu peräkkäisillä napautuksilla. Sama ohjelman muokkauksessa. Vähennetyillä animaatioilla pelkkä korostus."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7136,6 +7142,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"13.12.2026", items:[
+    "Kun siirrät liikettä ylös tai alas, näet sen liukuvan uuteen paikkaan ja korostuvan hetken. Treenin aikana valikko jää auki, joten voit siirtää liikettä useamman paikan peräkkäin.",
     "Treenin yhteenvedon kuva vastaa nyt treeniä: jalkatreenissä on kyykkyteline, rintatreenissä penkki ja niin edelleen. Jos treenin nimestä ei tunnista lihasryhmää, kuvana on levypino."
   ]},
   {d:"11.12.2026", items:[
@@ -10195,7 +10202,20 @@ function gSessGoal(sid,ei,v){
 }
 function gSkip(sid,ei){ const s=gSession(sid); const ex=s.exercises[ei]; ex.skipped=!ex.skipped; GU.menu=null; gymSave(); renderGym(); }
 async function gRemoveEx(sid,ei){ const s=gSession(sid); const ex=s.exercises[ei]; if(doneSets(ex).length&&!await jConfirm(`Poistetaanko ${ex.name} ja sen kirjatut sarjat tästä treenistä?`,{ok:"Poista",danger:true})) return; s.exercises.splice(ei,1); GU.menu=null; gymSave(); renderGym(); }
-function gMoveEx(sid,ei,d){ const s=gSession(sid); const a=s.exercises; const j=ei+d; if(j<0||j>=a.length) return; [a[ei],a[j]]=[a[j],a[ei]]; GU.menu=null; gymSave(); renderGym(); }
+// v2.18.270: siirto näkyväksi. Kortit liukuvat uusille paikoilleen (FLIP), siirretty saa hetken korostuksen ja vierii esiin.
+// Valikko jää auki siirretylle liikkeelle, jotta usean paikan siirto onnistuu peräkkäisillä napautuksilla.
+function gFlip(attr,movedKey,render){
+  const t0={}; document.querySelectorAll(`[${attr}]`).forEach(el=>{ t0[el.getAttribute(attr)]=el.getBoundingClientRect().top; });
+  render();
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce) document.querySelectorAll(`[${attr}]`).forEach(el=>{ const y=t0[el.getAttribute(attr)]; if(y==null||!el.animate) return; const dy=y-el.getBoundingClientRect().top;
+    if(Math.abs(dy)>1) el.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:240,easing:"cubic-bezier(.2,.8,.2,1)"}); });
+  const m=document.querySelector(`[${attr}="${movedKey}"]`); if(!m) return;
+  m.classList.remove("g-moved"); void m.offsetWidth; m.classList.add("g-moved"); setTimeout(()=>m.classList.remove("g-moved"),1300);
+  // vieritys vasta liukuman jälkeen: kesken animaation sijainti sisältää siirtymän (transform) ja vierittäisi väärään kohtaan
+  setTimeout(()=>{ if(!m.isConnected) return; const r=m.getBoundingClientRect(); if(r.top<80||r.top>innerHeight-160) m.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"}); },reduce?0:260);
+}
+function gMoveEx(sid,ei,d){ const s=gSession(sid); const a=s.exercises; const j=ei+d; if(j<0||j>=a.length) return; const id=a[ei].id; [a[ei],a[j]]=[a[j],a[ei]]; gymSave(); gFlip("data-exk",id,renderGym); }
 async function gRenameEx(sid,ei){
   const inp=document.getElementById("g-rename"); const v=inp&&inp.value.trim(); if(!v) return;
   const s=gSession(sid); const ex=s.exercises[ei];
@@ -11380,13 +11400,13 @@ function gymSessionHTML(s){
     const sid=s.id, done=doneSets(ex), allDone=ex.sets.length&&ex.sets.every(r=>r.done||r.kind), mainN=ex.sets.filter(r=>!r.kind).length;
     const prev=prevFor(ex.key,s);
     if(ex.skipped&&GU.menu!==ex.id){
-      h+=`<div class="ex mini skipped"><span class="ex-n">${esc(ex.name)}</span><span class="st">Ohitettu</span><button class="g-link" style="margin:0" onclick="gSkip('${sid}',${ei})">Palauta</button></div>`; return;
+      h+=`<div class="ex mini skipped" data-exk="${ex.id}"><span class="ex-n">${esc(ex.name)}</span><span class="st">Ohitettu</span><button class="g-link" style="margin:0" onclick="gSkip('${sid}',${ei})">Palauta</button></div>`; return;
     }
     if(live&&exMini(s,ex,ei)&&GU.menu!==ex.id){
-      h+=`<button class="ex mini${G_FLASH.has("mini-"+ex.id)?" pop":""}" onclick="GU.expanded['${ex.id}']=true;renderGym()"><span class="ok"${allDone?"":` style="color:var(--dim)"`}>${ico("check",18)}</span><span class="ex-n">${esc(ex.name)}</span><span class="st">${setsTxt(doneRows(ex))}${ex.feel?` · ${feelTxt(ex.feel).toLowerCase()}`:""}${allDone?"":`<br>${done.length}/${mainN} sarjaa`}</span></button>`; return;
+      h+=`<button class="ex mini${G_FLASH.has("mini-"+ex.id)?" pop":""}" data-exk="${ex.id}" onclick="GU.expanded['${ex.id}']=true;renderGym()"><span class="ok"${allDone?"":` style="color:var(--dim)"`}>${ico("check",18)}</span><span class="ex-n">${esc(ex.name)}</span><span class="st">${setsTxt(doneRows(ex))}${ex.feel?` · ${feelTxt(ex.feel).toLowerCase()}`:""}${allDone?"":`<br>${done.length}/${mainN} sarjaa`}</span></button>`; return;
     }
     const prevSets=setsBefore(ex.key,s);
-    h+=`<div class="ex${live&&ei===firstOpen?" active":""}" data-ex="${ex.id}">
+    h+=`<div class="ex${live&&ei===firstOpen?" active":""}" data-ex="${ex.id}" data-exk="${ex.id}">
       <div class="ex-top">${GU.rename===ex.id?`<input class="g-in" id="g-rename" value="${esc(ex.name)}" style="flex:1" oninput="exSugInto('g-rename-sug',this.value,'g-rename')" onkeydown="if(event.key==='Enter')gRenameEx('${sid}',${ei})"><button class="tr-go" onclick="gRenameEx('${sid}',${ei})">OK</button>`
         :`<span class="ex-n">${esc(ex.name)}</span><button class="ex-more" aria-label="Lisätoiminnot" onclick="GU.menu=GU.menu==='${ex.id}'?null:'${ex.id}';GU.rename=null;renderGym()">⋯</button>`}</div>${GU.rename===ex.id?`<div id="g-rename-sug"></div>`:""}`;
     if(GU.menu===ex.id&&GU.rename!==ex.id){
@@ -11485,9 +11505,9 @@ function gymEditHTML(p){
     h+=`<div class="ed-day"><div class="ed-dn"><input class="g-day-in" value="${esc(d.name)}" aria-label="Treenipäivän nimi" oninput="gEdit(p=>p.days[${di}].name=this.value.trim()||'Treenipäivä')"><span>${d.exercises.length} liikettä</span></div>`;
     d.exercises.forEach((e,xi)=>{
       const open=GU.openEx===e.id;
-      h+=`<button class="ed-l${open?" open":""}" onclick="GU.openEx=GU.openEx==='${e.id}'?null:'${e.id}';renderGym()"><span class="x">${esc(e.name)}${e.note&&!open?`<span class="ed-note">${esc(e.note)}</span>`:""}${histOf(e)&&!open?`<span class="ed-note ed-hl">Historia: ${esc(histOf(e).name)}</span>`:""}</span><span class="g">${goalTxt(e)||"ei tavoitetta"}</span></button>`;
+      h+=`<button class="ed-l${open?" open":""}" data-edk="${e.id}" onclick="GU.openEx=GU.openEx==='${e.id}'?null:'${e.id}';renderGym()"><span class="x">${esc(e.name)}${e.note&&!open?`<span class="ed-note">${esc(e.note)}</span>`:""}${histOf(e)&&!open?`<span class="ed-note ed-hl">Historia: ${esc(histOf(e).name)}</span>`:""}</span><span class="g">${goalTxt(e)||"ei tavoitetta"}</span></button>`;
       if(open){ const ho=histOf(e);
-        h+=`<div class="ed-form">
+        h+=`<div class="ed-form" data-edk="${e.id}-f">
           <input class="g-in" id="g-exn-${e.id}" value="${esc(e.name)}" aria-label="Liikkeen nimi" placeholder="Liikkeen nimi" oninput="exSugInto('g-exn-sug-${e.id}',this.value,this.id)" onchange="gEdit(p=>{const x=p.days[${di}].exercises[${xi}];x.name=this.value.trim()||x.name;const k=exResolveKey(x.name);const o=gKnownEx()[k];if(k!==x.key&&o&&o.n)x.key=k;});renderGym()"><div id="g-exn-sug-${e.id}"></div>
           <input class="g-in" value="${esc(goalInputTxt(e))}" aria-label="Tavoite" placeholder="Tavoite, esim. 3x8-10 80" onchange="gSetGoal(${di},${xi},this.value)">
           <input class="g-in" value="${esc(e.note||"")}" aria-label="Ohje" placeholder="Ohje (valinnainen)" onchange="gEdit(p=>p.days[${di}].exercises[${xi}].note=this.value.trim())">
@@ -11525,7 +11545,7 @@ function gSetGoal(di,xi,v){
   });
   renderGym();
 }
-function gMoveTplEx(di,xi,d){ gEdit(p=>{ const a=p.days[di].exercises; const j=xi+d; if(j<0||j>=a.length) return; [a[xi],a[j]]=[a[j],a[xi]]; }); renderGym(); }
+function gMoveTplEx(di,xi,d){ const p0=gProg(GU.progId), x0=p0&&p0.days[di]&&p0.days[di].exercises[xi]; gEdit(p=>{ const a=p.days[di].exercises; const j=xi+d; if(j<0||j>=a.length) return; [a[xi],a[j]]=[a[j],a[xi]]; }); if(x0) gFlip("data-edk",x0.id,renderGym); else renderGym(); }
 function gMoveDay(di,d){ gEdit(p=>{ const a=p.days; const j=di+d; if(j<0||j>=a.length) return; [a[di],a[j]]=[a[j],a[di]]; }); renderGym(); }
 async function gDelDay(di){ const p=gProg(GU.progId); if(!await jConfirm(`Poistetaanko treenipäivä ${p.days[di].name} ohjelmasta? Tehdyt treenit säilyvät historiassa.`,{ok:"Poista",danger:true})) return; gEdit(p=>p.days.splice(di,1)); renderGym(); }
 function gCopyProg(){
