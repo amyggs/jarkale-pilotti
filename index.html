@@ -1692,6 +1692,10 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 .jdlg-h img{width:22px;height:22px;border-radius:6px;}
 .jdlg-t{font:700 17px/1.35 Manrope,system-ui,sans-serif;color:var(--text);}
 .jdlg-m{font:500 14px/1.5 Manrope,system-ui,sans-serif;color:var(--dim);margin-top:8px;white-space:pre-wrap;}
+/* v2.18.273: seurannan tietonappi Asetuksissa */
+.trk-i{flex:0 0 auto;display:inline-grid;place-items:center;width:22px;height:22px;margin-left:8px;margin-right:12px;border-radius:50%!important;border:1.5px solid color-mix(in srgb,var(--text) 45%,transparent);background:transparent;color:var(--text);font:700 12px/1 Manrope,system-ui,sans-serif;font-style:italic;cursor:pointer;padding:0;}
+.trk-i::before{content:"";position:absolute;inset:-11px;}
+.trk-i{position:relative;}
 .jdlg-a{display:flex;gap:8px;margin-top:16px;}
 .jdlg-chk{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font:600 14px Manrope,system-ui,sans-serif;color:var(--text);cursor:pointer;}
 .jdlg-chk input{width:20px;height:20px;accent-color:var(--orange);}
@@ -2621,7 +2625,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.272</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.273</span>
       </div>
     </div>
   </div>
@@ -2686,8 +2690,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.272", d:"joulukuu 2026", items:[
-    "Aloituksen Mitä haluat seurata? -listassa jokaisella valinnalla on lyhyt kuvaus siitä, mitä kirjataan ja miksi (esim. kehityskuvat, palautuminen, FFMI). TRACK_DESC."
+  {v:"2.18.273", d:"joulukuu 2026", items:[
+    "Asetusten seurantakytkimillä i-nappi, joka kertoo mitä kirjataan, miksi ja missä (TRACK_INFO).",
+    "Aloituksessa Molempia valinnut siirtyy seurantalistan jälkeen Treeni-välilehdelle ohjelman lisäämiseen, jos ohjelmaa ei vielä ole. Aloituksen ensimmäinen näkymä mainitsee, että ulkoasun voi vaihtaa Asetuksista."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -2997,6 +3002,28 @@ const TRACK_DESC={
   medications:"Omat lääkkeet ja niiden ottaminen.",
   notes:"Vapaa teksti päivän huomioille."
 };
+// v2.18.273: Asetusten seurantakytkimille ⓘ-tietoikkuna: mitä kirjataan, miksi ja missä
+const TRACK_INFO={
+  weight:["Aamupaino kiloina, mieluiten samaan aikaan aamulla.","Päiväpaino heiluu nesteiden ja ruoan mukaan. Trendit-sivu näyttää 7 päivän liukuvan keskiarvon ja muutoksen viikossa, joten suunta näkyy heilunnasta huolimatta.","Kirjaa-sivulla. Puuttuva päivä ei haittaa."],
+  sleep:["Yöunen pituus tunteina ja minuutteina.","Lyhyt uni näkyy usein palautumisessa ja treenin kulussa. Trendit-sivulla näet keskiarvon tavoitteeseesi verrattuna.","Kirjaa-sivulla. Kellon lukema käy, ja unen voi kirjata myös jälkikäteen."],
+  steps:["Päivän askelmäärä.","Arkiaktiivisuus vaikuttaa kulutukseen ja palautumiseen, erityisesti dieetillä.","Kirjaa-sivulla kellon tai puhelimen lukemasta."],
+  body:["Ympärysmitat senttimetreinä, esimerkiksi vyötärö, rinta, käsivarret ja reidet. Halutessasi myös ihopoimut millimetreinä.","Paino ei kerro, onko muutos lihasta vai rasvaa. Mitoista lasketaan arvio rasvaprosentista ja FFMI eli rasvattoman massan indeksi.","Mitat-sivulla noin kerran kuussa, samaan aikaan päivästä."],
+  photos:["Kehityskuvat eli valokuvat samoista asennoista.","Muutos näkyy kuvissa usein ennen kuin vaa'assa. Kahta ajankohtaa voi verrata rinnakkain.","Mitat-sivulla, esimerkiksi kerran viikossa tai kuussa samassa valossa."],
+  recovery:["Palautumisen tunne asteikolla 1–5, jossa 3 on tavallinen päiväsi.","Kun palautuminen on toistuvasti tavallista heikompi, näet sen trendissä ennen kuin se näkyy treeneissä.","Kirjaa-sivulla aamulla yhdellä napautuksella."],
+  motivation:["Yleinen vire asteikolla 1–5, jossa 3 on tavallinen päiväsi.","Erottaa yleisen jaksamisen palautumisesta, esimerkiksi stressaavalla viikolla.","Kirjaa-sivulla yhdellä napautuksella."],
+  diet:["Oma tai valmentajan ruokavalio tekstinä sellaisenaan.","Ruokavalio on näkyvillä silloin, kun sitä tarvitset. Järkäle ei laske kaloreita eikä kirjaa syötyä ruokaa.","Ruokavalio liitetään kerran tekstinä, ja sen voi päivittää milloin tahansa."],
+  dietCheck:["Päivän kuittaus: Kyllä, Osittain tai Ei.","Näet viikon ja kuukauden aikana, kuinka hyvin ruokavalio toteutui, ilman kaloreiden laskemista.","Kirjaa-sivulla päivän päätteeksi yhdellä napautuksella."],
+  training:["Treenipäivä, rasitus, treenin tyyppi ja kulku omaan normaaliin nähden.","Riittää, jos et kirjaa sarjoja. Treeni-välilehdellä kirjatut salitreenit merkitsevät treenipäivän itse.","Kirjaa-sivulla."],
+  cardio:["Cardion laji ja kesto.","Kokonaiskuormitus näkyy myös salin ulkopuolelta.","Kirjaa-sivulla."],
+  injury:["Kipu tai vamma kehonosittain: voimakkuus 1–5 ja suunta (paranee, sama tai pahenee).","Kipu näkyy treenien rinnalla, joten näet, mikä liike sitä provosoi ja onko se paranemassa.","Kirjaa-sivulla, kun jokin tuntuu. Aiemmat kipukohdat tarjotaan pikavalintoina."],
+  bp:["Ylä- ja alapaine mittauksesi mukaan.","Mittaukset pysyvät tallessa, ja näet niiden kehityksen muun seurannan rinnalla.","Kirjaa-sivulla mittauksen jälkeen."],
+  bloodSugar:["Verensokeri mittauksesi mukaan.","Mittaukset pysyvät tallessa, ja näet niiden kehityksen muun seurannan rinnalla.","Kirjaa-sivulla mittauksen jälkeen."],
+  migraine:["Migreenipäivät.","Näet, toistuvatko ne esimerkiksi huonon unen tai rasittavan viikon jälkeen.","Kirjaa-sivulla."],
+  menstrual:["Kuukautiskierron vaihe.","Näet, miten kierto näkyy palautumisessa, unessa ja treeneissä.","Kirjaa-sivulla."],
+  medications:["Omat lääkkeet ja niiden ottaminen.","Tauot ja muutokset näkyvät muun seurannan rinnalla.","Kirjaa-sivulla."],
+  notes:["Vapaa teksti päivän huomioille.","Asiat, joille ei ole omaa kenttää, löytyvät myöhemmin päivän kohdalta.","Kirjaa-sivulla."]
+};
+function trackInfo(key){ const it=getTrackingGroups().flatMap(g=>g.items).find(i=>i.key===key), d=TRACK_INFO[key]; if(!it||!d) return; jAlert(`${it.lbl}\nMitä: ${d[0]}\n\nMiksi: ${d[1]}\n\nMissä: ${d[2]}`); }
 function getTrackingGroups(){
   const isMale = S.settings.gender === "male";
   return [
@@ -3116,7 +3143,7 @@ function renderTrackingSection(){
     g.items.forEach(item=>{
       const on=t[item.key]===true;
       h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--bord) 50%,transparent)">
-        <span class="ttl-ico" style="font-size:13px;color:${on?"var(--text)":"var(--dim)"}">${ico(item.icon,18)}${item.lbl}</span>
+        <span class="ttl-ico" style="font-size:13px;color:${on?"var(--text)":"var(--dim)"};flex:1;min-width:0">${ico(item.icon,18)}${item.lbl}${TRACK_INFO[item.key]?`<button class="trk-i" aria-label="Mitä ${esc(item.lbl)} tarkoittaa?" onclick="trackInfo('${item.key}')">i</button>`:""}</span>
         <button onclick="toggleTracking('${item.key}')"
           style="width:44px;height:26px;border-radius:12px;border:none;cursor:pointer;
             background:${on?"var(--orange)":"var(--surf2)"};position:relative;transition:background .2s;flex-shrink:0">
@@ -3208,7 +3235,7 @@ function renderSetupScreen(){
     el.innerHTML=`<div class="su-hero"><img src="aloitus.webp" alt="" width="720" height="900"><span class="su-mark" aria-hidden="true">J.</span>
         <h1 class="su-name">Järkäle.</h1><div class="su-tag">Treenipäiväkirja niille, jotka haluavat kehittyä.</div></div>
       ${inAppBrowser()?IN_APP_HTML():iosNeedsInstall()?IOS_SETUP_HTML():""}
-      <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan voi muuttaa myöhemmin Asetuksista.</div>
+      <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan ja ulkoasun voi muuttaa myöhemmin Asetuksista (9 teemaa).</div>
       <button class="su-choice" onclick="setupPick('gym')"><b>Kirjata treenejä</b><span>Oma tai valmentajan ohjelma, sarjat ja kilot salilla. Vanhan historian voi tuoda Strongista tai Hevystä.</span></button>
       <button class="su-choice" onclick="setupPick('body')"><b>Seurata kehoa ja vointia</b><span>Paino, uni, palautuminen, kivut ja muut valitsemasi asiat.</span></button>
       <button class="su-choice" onclick="setupPick('both')"><b>Molempia</b><span>Treenit ja päiväseuranta samassa sovelluksessa.</span></button>
@@ -3318,7 +3345,7 @@ function completeSetup(){
   applyGymVisibility();
   renderLog();
   if(isBodyOnly()) setTab("historia");
-  if(SU_MODE==="gym") setTab("treeni");
+  if(SU_MODE==="gym"||(SU_MODE==="both"&&!(G.programs||[]).length)) setTab("treeni"); // v2.18.273: molemmat → seuraava vaihe on ohjelma
 }
 
 // ═══ UTILITIES ══════════════════════════════════════════════════
@@ -7166,6 +7193,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"13.12.2026", items:[
+    "Asetuksissa jokaisen seurattavan asian vieressä on i-nappi, josta näet, mitä siinä kirjataan ja miksi.",
     "Aloituksessa jokaisen seurattavan asian alla kerrotaan lyhyesti, mitä siinä kirjataan ja miksi.",
     "Uuden käyttäjän aloitusnäkymä on siistimpi: sen alla ei enää näy kortteja, joita ei voi vielä käyttää.",
     "Kun siirrät liikettä ylös tai alas, näet sen liukuvan uuteen paikkaan ja korostuvan hetken. Treenin aikana valikko jää auki, joten voit siirtää liikettä useamman paikan peräkkäin.",
