@@ -1213,7 +1213,8 @@ html.su-on #header{display:none!important;}
 .su-row+.su-row{border-top:1px solid color-mix(in srgb,var(--bord) 60%,transparent);}
 .su-row .su-ic{display:flex;color:var(--dim);}
 .su-row.on .su-ic{color:var(--text);}
-.su-row .su-t{flex:1;min-width:0;}
+.su-row .su-t{flex:1;min-width:0;padding:10px 0;}
+.su-row .su-d{display:block;margin-top:2px;font:500 13px/1.4 Manrope,system-ui,sans-serif;color:color-mix(in srgb,var(--text) 62%,transparent);}
 .su-row:active{background:var(--surf2);}
 .su-privacy{margin:16px 2px 0;font:500 13px/1.55 Manrope,system-ui,sans-serif;color:var(--dim);}
 .su-privacy b{color:var(--text);font-weight:700;}
@@ -2620,7 +2621,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.271</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.272</span>
       </div>
     </div>
   </div>
@@ -2685,8 +2686,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.271", d:"joulukuu 2026", items:[
-    "Korjattu: aloitusnäytön alla näkyivät Kirjaa-näkymän kortit (Treeni ja kuormitus, Kivut, Verenpaine, lääkkeet, Huomio), joille ei voinut vielä tehdä mitään. Aloituksen aikana näkyy nyt vain aloitus."
+  {v:"2.18.272", d:"joulukuu 2026", items:[
+    "Aloituksen Mitä haluat seurata? -listassa jokaisella valinnalla on lyhyt kuvaus siitä, mitä kirjataan ja miksi (esim. kehityskuvat, palautuminen, FFMI). TRACK_DESC."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -2975,6 +2976,27 @@ function hrZoneHint(zone){
 
 
 // ═══ SEURANNAN HALLINTA ══════════════════════════════════════════
+// v2.18.272: aloituksen seurantavalinnoille lyhyt kuvaus: mitä kirjataan ja miksi (palaute: "mitä kehityskuva edes tarkoittaa")
+const TRACK_DESC={
+  weight:"Aamupaino. Päiväpaino heiluu, mutta viikkotrendi näyttää suunnan.",
+  sleep:"Yöunen pituus. Näet, miten uni näkyy palautumisessa ja treeneissä.",
+  steps:"Päivän askeleet kellosta tai puhelimesta.",
+  body:"Ympärysmitat ja halutessasi ihopoimut. Niistä lasketaan rasvaprosentin arvio ja FFMI.",
+  photos:"Valokuvat samoista asennoista. Kahta ajankohtaa voi verrata rinnakkain.",
+  recovery:"Kuinka palautunut olet tavalliseen päivääsi verrattuna.",
+  motivation:"Yleinen jaksaminen ja fiilis tavalliseen päivääsi verrattuna.",
+  diet:"Oma tai valmentajan ruokavalio näkyville tekstinä. Kaloreita ei lasketa.",
+  dietCheck:"Päivän kuittaus: menikö ruokavalio suunnitellusti.",
+  training:"Treenipäivä, rasitus ja kulku, jos et kirjaa sarjoja Treeni-välilehdellä.",
+  cardio:"Cardion laji ja kesto.",
+  injury:"Kipu kehonosittain: voimakkuus 1–5 ja paraneeko se.",
+  bp:"Ylä- ja alapaine mittauksesi mukaan.",
+  bloodSugar:"Verensokeri mittauksesi mukaan.",
+  migraine:"Migreenipäivät. Näet, toistuvatko ne esimerkiksi huonon unen jälkeen.",
+  menstrual:"Kierron vaihe. Näet, miten se näkyy palautumisessa ja treeneissä.",
+  medications:"Omat lääkkeet ja niiden ottaminen.",
+  notes:"Vapaa teksti päivän huomioille."
+};
 function getTrackingGroups(){
   const isMale = S.settings.gender === "male";
   return [
@@ -3202,7 +3224,7 @@ function renderSetupScreen(){
     g.items.forEach(item=>{
       const on=t[item.key]===true;
       h+=`<button class="su-row${on?" on":""}" role="switch" aria-checked="${on}" onclick="toggleTrackingSetup('${item.key}')">
-        <span class="su-ic">${ico(item.icon,20)}</span><span class="su-t">${item.lbl}</span><span class="g-sw${on?" on":""}" aria-hidden="true"><span></span></span></button>`;
+        <span class="su-ic">${ico(item.icon,20)}</span><span class="su-t">${item.lbl}${TRACK_DESC[item.key]?`<small class="su-d">${TRACK_DESC[item.key]}</small>`:""}</span><span class="g-sw${on?" on":""}" aria-hidden="true"><span></span></span></button>`;
     });
     h+=`</div>`;
   });
@@ -7144,6 +7166,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"13.12.2026", items:[
+    "Aloituksessa jokaisen seurattavan asian alla kerrotaan lyhyesti, mitä siinä kirjataan ja miksi.",
     "Uuden käyttäjän aloitusnäkymä on siistimpi: sen alla ei enää näy kortteja, joita ei voi vielä käyttää.",
     "Kun siirrät liikettä ylös tai alas, näet sen liukuvan uuteen paikkaan ja korostuvan hetken. Treenin aikana valikko jää auki, joten voit siirtää liikettä useamman paikan peräkkäin.",
     "Treenin yhteenvedon kuva vastaa nyt treeniä: jalkatreenissä on kyykkyteline, rintatreenissä penkki ja niin edelleen. Jos treenin nimestä ei tunnista lihasryhmää, kuvana on levypino."
