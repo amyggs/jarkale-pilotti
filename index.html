@@ -1230,6 +1230,8 @@ html.su-on #header{display:none!important;}
 .su-dock{position:sticky;bottom:0;margin:22px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 30%);z-index:5;}
 html.su-on #nav,html.su-on #date-nav,html.su-on #week-status,html.su-on #week-recap{display:none!important;}
 html.su-on #view-log{padding-bottom:0!important;}
+/* v2.18.271: aloituksen aikana Kirjaa-näkymästä näkyy vain aloitus (ei Kivut-, Verenpaine-, lääke- ja Huomio-kortteja, joille ei voi vielä tehdä mitään) */
+html.su-on #view-log > :not(#setup-screen){display:none!important;}
 .su-go:disabled{opacity:.45;}
 .su-all{background:none;border:none;color:var(--dim);font:600 13px Manrope,system-ui,sans-serif;text-decoration:underline;padding:10px;min-height:40px;}
 [data-palette="ampiainen"] :is(.su-card,.su-hint){border-radius:6px;}
@@ -2618,7 +2620,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.270</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.271</span>
       </div>
     </div>
   </div>
@@ -2683,8 +2685,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.270", d:"joulukuu 2026", items:[
-    "Liikkeen siirto ylös tai alas näkyy: kortit liukuvat uusille paikoilleen, siirretty liike korostuu hetken ja vierii tarvittaessa esiin. Treenin aikana liikkeen valikko jää auki, joten useamman paikan siirto onnistuu peräkkäisillä napautuksilla. Sama ohjelman muokkauksessa. Vähennetyillä animaatioilla pelkkä korostus."
+  {v:"2.18.271", d:"joulukuu 2026", items:[
+    "Korjattu: aloitusnäytön alla näkyivät Kirjaa-näkymän kortit (Treeni ja kuormitus, Kivut, Verenpaine, lääkkeet, Huomio), joille ei voinut vielä tehdä mitään. Aloituksen aikana näkyy nyt vain aloitus."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7142,6 +7144,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"13.12.2026", items:[
+    "Uuden käyttäjän aloitusnäkymä on siistimpi: sen alla ei enää näy kortteja, joita ei voi vielä käyttää.",
     "Kun siirrät liikettä ylös tai alas, näet sen liukuvan uuteen paikkaan ja korostuvan hetken. Treenin aikana valikko jää auki, joten voit siirtää liikettä useamman paikan peräkkäin.",
     "Treenin yhteenvedon kuva vastaa nyt treeniä: jalkatreenissä on kyykkyteline, rintatreenissä penkki ja niin edelleen. Jos treenin nimestä ei tunnista lihasryhmää, kuvana on levypino."
   ]},
