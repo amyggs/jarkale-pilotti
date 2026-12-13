@@ -2116,6 +2116,12 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
   #view-log #track-sleep-wrap .stepper input{text-align:left!important;padding-left:4px!important;}
   #view-log #track-sleep-wrap .stepper-row>div:not(.editing) input{color:transparent!important;text-shadow:none!important;}
   #view-log>#track-steps-wrap .stepper-row>input{padding-left:4px!important;}
+  /* v2.18.275: teemoissa, joissa kentällä on näkyvä reuna, luku ei ala kiinni reunasta (Akun havainto kuusnelosessa). logFit huomioi välin. */
+  :is([data-palette="soitin"],[data-palette="fosfori"],[data-palette="manageri"]) #view-log :is(#track-weight-wrap,#track-sleep-wrap) .stepper input,:is([data-palette="soitin"],[data-palette="fosfori"],[data-palette="manageri"]) #view-log>#track-steps-wrap .stepper-row>input{padding-left:12px!important;}
+  :is([data-palette="soitin"],[data-palette="fosfori"],[data-palette="manageri"]) #view-log #track-sleep-wrap .sleep-hm{left:12px!important;}
+  /* Kuusnelonen: luvut ilman kehystä kuten Järkäle-teemassa (Akun toive); kehys näkyy vain muokatessa */
+  [data-palette="kuusnelonen"] #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input{background:transparent!important;border-color:transparent!important;padding-right:0!important;}
+  [data-palette="kuusnelonen"] #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input:focus{background:var(--k-well)!important;}
   /* otsikko luvun yläpuolelle (.lstack), kun vierekkäin luku pienenisi liikaa (iso tekstikoko, kapea näyttö) ja aina Teksti-TV:ssä (otsikkopalkki) */
   #view-log.lstack>:is(#track-weight-wrap,#track-sleep-wrap)>.stepper{flex-wrap:wrap!important;row-gap:4px;}
   #view-log.lstack :is(#track-weight-wrap,#track-sleep-wrap) .stepper>div:first-child{min-height:0!important;flex:0 0 100%!important;width:100%!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between!important;align-items:baseline!important;column-gap:8px;}
@@ -2626,7 +2632,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.274</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.276</span>
       </div>
     </div>
   </div>
@@ -2691,8 +2697,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.274", d:"joulukuu 2026", items:[
-    "Uusi mittaus -lomakkeessa mittakohdan ohje jokaisen mitan alla (MEAS_SITE_INFO); ennen kohta neuvottiin vain vyötärölle. Yläreunan ohjeeseen nauhan asento."
+  {v:"2.18.276", d:"joulukuu 2026", items:[
+    "Kuusnelonen: Kirjaa-näkymän paino, uni ja askeleet ilman kehystä kuten Järkäle-teemassa (Akun toive); kehys näkyy vain muokatessa."
   ]},
 ];
 const TRAINING_TYPES=[
