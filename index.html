@@ -1235,7 +1235,7 @@ html.su-on #header{display:none!important;}
 .su-go{width:100%;margin-top:0;}
 .su-dock{position:sticky;bottom:0;margin:22px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,var(--bg) 30%);z-index:5;}
 html.su-on #nav,html.su-on #date-nav,html.su-on #week-status,html.su-on #week-recap{display:none!important;}
-html.su-on #view-log{padding-bottom:0!important;}
+html.su-on #view-log{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;} /* v2.18.284: viimeinen rivi ei jää eleiden palkin alle */
 /* v2.18.271: aloituksen aikana Kirjaa-näkymästä näkyy vain aloitus (ei Kivut-, Verenpaine-, lääke- ja Huomio-kortteja, joille ei voi vielä tehdä mitään) */
 html.su-on #view-log > :not(#setup-screen){display:none!important;}
 .su-go:disabled{opacity:.45;}
@@ -2507,7 +2507,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.283</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.284</span>
       </div>
     </div>
   </div>
@@ -2572,8 +2572,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.283", d:"joulukuu 2026", items:[
-    "Sovelluksessa vain välinekuvia (linja: ihmiskuvat vain kotisivulla): aloitusnäytön ja Treeni-sivun Oma ohjelma -kortin naiskuva vaihtui levypinoon ja tankoon; aloitus.webp ja ohjelma.webp poistettu. \"1 treenipäivää\" → \"1 treenipäivä\" (Treeni, ohjelmalista, kuukausikuva, tuonnin esikatselu). Mitat: Kokonaiskuvan Jaa rivin oikeaan reunaan, mittausmäärä ja aikaväli omalle rivilleen."
+  {v:"2.18.284", d:"joulukuu 2026", items:[
+    "Aloitusnäytön alareunaan tilaa: tietosuojateksti jäi lähes eleiden palkin alle (Akun havainto)."
   ]},
 ];
 const TRAINING_TYPES=[
