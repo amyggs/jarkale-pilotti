@@ -1203,7 +1203,7 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;}
 html.su-on #header{display:none!important;}
 .su-hero{position:relative;margin:-8px -16px 18px;padding:0 20px 46px;background:linear-gradient(to bottom,#000 calc(100% - 44px),var(--bg));color:#f3f2ee;overflow:hidden;min-height:min(44vh,400px);display:flex;flex-direction:column;justify-content:flex-end;}
-.su-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 48%);mask-image:linear-gradient(to top,transparent 4%,#000 48%);}
+.su-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 48%);mask-image:linear-gradient(to top,transparent 4%,#000 48%);}
 .su-hero>*:not(img){position:relative;}
 .su-mark{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:20px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#ffcf1f;color:#111;font:900 19px/1 Manrope,system-ui,sans-serif;}
 .su-name{font-family:"Archivo",Manrope,system-ui,sans-serif;font-weight:820;font-stretch:72%;font-size:clamp(68px,21vw,110px);line-height:.9;letter-spacing:-.012em;}
@@ -2507,7 +2507,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.282</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.283</span>
       </div>
     </div>
   </div>
@@ -2572,8 +2572,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.282", d:"joulukuu 2026", items:[
-    "Käyttöönoton arviokierros (viisi käyttäjäprofiilia): Liitä ohjelma -näkymän ohje kolmesta kappaleesta yhteen lauseeseen, Strong- ja tekoälyvinkki pieneksi riviksi tekstikentän alle; aloitusnäytön kuva matalammaksi, jotta kaikki kolme valintaa näkyvät ilman vieritystä; mittojen kuvauksessa FFMI → lihasmassan arvio."
+  {v:"2.18.283", d:"joulukuu 2026", items:[
+    "Sovelluksessa vain välinekuvia (linja: ihmiskuvat vain kotisivulla): aloitusnäytön ja Treeni-sivun Oma ohjelma -kortin naiskuva vaihtui levypinoon ja tankoon; aloitus.webp ja ohjelma.webp poistettu. \"1 treenipäivää\" → \"1 treenipäivä\" (Treeni, ohjelmalista, kuukausikuva, tuonnin esikatselu). Mitat: Kokonaiskuvan Jaa rivin oikeaan reunaan, mittausmäärä ja aikaväli omalle rivilleen."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3111,6 +3111,7 @@ function setupPick(mode){
 // v2.18.269: kuva treenin mukaan. Ensin treenityyppi, sitten treenin nimi; ensimmäisenä tekstissä mainittu lihasryhmä ratkaisee.
 // Ei osumaa (esim. Full body, Muu treeni) → neutraali levypino. Kuvissa pelkkiä välineitä, joten väärää liikettä ei näy.
 const G_PHOTO_KEYS=[["rinta",/rinta|penkki|chest|push/],["olkapaat",/olka|pystypunn|shoulder/],["selka",/selkä|selka|leuanveto|ylätalja|souto|\bback\b|pull/],["takaketju",/pakara|takarei|takaketju|maastaveto|rdl/],["jalat",/jalat|jalka|alavartalo|reide|reisi|kyykky|pohje|pohkeet|\blegs?\b|lower/],["kadet",/käde|käsi|kadet|hauis|ojentaj|\barms?\b|biceps|triceps/]];
+const tpvN=n=>`${n} ${n===1?"treenipäivä":"treenipäivää"}`;
 function gPhotoKey(t){ t=String(t||"").toLowerCase(); let best=null, at=Infinity; for(const [k,re] of G_PHOTO_KEYS){ const m=t.search(re); if(m>=0&&m<at){ at=m; best=k; } } return best; }
 function gPhotoName(s){ return "treeni-"+(gPhotoKey(s&&s.trainingType)||gPhotoKey(s&&s.dayName)||"muu"); }
 function gPhoto(t,sub,img,tall){ return `<div class="g-photo${tall?" tall":""}"><img src="${img}.webp" alt="" width="${tall?800:840}" height="${tall?500:350}"><div class="t"><b>${t}</b>${sub?`<span>${sub}</span>`:""}</div></div>`; }
@@ -3142,7 +3143,7 @@ function renderSetupScreen(){
     el.style.display="block"; return;
   }
   if(SU_STEP!=="list"){
-    el.innerHTML=`<div class="su-hero"><img src="aloitus.webp" alt="" width="720" height="900"><span class="su-mark" aria-hidden="true">J.</span>
+    el.innerHTML=`<div class="su-hero"><img src="treeni-muu.webp" alt="" width="1260" height="525"><span class="su-mark" aria-hidden="true">J.</span>
         <h1 class="su-name">Järkäle.</h1><div class="su-tag">Treenipäiväkirja niille, jotka haluavat kehittyä.</div></div>
       ${inAppBrowser()?IN_APP_HTML():iosNeedsInstall()?IOS_SETUP_HTML():""}
       <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan ja ulkoasun voi muuttaa myöhemmin Asetuksista (7 teemaa).</div>
@@ -6363,9 +6364,10 @@ function renderMeasurementsInner(){
     });
     h+=`<div class="card" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:${rows?4:0}px">
-        <span class="tc-h" style="flex:1">${ico("chart",17)}<b>Kokonaiskuva</b>${all.length>=2?`<button class="tc-share" onclick="measShare()" aria-label="Jaa mittojen muutos kuvana">Jaa</button>`:""}</span>
-        <span style="font-size:12px;color:var(--dim)">${all.length} ${all.length===1?"mittaus":"mittausta"}${all.length>1?` · ${measFmtDate(first.date,true)} – ${measFmtDate(last.date,true)}`:` · ${measFmtDate(last.date,true)}`}</span>
+        <span class="tc-h" style="flex:1">${ico("chart",17)}<b>Kokonaiskuva</b></span>
+        ${all.length>=2?`<button class="tc-share" onclick="measShare()" aria-label="Jaa mittojen muutos kuvana">Jaa</button>`:""}
       </div>
+      <div style="font-size:12px;color:var(--dim);margin:-2px 0 4px">${all.length} ${all.length===1?"mittaus":"mittausta"}${all.length>1?` · ${measFmtDate(first.date,true)} – ${measFmtDate(last.date,true)}`:` · ${measFmtDate(last.date,true)}`}</div>
       ${rows}
       <div style="font-size:12px;color:var(--dim);margin-top:${rows?10:6}px">${sinceLast===0?"Mitattu tänään":sinceLast===1?"Edellinen mittaus eilen":`Edellisestä mittauksesta ${sinceLast} pv`}${sinceLast>=interval?` · <span style="color:var(--orange);font-weight:700">mittausväli ${interval} pv täynnä</span>`:""}</div>
       <button class="mo-info-btn" onclick="window._measInfoOpen=!window._measInfoOpen;renderMeasurements()">${window._measInfoOpen?"Piilota selitykset":"Mistä luvut tulevat?"}</button>
@@ -10767,7 +10769,7 @@ function gymHomeHTML(){
   h+=`<div class="tr-h1">${multiP?"Treeni":p?esc(p.name):"Treeni"}</div>`;
   // v2.18.78: yhdellä ohjelmalla Ohjelmat-osio piilossa; ohjelmalista avautuu otsikon alta
   const progSingle=!!p&&active.length<=1&&!archived.length;
-  h+=`<div class="tr-h2 nw">${multiP?`${active.length} ohjelmaa · ${active.reduce((n,x)=>n+x.days.length,0)} treenipäivää`:p?`${p.days.length} treenipäivää`:"Ei vielä ohjelmaa"}${progSingle?` · <button class="tr-proglink" aria-expanded="${!!GU.progOpen}" onclick="GU.progOpen=!GU.progOpen;GU.newOpen=!!GU.progOpen&&GU.newOpen;renderGym()">Ohjelmat ${GU.progOpen?"▾":"▸"}</button>`:""}</div></div>`;
+  h+=`<div class="tr-h2 nw">${multiP?`${active.length} ohjelmaa · ${tpvN(active.reduce((n,x)=>n+x.days.length,0))}`:p?tpvN(p.days.length):"Ei vielä ohjelmaa"}${progSingle?` · <button class="tr-proglink" aria-expanded="${!!GU.progOpen}" onclick="GU.progOpen=!GU.progOpen;GU.newOpen=!!GU.progOpen&&GU.newOpen;renderGym()">Ohjelmat ${GU.progOpen?"▾":"▸"}</button>`:""}</div></div>`;
   h+=`<div style="display:flex;gap:8px;flex-shrink:0">${p&&!multiP?`<button class="tr-pill" onclick="gOpenEdit('${p.id}',false)">Muokkaa</button>`:""}<button class="tr-pill" onclick="openGymSettings()">Treeniasetukset</button></div>`;
   h+=`</div></div><!--PROGS-->`;
   if(act){
@@ -10781,7 +10783,7 @@ function gymHomeHTML(){
   const cards=act?"":newsCardHTML()+(iosDataCardHTML()||(isGymOnly()?firstBackupHTML()||gBackupNudgeHTML():""));
   if(!p){
     h+=cards;
-    h+=gPhoto("Oma ohjelma.","Viime kerran luvut valmiina salilla.","ohjelma",true);
+    h+=gPhoto("Oma ohjelma.","Viime kerran luvut valmiina salilla.","treeni-takaketju",true); // v2.18.283: sovelluksessa vain välinekuvia
     h+=`<div class="g-empty"><div class="s" style="margin-top:0">Kirjoita liikkeet riveinä, esim. <b>Penkkipunnerrus 3x8-10 80</b>, tai liitä valmis ohjelma tekstinä.<br>Ei kirjoitettua ohjelmaa? Kirjoita liikkeet, joita teet nyt salilla. Niistä tulee ohjelma, jota voit muokata myöhemmin.</div>
       <button class="tr-go" style="width:100%;height:46px;margin-top:14px" onclick="const c=G.curProgramId;const p=newProgram();gOpenEdit(p.id,true);GU.editSnap.cur=c">+ Uusi ohjelma</button>
       <button class="tr-go ghost" style="width:100%;height:46px;margin-top:8px" onclick="GU.mode='import';GU.importText='';GU.importPreview=null;renderGym()">Liitä ohjelma tekstinä</button>
@@ -10821,7 +10823,7 @@ function gymHomeHTML(){
     const progs=active.map(x=>({x,l:progLastDone(x.id)})).sort((a,b)=>(a.x.id===p.id?-1:b.x.id===p.id?1:0)||(b.l||"").localeCompare(a.l||"")||(b.x.updatedAt||0)-(a.x.updatedAt||0));
     ph+=`<div class="tr-sec">Ohjelmat</div><div class="tr-list">`;
     ph+=progs.map(({x,l})=>{ const cur=!multiP&&x.id===p.id;
-      return `<button class="tr-row tr-btn${cur?" tr-cur":""}" ${cur?"disabled":""} onclick="${multiP?`gOpenEdit('${x.id}',false)`:`G.curProgramId='${x.id}';gymSave();renderGym();gTop()`}"><div class="t"><div class="n">${esc(x.name)}</div><div class="s">${x.days.length} treenipäivää${l?` · viimeksi ${gDay(l)}`:" · ei treenejä"}</div></div>${cur?`<span class="tr-curtag">Käytössä</span>`:`<span class="tr-pick">${multiP?"Muokkaa":"Valitse"}</span>`}</button>`; }).join("");
+      return `<button class="tr-row tr-btn${cur?" tr-cur":""}" ${cur?"disabled":""} onclick="${multiP?`gOpenEdit('${x.id}',false)`:`G.curProgramId='${x.id}';gymSave();renderGym();gTop()`}"><div class="t"><div class="n">${esc(x.name)}</div><div class="s">${tpvN(x.days.length)}${l?` · viimeksi ${gDay(l)}`:" · ei treenejä"}</div></div>${cur?`<span class="tr-curtag">Käytössä</span>`:`<span class="tr-pick">${multiP?"Muokkaa":"Valitse"}</span>`}</button>`; }).join("");
     ph+=`<button class="tr-row tr-btn tr-add" aria-expanded="${!!GU.newOpen}" onclick="GU.newOpen=!GU.newOpen;renderGym()"><div class="t"><div class="n">+ Uusi ohjelma</div></div><span class="chev">›</span></button>`;
     if(GU.newOpen) ph+=`<button class="tr-row tr-btn tr-sub" onclick="GU.newOpen=false;GU.mode='import';GU.importText='';GU.importPreview=null;renderGym();gTop()"><div class="t"><div class="n">Tuo tekstistä</div><div class="s">Liitä esim. valmentajan ohjelma Keepistä tai viestistä</div></div><span class="chev">›</span></button>
       <button class="tr-row tr-btn tr-sub" onclick="GU.newOpen=false;const c=G.curProgramId;const np=newProgram('Uusi ohjelma');gOpenEdit(np.id,true);GU.editSnap.cur=c"><div class="t"><div class="n">Aloita tyhjästä</div><div class="s">Kirjoita liikkeet itse</div></div><span class="chev">›</span></button>`;
@@ -10829,7 +10831,7 @@ function gymHomeHTML(){
     if(!progSingle) h+=ph; else if(GU.progOpen) h=h.replace('<!--PROGS-->',()=>ph);
     if(archived.length){
       h+=`<button class="g-link" onclick="GU.showArchived=!GU.showArchived;renderGym()">${GU.showArchived?"▾":"▸"} Arkistoidut ohjelmat (${archived.length})</button>`;
-      if(GU.showArchived) h+=`<div class="tr-list">${archived.map(x=>`<div class="tr-row"><div class="t"><div class="n">${esc(x.name)}</div><div class="s">${x.days.length} treenipäivää</div></div><button class="tr-go ghost" onclick="gProg('${x.id}').archived=false;G.curProgramId='${x.id}';touchProg(gProg('${x.id}'));renderGym();gTop()">Palauta</button></div>`).join("")}</div>`;
+      if(GU.showArchived) h+=`<div class="tr-list">${archived.map(x=>`<div class="tr-row"><div class="t"><div class="n">${esc(x.name)}</div><div class="s">${tpvN(x.days.length)}</div></div><button class="tr-go ghost" onclick="gProg('${x.id}').archived=false;G.curProgramId='${x.id}';touchProg(gProg('${x.id}'));renderGym();gTop()">Palauta</button></div>`).join("")}</div>`;
     }
   }
   const hist=G.sessions.filter(s=>s.endedAt).sort((a,b)=>b.startedAt-a.startedAt);
@@ -11248,7 +11250,7 @@ async function gMonthImage(ym){
     font(600,15,FB); if(draw){ x.fillStyle=C.dim; x.fillText(`${MTHS_INE[MS.M-1]} ${MS.Y}`,P+cw+10,y+28); }
     y+=54;
     // v2.18.140: ei "15 / 18 suunniteltua" – vajaa luku näytti epäonnistumiselta, toteutuminen näkyy kalenterista
-    if(MS.days!==MS.count){ font(600,14,FB); const t=`${MS.days} treenipäivää`; if(draw){ x.fillStyle=C.text; x.fillText(t,P,y); } y+=24; }
+    if(MS.days!==MS.count){ font(600,14,FB); const t=tpvN(MS.days); if(draw){ x.fillStyle=C.text; x.fillText(t,P,y); } y+=24; }
     const cardY=y; y+=18;
     // kalenteri, maanantai ensin
     const cx=P+16, cwid=IW-32, cell=cwid/7, r0=Math.min(15,cell/2-3);
@@ -11699,7 +11701,7 @@ function gymImportHTML(){
     else{
       const inc=pv.filter(d=>d.include);
       const unp=inc.reduce((n,d)=>n+d.exercises.filter(e=>e.unparsed).length,0);
-      h+=`<div class="tr-sec">Esikatselu · ${inc.length} treenipäivää</div>`;
+      h+=`<div class="tr-sec">Esikatselu · ${tpvN(inc.length)}</div>`;
       if(pv.source==="strong") h+=`<div class="g-hint">Tunnistettu Strongin jakoteksti. Tavoitteeksi tuli työsarjojen määrä, toistoväli ja raskain paino. Lämmittelysarjat ohitettiin. Tavoitteita voi muokata tallennuksen jälkeen.</div>`;
       if(unp) h+=`<div class="g-hint warn">${ico("alert",15)} ${unp} riviltä ei löytynyt sarjoja ja toistoja. Ne tallentuvat pelkkinä nimiä, ja tavoitteen voi lisätä myöhemmin.</div>`;
       pv.forEach((d,di)=>{ h+=`<div class="ed-day${d.include?"":" off"}"><label class="ed-dn"><span style="display:flex;gap:10px;align-items:center;min-width:0;flex:1"><input type="checkbox" class="g-inc" ${d.include?"checked":""} onchange="GU.importPreview[${di}].include=this.checked;renderGym()"><span style="font:800 16px Manrope,system-ui,sans-serif;color:var(--text);min-width:0;white-space:normal;overflow-wrap:break-word">${esc(d.name)}</span></span><span>${d.exercises.length} liikettä</span></label>
