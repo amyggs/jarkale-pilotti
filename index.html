@@ -448,6 +448,7 @@ html,body{font-family:Manrope,-apple-system,"Segoe UI",system-ui,sans-serif;font
 .move-s{font:500 14px/1.5 Manrope,system-ui,sans-serif;color:var(--dim);margin-bottom:12px;}
 .move-b{width:100%;}
 .tr-card{margin-bottom:12px;}
+#view-log .card.tr-bare{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;margin-bottom:4px;}
 .tr-load{margin-top:0;}
 .inj-card{background:var(--surf);border-radius:16px;padding:12px 14px 10px;margin-bottom:10px;}
 .inj-card.res{opacity:.85;}
@@ -2507,7 +2508,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.284</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.285</span>
       </div>
     </div>
   </div>
@@ -2572,8 +2573,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.284", d:"joulukuu 2026", items:[
-    "Aloitusnäytön alareunaan tilaa: tietosuojateksti jäi lähes eleiden palkin alle (Akun havainto)."
+  {v:"2.18.285", d:"joulukuu 2026", items:[
+    "Kirjaa: Treeni ja kuormitus -osiossa ilman merkintää pelkät Treeni- ja Cardio-napit ilman korttia ja sen tyhjää tilaa (Akun havainto). Kortti palaa, kun jompikumpi on valittu (rasitus, kulku ja muut kentät)."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -8867,7 +8868,8 @@ function renderTrainingSection(){
       <button class="chip tr-tg${cardio?" on":""}" aria-pressed="${!!cardio}" onclick="toggleTraining('cardio')">${cardio?"✓ ":""}Cardio</button></div>${cardio?trCardioHTML():""}</div>`;
     return;
   }
-  let h=`<div class="card tr-card">
+  // v2.18.285: ilman merkintää pelkät kaksi nappia ilman korttia (Akun havainto: iso tyhjä laatikko kahdelle napille)
+  let h=`<div class="card tr-card${done||cardio?"":" tr-bare"}">
     <div class="chips" style="flex-wrap:nowrap;margin-bottom:${done||cardio?"12px":"0"}">
       <button class="chip grow tr-tg${done?" on":""}" aria-pressed="${!!done}" onclick="toggleTraining('done')">${done?"✓ ":""}${gs.length?"Salitreeni":"Treeni"}</button>
       <button class="chip grow tr-tg${cardio?" on":""}" aria-pressed="${!!cardio}" onclick="toggleTraining('cardio')">${cardio?"✓ ":""}Cardio</button>
