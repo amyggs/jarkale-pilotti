@@ -1202,7 +1202,7 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 /* v2.18.260: aloitusnäkymä esittelysivun ilmeellä: nostajan kuva ja nimi, aina tumma (teema ei ole vielä valittu) */
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;}
 html.su-on #header{display:none!important;}
-.su-hero{position:relative;margin:-8px -16px 18px;padding:0 20px 46px;background:linear-gradient(to bottom,#000 calc(100% - 44px),var(--bg));color:#f3f2ee;overflow:hidden;min-height:min(62vh,540px);display:flex;flex-direction:column;justify-content:flex-end;}
+.su-hero{position:relative;margin:-8px -16px 18px;padding:0 20px 46px;background:linear-gradient(to bottom,#000 calc(100% - 44px),var(--bg));color:#f3f2ee;overflow:hidden;min-height:min(44vh,400px);display:flex;flex-direction:column;justify-content:flex-end;}
 .su-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 48%);mask-image:linear-gradient(to top,transparent 4%,#000 48%);}
 .su-hero>*:not(img){position:relative;}
 .su-mark{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:20px;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#ffcf1f;color:#111;font:900 19px/1 Manrope,system-ui,sans-serif;}
@@ -2507,7 +2507,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.281</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.282</span>
       </div>
     </div>
   </div>
@@ -2572,8 +2572,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.281", d:"joulukuu 2026", items:[
-    "Viikon jako laajemmaksi (Akun toive): Jaa avaa valinnat. Kuvaan tulee yhteenvedon alle päivätaulukko (ma–su: paino, uni, askeleet, palautuminen, treeni; vain kirjatut sarakkeet). Kopioi luvut taulukkona: otsikko ja päivät sarkaimin eroteltuna, uni desimaalitunteina. Yksi mittari: 7 riviä ma–su valmentajan taulukon viikkosarakkeeseen (Teron Excelissä päivät allekkain, viikot sarakkeina). Ei grafiikkaa: seitsemän pisteen käyrä ei kerro lukuja enempää, jakson käyrät jaetaan muista näkymistä."
+  {v:"2.18.282", d:"joulukuu 2026", items:[
+    "Käyttöönoton arviokierros (viisi käyttäjäprofiilia): Liitä ohjelma -näkymän ohje kolmesta kappaleesta yhteen lauseeseen, Strong- ja tekoälyvinkki pieneksi riviksi tekstikentän alle; aloitusnäytön kuva matalammaksi, jotta kaikki kolme valintaa näkyvät ilman vieritystä; mittojen kuvauksessa FFMI → lihasmassan arvio."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -2883,7 +2883,7 @@ const TRACK_DESC={
   weight:"Aamupaino. Päiväpaino heiluu, mutta viikkotrendi näyttää suunnan.",
   sleep:"Yöunen pituus. Näet, miten uni näkyy palautumisessa ja treeneissä.",
   steps:"Päivän askeleet kellosta tai puhelimesta.",
-  body:"Ympärysmitat ja halutessasi ihopoimut. Niistä lasketaan rasvaprosentin arvio ja FFMI.",
+  body:"Ympärysmitat ja halutessasi ihopoimut. Niistä lasketaan arvio rasvaprosentista ja lihasmassasta.",
   photos:"Valokuvat samoista asennoista. Kahta ajankohtaa voi verrata rinnakkain.",
   recovery:"Kuinka palautunut olet tavalliseen päivääsi verrattuna.",
   motivation:"Yleinen jaksaminen ja fiilis tavalliseen päivääsi verrattuna.",
@@ -11689,10 +11689,11 @@ function gymImportHTML(){
   let restored=false; if(!GU.importText&&!GU.importPreview){ const d=importDraftGet(); if(d){ GU.importText=d; restored=true; } }
   const pv=GU.importPreview;
   let h=`<div class="view-hero">${gBackLink()}<div class="tr-hero-row"><div><div class="tr-h1">Liitä ohjelma</div><div class="tr-h2">Muistiinpanosta tai tekstitiedostosta</div></div><button class="tr-pill" onclick="gBack()">Peruuta</button></div></div>
-    <div class="g-hint">Liitä koko ohjelma sellaisenaan. Treenipäivien otsikot ja rivit kuten <b>Penkkipunnerrus 3 * 8 - 12</b> tunnistetaan, ohjetekstit ohitetaan. Myös Strongin Jaa treeni -teksti ja taulukko (esim. tekoälyn tekemä ohjelma) käyvät sellaisenaan. Puuttuvia arvoja ei keksitä.<br><br>Onko ohjelma kuvana tai paperilla? Pyydä tekoälyä kirjoittamaan kuvasta teksti ja liitä se tähän.<br><br>Ei vielä ohjelmaa? Voit pyytää tekoälyä tekemään sinulle ohjelman ja liittää sen tähän, tai aloittaa treenin ilman ohjelmaa.</div>
+    <div class="g-hint">Liitä ohjelma sellaisenaan. Järkäle tunnistaa päivät, liikkeet ja sarjat, esimerkiksi <b>Penkkipunnerrus 3 * 8 - 12</b>. Ohjetekstit ohitetaan, eikä puuttuvia arvoja keksitä.</div>
     ${restored?`<div class="g-hint" style="color:var(--text)">${ico("save",13)} Keskeneräinen teksti palautettiin. <button class="g-link" style="padding:0" onclick="importDraftSet('');GU.importText='';renderGym()">Tyhjennä</button></div>`:""}
     <textarea class="g-note" id="g-import" rows="10" placeholder="1 Rinta, olkapäät ja ojentajat&#10;Vipunostolaite sivuille 4 * 6 - 10&#10;Vinopenkkipunnerruslaite 3 * 6 - 10&#10;&#10;2 Selkä ja hauikset&#10;Ylätalja rusettikahvalla 3 * 6 - 8" oninput="GU.importText=this.value;importDraftSet(this.value)">${esc(GU.importText||"")}</textarea>
-    <button class="tr-go" style="width:100%;height:46px;margin-top:8px" onclick="GU.importText=document.getElementById('g-import').value;GU.importPreview=gMatchImport(parseProgramText(GU.importText));renderGym()">Esikatsele</button>`;
+    <button class="tr-go" style="width:100%;height:46px;margin-top:8px" onclick="GU.importText=document.getElementById('g-import').value;GU.importPreview=gMatchImport(parseProgramText(GU.importText));renderGym()">Esikatsele</button>
+    ${pv?"":`<div class="g-hint" style="margin-top:10px;font-size:12px">Strongin jakoteksti ja taulukot käyvät sellaisenaan. Ohjelma kuvana tai paperilla? Pyydä tekoälyä kirjoittamaan se tekstiksi ja liitä tähän.</div>`}`;
   if(pv){
     if(!pv.length) h+=`<div class="g-hint" style="margin-top:12px">Tekstistä ei löytynyt liikkeitä.</div>`;
     else{

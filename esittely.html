@@ -117,57 +117,12 @@ p{max-width:52ch;color:var(--mu);}
       <p class="big">Jokaisessa liikkeessä näkyvät viime kerran kilot ja toistot. Kun teet saman sarjan, kuittaat sen yhdellä napautuksella. Ennätys merkitään heti, ja jokaisella liikkeellä on oma kehityskäyränsä.</p>
       <ul class="facts">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Taukoajastin on samassa näkymässä.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Liikkeittäin näet ennätykset, parhaan sarjan ja arvioidun 1RM:n.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Liikkeittäin näet ennätykset, parhaan sarjan ja arvion maksimista.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Toimii myös ilman verkkoyhteyttä.</span></li>
       </ul>
     </div>
   </div>
 </section>
-
-<style>
-.track .lead{margin-top:18px;}
-.tl{list-style:none;margin-top:36px;display:grid;gap:0;max-width:880px;}
-.tl>li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:30px;}
-.tl>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:6px;width:2px;background:var(--line);}
-.tl .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);color:#111;font-weight:850;font-size:18px;}
-.tl h3{font-stretch:80%;font-weight:800;font-size:26px;line-height:1.1;margin:7px 0 12px;}
-.tl h3 small{display:block;font-stretch:100%;font-size:14px;font-weight:600;color:var(--y);letter-spacing:.02em;margin-bottom:4px;}
-.tl .wm{display:grid;gap:8px;}
-.tl .wm p{max-width:58ch;font-size:17px;line-height:1.55;}
-.tl .wm b{color:var(--tx);font-weight:700;}
-.tl .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.tl .tags span{padding:5px 12px;border-radius:999px;background:var(--s2);box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--tx);}
-.tl .tshot{margin-top:14px;max-width:400px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 50px -24px #000;}
-.tl .tshot img{width:100%;}
-.track .more{margin-top:6px;font-size:16px;max-width:62ch;}
-@media (min-width:900px){.tl h3{font-size:30px;}}
-</style>
-<section class="sec track" id="seuranta" aria-labelledby="h-f">
-  <div class="w">
-    <h2 id="h-f">Mitä voit seurata ja miksi</h2>
-    <p class="big lead">Treenien rinnalla voit kirjata sen, mikä vaikuttaa tuloksiin: palautumisen, kivut ja poikkeavat päivät. Silloin huono treeni tai ennätys selittyy vielä kuukausien päästä. Kaikki on valinnaista, ja valitset aloituksessa, mitä seuraat.</p>
-    <ol class="tl">
-      <li><span class="n">1</span><div><h3><small>AAMULLA · NOIN 30 SEKUNTIA</small>Paino ja palautuminen</h3><div class="wm">
-        <p><b>Mitä:</b> aamupaino ja palautumisen tunne asteikolla 1–5. Halutessasi myös uni.</p>
-        <p><b>Miksi:</b> yksittäinen punnitus heiluu, mutta viikkotrendi näyttää suunnan. Palautumista verrataan omaan tavalliseen päivääsi.</p></div>
-        <figure class="tshot"><img src="kuvat/esi-paino.webp" alt="Painokortti: 88,3 kg, laskua 0,43 kg viikossa, 7 päivän liukuva keskiarvo ja päiväpainot neljän viikon ajalta" width="940" height="730" loading="lazy"></figure></div></li>
-      <li><span class="n">2</span><div><h3><small>SALILLA</small>Sarjat ja tuntuma</h3><div class="wm">
-        <p><b>Mitä:</b> kilot ja toistot, liikkeen tuntuma (kevyt, sopiva tai raskas) ja huomiot. Halutessasi RPE tai RIR.</p>
-        <p><b>Miksi:</b> ensi kerralla näet, mistä jatkat. Ennätys merkitään heti.</p></div></div></li>
-      <li><span class="n">3</span><div><h3><small>KUN JOKIN TUNTUU</small>Kivut</h3><div class="wm">
-        <p><b>Mitä:</b> kehonosa, voimakkuus 1–5 ja suunta: paranee, sama vai pahenee.</p>
-        <p><b>Miksi:</b> näet, mikä liike kipua provosoi ja paraneeko se.</p></div></div></li>
-      <li><span class="n">4</span><div><h3><small>KUN PÄIVÄ POIKKEAA</small>Poikkeamat ja ruokavalio</h3><div class="wm">
-        <p><b>Mitä:</b> yhdellä napautuksella esimerkiksi sairaus, stressi, alkoholi tai matka. Ruokavalion toteutuminen: kyllä, osittain tai ei (kaloreita ei lasketa).</p>
-        <p><b>Miksi:</b> huono treeni tai painopiikki selittyy vielä kuukausien päästä.</p></div></div></li>
-      <li><span class="n">5</span><div><h3><small>KERRAN KUUSSA</small>Mitat ja kehityskuvat</h3><div class="wm">
-        <p><b>Mitä:</b> ympärysmitat ja kehityskuvat eli valokuvat samoista asennoista, halutessasi myös ihopoimut. Mitoista lasketaan arvio rasvaprosentista ja FFMI (rasvattoman massan indeksi).</p>
-        <p><b>Miksi:</b> paino ei kerro, onko muutos lihasta vai rasvaa. Mitat ja kuvat kertovat sen.</p></div></div></li>
-    </ol>
-    <p class="more">Lisäksi voit seurata verenpainetta, verensokeria, migreeniä, kuukautiskiertoa ja omia lääkkeitä.</p>
-  </div>
-</section>
-
 <style>
 .prog{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
 @media (min-width:900px){.prog .split{grid-template-columns:1fr;gap:40px;}.prog .split>div:first-child{max-width:760px;}.prog .pp{max-width:1040px;}}
@@ -234,6 +189,66 @@ Ranskalainen punnerrus 2 x max</div>
 </section>
 
 <style>
+.share .w{display:grid;gap:22px;}
+.share .pair{display:grid;gap:16px;margin-top:8px;}
+.share figure{margin:0;}
+.share figure img{width:100%;max-width:420px;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #000;}
+.share figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:var(--mu);}
+.share figcaption b{display:block;color:var(--tx);font-weight:700;margin-bottom:2px;}
+.share .pair{grid-template-columns:1fr 1fr;gap:12px;align-items:start;} .share figure img{border-radius:14px;}
+@media (max-width:759px){.share figcaption{font-size:14px;}}
+@media (min-width:760px){.share .pair{gap:28px;} .share figure img{border-radius:22px;}}
+</style>
+<section class="sec share" id="kehitys" aria-labelledby="h-s">
+  <div class="w">
+    <h2 id="h-s">Kehitys näkyy, ja sen voi jakaa</h2>
+    <p class="big">Jokaisella liikkeellä on oma käyränsä. Viikon tai treenin voi lähettää valmentajalle tai kaverille kuvana, ja viikon luvut voi kopioida suoraan valmentajan taulukkoon.</p>
+    <div class="pair">
+      <figure><img src="kuvat/esi-liike.webp" alt="Penkkipunnerruksen kehitys: paras sarja 100 × 5, nousu 12 kerrassa" width="900" height="977" loading="lazy"><figcaption><b>Liikkeen kehitys</b>Paras sarja, viime kerta ja suunta yhdellä silmäyksellä.</figcaption></figure>
+      <figure><img src="kuvat/esi-viikko.webp" alt="Viikon jakokuva: paino, treenipäivät, uni, palautuminen, kivut ja päivittäiset luvut" width="900" height="1594" loading="lazy"><figcaption><b>Viikko valmentajalle</b>Yksi kuva viikosta: treenit, uni, palautuminen, kivut ja luvut päivittäin.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.track .lead{margin-top:18px;}
+.tl{list-style:none;margin-top:36px;display:grid;gap:0;max-width:880px;}
+.tl>li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:22px;}
+.tl>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:6px;width:2px;background:var(--line);}
+.tl .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);color:#111;font-weight:850;font-size:18px;}
+.tl h3{font-stretch:80%;font-weight:800;font-size:26px;line-height:1.1;margin:7px 0 12px;}
+.tl h3 small{display:block;font-stretch:100%;font-size:14px;font-weight:600;color:var(--y);letter-spacing:.02em;margin-bottom:4px;}
+.tl .wm{display:grid;gap:8px;}
+.tl .wm p{max-width:58ch;font-size:17px;line-height:1.55;}
+.tl .wm b{color:var(--tx);font-weight:700;}
+.tl .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.tl .tags span{padding:5px 12px;border-radius:999px;background:var(--s2);box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600;color:var(--tx);}
+.tl .tshot{margin-top:14px;max-width:320px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 50px -24px #000;}
+.tl .tshot img{width:100%;}
+.track .more{margin-top:6px;font-size:16px;max-width:62ch;}
+@media (min-width:900px){.tl h3{font-size:30px;}}
+</style>
+<section class="sec track" id="seuranta" aria-labelledby="h-f">
+  <div class="w">
+    <h2 id="h-f">Mitä voit seurata ja miksi</h2>
+    <p class="big lead">Treenien rinnalla voit kirjata sen, mikä vaikuttaa tuloksiin. Silloin huono treeni tai ennätys selittyy vielä kuukausien päästä. Kaikki on valinnaista.</p>
+    <ol class="tl">
+      <li><span class="n">1</span><div><h3><small>AAMULLA · NOIN 30 SEKUNTIA</small>Paino ja palautuminen</h3><div class="wm">
+        <p>Aamupaino, palautuminen 1–5 ja halutessasi uni. Yksittäinen punnitus heiluu, viikkotrendi näyttää suunnan.</p></div>
+        <figure class="tshot"><img src="kuvat/esi-paino.webp" alt="Painokortti: 88,3 kg, laskua 0,43 kg viikossa, 7 päivän liukuva keskiarvo ja päiväpainot neljän viikon ajalta" width="940" height="730" loading="lazy"></figure></div></li>
+      <li><span class="n">2</span><div><h3><small>KUN JOKIN TUNTUU</small>Kivut</h3><div class="wm">
+        <p>Kehonosa, voimakkuus ja suunta. Näet, mikä liike kipua provosoi ja paraneeko se.</p></div></div></li>
+      <li><span class="n">3</span><div><h3><small>KUN PÄIVÄ POIKKEAA</small>Poikkeamat ja ruokavalio</h3><div class="wm">
+        <p>Sairaus, stressi, alkoholi tai matka yhdellä napautuksella, ja ruokavalion toteutuminen (kaloreita ei lasketa). Painopiikki selittyy vielä kuukausien päästä.</p></div></div></li>
+      <li><span class="n">4</span><div><h3><small>KERRAN KUUSSA</small>Mitat ja kehityskuvat</h3><div class="wm">
+        <p>Ympärysmitat ja kuvat samoista asennoista. Paino ei kerro, onko muutos lihasta vai rasvaa, mitat ja kuvat kertovat.</p></div></div></li>
+    </ol>
+    <p class="more">Lisäksi voit seurata verenpainetta, verensokeria, migreeniä, kuukautiskiertoa ja omia lääkkeitä.</p>
+  </div>
+</section>
+
+
+<style>
 .own .w{display:grid;gap:20px;}
 .own h2{font-size:clamp(38px,5.6vw,68px);max-width:16ch;}
 .own h2 span{color:var(--mu);}
@@ -242,13 +257,14 @@ Ranskalainen punnerrus 2 x max</div>
 .trust dt{font-weight:750;font-size:19px;margin-bottom:8px;}
 .trust dd{color:var(--mu);font-size:17px;line-height:1.55;max-width:46ch;}
 .trust .lnk{font-size:inherit;}
-@media (min-width:900px){.trust{grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:0;}.trust div{border-bottom:0;border-top:1px solid var(--line);}}
+@media (min-width:900px){.trust{grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:0;}.trust div{border-bottom:0;border-top:1px solid var(--line);}}
 </style>
 <section class="sec own" aria-labelledby="h-o">
   <div class="w">
     <h2 id="h-o">Tietosi pysyvät sinulla</h2>
     <p class="big">Järkäleessä ei ole tiliä, omaa palvelinta eikä analytiikkaa. Kirjaukset tallentuvat puhelimeesi. Halutessasi yhdistät oman Google Driven, jolloin tiedot varmuuskopioituvat sinne ja palaavat uudelle puhelimelle. <a class="lnk" href="tietosuoja.html">Lue lisää tietosuojaselosteesta</a></p>
     <dl class="trust">
+      <div><dt>Miksi tämä eikä Strong tai Hevy?</dt><dd>Ohjelma tulee tekstistä sellaisenaan, eikä liikkeitä etsitä kirjastosta. Treenin rinnalla kulkee se, mitä kello ei mittaa: palautuminen, kivut ja poikkeavat päivät. Tiliä ei tarvita. Vanhan historian voi tuoda mukaan.</dd></div>
       <div><dt>Mikä tässä on juju?</dt><dd>Ei mikään. Järkäle ei tarvitse palvelinta eikä kirjautumista. Siinä ei ole mainoksia, eikä tietojasi myydä kenellekään.</dd></div>
       <div><dt>Entä jos se ei sovi?</dt><dd>Poista kuvake kotinäytöltä. Tiliä ei tarvitse purkaa, koska sitä ei ole. Tiedot saat halutessasi talteen CSV-tiedostona.</dd></div>
       <div><dt>Mistä Järkäle tulee?</dt><dd>Se tehtiin alun perin omiin treeneihin, ja sitä kehitetään salilla treenaavien palautteen perusteella.</dd></div>
@@ -309,7 +325,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;}
       <h2 id="h-e">Näin aloitat</h2>
       <ol class="start">
         <li><span class="num">1</span><span><b>Avaa Järkäle ja lisää se kotinäytölle.</b> Ohje on alla. iPhonessa aloita kirjaaminen vasta kotinäytön kuvakkeesta.</span></li>
-        <li><span class="num">2</span><span><b>Liitä ohjelmasi:</b> Treeni → + Uusi ohjelma → Tuo tekstistä.</span></li>
+        <li><span class="num">2</span><span><b>Liitä ohjelmasi:</b> Treeni → Liitä ohjelma tekstinä.</span></li>
         <li><span class="num">3</span><span><b>Kirjaa ensimmäinen treeni.</b> Seuraavalla kerralla luvut ovat valmiina.</span></li>
       </ol>
       <a class="go" href="https://amyggs.github.io/jarkale-pilotti/">Avaa Järkäle</a>
