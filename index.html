@@ -2505,7 +2505,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.279</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.280</span>
       </div>
     </div>
   </div>
@@ -2570,8 +2570,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.279", d:"joulukuu 2026", items:[
-    "Jako kuvana Trendeistä ja Mitoista (Akun toive). Trendit: Jaa-linkki painon, unen, palautumisen ja vireen, askelten, ruokavalion ja verenpaineen korteissa; kuvassa valittu jakso, luku, käyrä ja alarivi. Mitat: Kokonaiskuvan Jaa tekee kuvan ensimmäisen ja viimeisimmän mittauksen eroista (paino lähin aamupaino ±3 pv). Käyrän SVG:hen kopioidaan lasketut värit, jotta teeman värit näkyvät kuvassa."
+  {v:"2.18.280", d:"joulukuu 2026", items:[
+    "Trendien Viikko-näkymä: viikkokortin Jaa tekee koko viikosta yhden kuvan (paino, treenipäivät, uni, palautuminen, treenien kulku, suunnitellut treenit, kivut, päivän tila ja ruokavalio sen mukaan, mitä kortissa on). Akun toive: viikko valmentajalle."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -4558,7 +4558,7 @@ function weekRecapHTML(R,{compact=false,dismissable=false}={}){
   const fd=ds=>{const d=new Date(ds+"T00:00:00");return `${d.getDate()}.${d.getMonth()+1}.`;};
   const head=`<div class="wr-head">
       <div class="wr-title">${compact?`<span class="wr-kicker">Viime viikko</span>`:""}<span class="wr-week">Viikko ${wk}${compact?` <span>${fd(R.weekStart)}–${fd(R.weekEnd)}</span>`:""}</span></div>
-      <span class="wr-meta">kirjattu ${R.logged}/${R.passed}</span>
+      <span class="wr-meta">kirjattu ${R.logged}/${R.passed}</span>${!compact&&R.enough?`<button class="tc-share" onclick="weekShare('${R.weekStart}')" aria-label="Jaa viikko kuvana">Jaa</button>`:""}
       ${dismissable?`<button class="pc-x" aria-label="Piilota viikkoyhteenveto" onclick="dismissWeekRecap('${R.weekStart}')">×</button>`:""}
     </div>`;
   if(!R.enough) return `<div class="card wr">${head}<div class="wr-note">Yhteenveto tarvitsee vähintään ${WEEK_RECAP_MIN_LOGGED} kirjattua päivää.${R.complete?"":" Viikko on vielä kesken."}</div></div>`;
@@ -7089,7 +7089,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"14.12.2026", items:[
-    "Trendeistä ja Mitoista voi jakaa kuvan: Trendien korteissa on Jaa-linkki (esimerkiksi paino tai uni valitulta jaksolta), ja Mitoissa Kokonaiskuvan Jaa näyttää ensimmäisen ja viimeisimmän mittauksen erot. Kuvan voi lähettää valmentajalle tai jakaa somessa.",
+    "Trendeistä ja Mitoista voi jakaa kuvan: Viikko-näkymässä Jaa tekee koko viikosta yhden kuvan, muiden jaksojen korteissa on oma Jaa-linkki (esimerkiksi paino tai uni), ja Mitoissa Kokonaiskuvan Jaa näyttää ensimmäisen ja viimeisimmän mittauksen erot. Kuvan voi lähettää valmentajalle tai jakaa somessa.",
     "Teemat Soitin ja Manageri on poistettu. Jos käytit jompaakumpaa, Järkäle vaihtuu oletusteemaan, ja muun voi valita Asetuksista."
   ]},
   {d:"13.12.2026", items:[
@@ -11329,6 +11329,13 @@ async function shareImage(o){ // o:{title,range,meta,value,sub,chart,legend,tabl
     if(o.sub){ font(600,14,FB); wrap(o.sub,CW).forEach(l=>{ if(draw) txt(l,CX,y,C.dim); y+=20; }); y+=4; }
     if(o.chart){ const h=o.chart.h*CW/o.chart.w; y+=6; if(draw) x.drawImage(o.chart.im,CX,y,CW,h); y+=h+6; }
     if(o.legend){ font(600,12,FB); wrap(o.legend,CW).forEach(l=>{ if(draw) txt(l,CX,y,C.dim); y+=17; }); y+=4; }
+    if(o.tiles&&o.tiles.length){ const gw=(CW-10)/2; for(let i=0;i<o.tiles.length;i+=2){ let hMax=0;
+        o.tiles.slice(i,i+2).forEach((t,j)=>{ const X=CX+j*(gw+10); let yy=y+12; const sz=[]; font(600,12,FB); sz.push(yy); yy+=20; font(800,22,FH); yy+=28; font(600,12,FB); const sl=wrap(t.s,gw-24); yy+=sl.length*16+10; hMax=Math.max(hMax,yy-y); });
+        o.tiles.slice(i,i+2).forEach((t,j)=>{ const X=CX+j*(gw+10); if(draw) rr(X,y,gw,hMax,12,C.bg); let yy=y+12; font(600,12,FB); if(draw) txt(t.k,X+12,yy,C.dim); yy+=20;
+          font(800,22,FH); if(draw) txt(t.v,X+12,yy,C.text); yy+=28; font(600,12,FB); wrap(t.s,gw-24).forEach(l=>{ if(draw) txt(l,X+12,yy,C.dim); yy+=16; }); });
+        y+=hMax+10; } y+=4; }
+    (o.secs||[]).forEach(sc=>{ y+=6; font(700,12,FB); if(draw) txt(sc.t.toUpperCase(),CX,y,C.dim); y+=20;
+      sc.lines.forEach(([a,b])=>{ font(600,15,FB); const lw=b?CW*.55:CW; const L=wrap(a,lw); L.forEach((l,k)=>{ if(draw) txt(l,CX,y+k*20,C.text); }); if(b){ font(700,14,FB); if(draw) txt(b,CX+CW,y,C.text,"right"); } y+=L.length*20+6; }); });
     if(o.table){ const T=o.table, cw=[CW*.40,CW*.2,CW*.2,CW*.2];
       const row=(cells,w,sz,col,last)=>{ font(w,sz,FB); let X=CX; cells.forEach((c,i)=>{ if(draw) txt(String(c),i?X+cw[i]:X,y,col,i?"right":"left"); X+=cw[i]; }); };
       row(T.head,700,12,C.dim); y+=22;
@@ -11364,6 +11371,28 @@ async function trendShare(btn){
     const blob=await shareImage({title,range:shareRangeTxt(),meta:t(q(".tc-h span")),value:t(vEl),sub:t(q(".tc-v>small")),chart,
       legend:[...card.querySelectorAll(".ch-legend span")].map(t).filter(Boolean).join(" · "),foot:t(q(".tc-f"))});
     await shareBlob(blob,`jarkale-${phSlug(title)}-${getRange().dataEnd}.png`,title);
+  }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
+}
+async function weekShare(ws){
+  const R=buildWeekRecap(ws); if(!R||!R.enough) return;
+  const fd=ds=>{const d=new Date(ds+"T00:00:00");return `${d.getDate()}.${d.getMonth()+1}.`;};
+  const tiles=[];
+  if(R.weight){ const d=R.weight.delta; tiles.push({k:"Paino ka",v:R.weight.avg!=null?`${fiN(R.weight.avg)} kg`:"–",s:d!=null?(d===0?"±0 edelliseen":`${d>0?"+":"−"}${fiN(Math.abs(d))} kg edelliseen`):`${R.weight.n} punnitusta`}); }
+  if(R.training) tiles.push({k:"Treenipäivät",v:R.training.goal?`${R.training.n} / ${R.training.goal}`:String(R.training.n),s:R.training.goal?(R.training.n>=R.training.goal?"tavoite täynnä":`${R.training.goal-R.training.n} alle tavoitteen`):"kirjattu"});
+  if(R.sleep) tiles.push({k:"Uni ka",v:R.sleep.avg!=null?fmtSleepText(R.sleep.avg):"–",s:R.sleep.n?`${R.sleep.below}/${R.sleep.n} yötä alle ${fmtSleepText(R.sleep.goal)}`:"ei kirjattu"});
+  if(R.recovery) tiles.push({k:"Palautuminen",v:R.recovery.avg!=null?`${String(R.recovery.avg).replace(".",",")} / 5`:"–",s:R.recovery.n?(R.recovery.low?`matala ${R.recovery.low} pv`:"ei matalia päiviä"):"ei kirjattu"});
+  const cnt=list=>list.filter(([,n])=>n).map(([l,n])=>`${l} ${n}`).join(" · ")||"–";
+  const secs=[];
+  if(R.training&&R.training.outcomeN){ const o=R.training.outcomes; const l=[[cnt([["Heikommin",o.worse],["Normaalisti",o.normal],["Paremmin",o.better]])]]; if(R.training.lightened) l.push([`Kevennettiin tarkoituksella ${R.training.lightened}`]); secs.push({t:"Treenien kulku omaan normaaliin nähden",lines:l}); }
+  if(R.plan&&R.plan.planned+R.plan.extra){ const p=R.plan; secs.push({t:"Suunnitellut treenit",lines:[[cnt([["Toteutui",p.completed],["Muuttui",p.modified],["Jäi väliin",p.skipped]])+` (suunniteltuja ${p.planned}${p.extra?`, ylimääräisiä ${p.extra}`:""})`]]}); }
+  if(R.pains&&R.pains.length){ const dt={paranee:"paranee",sama:"ennallaan",pahenee:"pahenee"};
+    secs.push({t:"Kivut",lines:R.pains.map(p=>[p.name,p.resolved?"ohi":[p.level?`${p.level}/5`:"",p.dirId?dt[p.dirId]:"",p.days>1?`${p.days} pv`:""].filter(Boolean).join(" · ")])}); }
+  if(R.dayState&&R.dayState.n){ const d=R.dayState; secs.push({t:"Päivän tila treenipäivinä",lines:[[cnt([["Kuormittunut",d.loaded],["Tavanomainen",d.normal],["Palautunut",d.recovered]])]]}); }
+  if(R.diet) secs.push({t:"Ruokavalio",lines:[[cnt([["Suunnitelman mukaan",R.diet.yes],["Osittain",R.diet.partial],["Poikkesi",R.diet.no]])]]});
+  try{
+    const wk=isoWeekNo(new Date(ws+"T00:00:00"));
+    const blob=await shareImage({title:`Viikko ${wk}`,range:`${fd(R.weekStart)}–${fd(R.weekEnd)}${R.weekEnd.slice(0,4)} · kirjattu ${R.logged}/${R.passed}`,tiles,secs});
+    await shareBlob(blob,`jarkale-viikko-${wk}-${R.weekStart.slice(0,4)}.png`,`Viikko ${wk}`);
   }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
 }
 function measShareData(){
