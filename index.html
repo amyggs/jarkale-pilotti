@@ -1217,6 +1217,8 @@ html.su-on #header{display:none!important;}
 .su-row .su-t{flex:1;min-width:0;padding:10px 0;}
 .su-row .su-d{display:block;margin-top:2px;font:500 13px/1.4 Manrope,system-ui,sans-serif;color:color-mix(in srgb,var(--text) 62%,transparent);}
 .su-row:active{background:var(--surf2);}
+.su-drive{padding:14px 16px!important;} .su-drive p{margin:0 0 10px;font:500 14px/1.55 Manrope,system-ui,sans-serif;color:var(--text);} .su-drive p:last-child{margin:0;color:var(--dim);}
+.su-dock2{display:flex;flex-direction:column;gap:8px;} .su-later{min-height:48px;border:0;background:none;color:var(--dim);font:700 15px Manrope,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;}
 .su-privacy{margin:16px 2px 0;font:500 13px/1.55 Manrope,system-ui,sans-serif;color:var(--dim);}
 .su-privacy b{color:var(--text);font-weight:700;}
 .su-ask{font:800 18px/1.3 Manrope,system-ui,sans-serif;color:var(--text);margin:0 2px 4px;}
@@ -1425,21 +1427,18 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 .tb-kuusnelonen .tb-scr{position:absolute;left:6%;right:6%;top:9%;bottom:9%;background:#40318D;padding:3.5vw 2vw;overflow:hidden;}
 .tb-kuusnelonen .tb-txt{font:400 min(2.75vw,16px)/1.6 "Sixtyfour",ui-monospace,monospace!important;color:#A99BF2;}
 .tb .tb-txt *{font-family:inherit!important;}
-/* ── v2.18.40 Teksti-TV ja Manageri. Fontit repossa (OFL): IBM Plex Mono, VT323, Barlow Condensed. */
+/* ── v2.18.40 Teksti-TV. Fontit repossa (OFL): IBM Plex Mono, VT323. */
 @font-face{font-family:"J VT323";src:url(fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap;}
 @font-face{font-family:"J Plex Mono";font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap;}
 @font-face{font-family:"J Plex Mono";font-weight:700;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2) format("woff2");font-display:swap;}
-@font-face{font-family:"J Barlow C";font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2");font-display:swap;}
-@font-face{font-family:"J Barlow C";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-display:swap;}
-@font-face{font-family:"J Barlow C";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-display:swap;}
 /* yhteiset: kantikkaat kulmat, keskitetyt paino/uni, linjassa olevat 1–5-rivit */
-:is([data-palette="tekstitv"],[data-palette="manageri"]) #app *:not(.ws-dot){border-radius:0!important;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) :is(#track-weight-wrap,#track-sleep-wrap) .stepper input{text-align:center!important;padding:0 24px 0 4px!important;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) #track-sleep-wrap .sleep-hm{left:0;right:0;justify-content:center;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) :is(#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap))>div:first-child{min-height:2.7em;align-items:flex-start!important;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) #view-log .lbl-small{min-width:0;flex:1 1 auto;white-space:normal!important;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) #view-log button[onclick^="toggleFieldHint"]{flex-shrink:0;width:26px;height:26px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;}
-:is([data-palette="tekstitv"],[data-palette="manageri"]) #nav button svg,:is([data-palette="tekstitv"],[data-palette="manageri"]) #nav button svg *{stroke:currentColor!important;}
+:is([data-palette="tekstitv"]) #app *:not(.ws-dot){border-radius:0!important;}
+:is([data-palette="tekstitv"]) :is(#track-weight-wrap,#track-sleep-wrap) .stepper input{text-align:center!important;padding:0 24px 0 4px!important;}
+:is([data-palette="tekstitv"]) #track-sleep-wrap .sleep-hm{left:0;right:0;justify-content:center;}
+:is([data-palette="tekstitv"]) :is(#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap))>div:first-child{min-height:2.7em;align-items:flex-start!important;}
+:is([data-palette="tekstitv"]) #view-log .lbl-small{min-width:0;flex:1 1 auto;white-space:normal!important;}
+:is([data-palette="tekstitv"]) #view-log button[onclick^="toggleFieldHint"]{flex-shrink:0;width:26px;height:26px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;}
+:is([data-palette="tekstitv"]) #nav button svg,:is([data-palette="tekstitv"]) #nav button svg *{stroke:currentColor!important;}
 
 /* Teksti-TV: tumma = musta ruutu, vaalea = sama sivu valkoisella (luvut tummansinisinä, koska keltainen ei näy valkoisella) */
 :root[data-palette="tekstitv"]{
@@ -1494,52 +1493,6 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="tekstitv"] #today-check{border-radius:0!important;}
 [data-palette="tekstitv"] #header img{filter:grayscale(1) contrast(1.6);}
 
-/* Manageri: 90-luvun manageripelin tilastoruudut. Tumma = yönsininen, vaalea = vaaleat paneelit tummalla kehyksellä */
-:root[data-palette="manageri"]{
-  --m-val:#FFD400; --m-zebra:#0F1F44; --m-row:#1E3A75; --m-panel:#12244D; --m-well:#081127; --m-bord:#2B4A8C;
-  --bg:#0A1733; --surf:#12244D; --surf2:#1A3266; --bord:#2B4A8C; --text:#E9EFFA; --dim:#9FB3D9;
-  --orange:#FFD400; --yellow:#FFD400; --blue:#6FB6FF; --green:#3DDC6E; --red:#FF5A4F; --purple:#C69CFF;
-  --card-bg:#12244D; --header-bg:#0A1733; --nav-bg:#081127; --shadow:none;
-  --seg-on:#FFD400; --on-accent:#0A1733; --hi:#FFD400; --hi2:#E6B800; --hi-ink:#0A1733; --ol:#2B4A8C; --olbg:transparent; color-scheme:dark;
-}
-:root[data-palette="manageri"][data-theme="light"]{
-  --m-val:#0A1733; --m-zebra:#EEF2F9; --m-row:#D3DCEB; --m-panel:#FFFFFF; --m-well:#F4F7FC; --m-bord:#A9B8D3;
-  --bg:#DDE4F0; --surf:#FFFFFF; --surf2:#EEF2F9; --bord:#A9B8D3; --text:#0A1733; --dim:#4A5E85;
-  --orange:#1F4FB0; --yellow:#8A6D00; --blue:#1F4FB0; --green:#13803A; --red:#C62E25; --purple:#6B3FB0;
-  --nav-bg:#0A1733; --seg-on:#FFD400; --on-accent:#0A1733; --hi:#FFD400; --hi2:#E6B800; --hi-ink:#0A1733; --ol:#A9B8D3; color-scheme:light;
-}
-[data-palette="manageri"] body{background:var(--bg);}
-[data-palette="manageri"] *{font-family:"J Barlow C","Arial Narrow",sans-serif!important;}
-[data-palette="manageri"] :is(.tr-sec,.section-head){background:linear-gradient(180deg,#3B6CC8,#244C98);color:#fff!important;font-weight:700!important;font-size:15px!important;text-transform:uppercase;letter-spacing:.06em!important;padding:5px 10px!important;border-top:1px solid #6F9BE8;}
-[data-palette="manageri"] :is(.card,.tr-list,.tw,.g-empty,.ed-day,.g-chart,.wr-banner,.ex,#view-log [id$="-wrap"]>div.stepper,#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap)){background:var(--m-panel)!important;border:1px solid var(--m-bord)!important;box-shadow:none!important;}
-[data-palette="manageri"] .tr-list>.tr-row:nth-child(even){background:var(--m-zebra)!important;}
-[data-palette="manageri"] .tr-row{border-top:1px solid var(--m-row)!important;}
-[data-palette="manageri"] :is(.big-val,.val,.stepper-val,#view-log .stepper input,.sleep-hm b,.g-sum-kpi b){color:var(--m-val)!important;font-weight:700!important;}
-[data-palette="manageri"] :is(.lbl-small,.tc-h b){text-transform:uppercase;letter-spacing:.08em!important;color:var(--dim)!important;font-weight:600!important;font-size:13px!important;}
-[data-palette="manageri"] #header{background:linear-gradient(180deg,#14306A,#0A1733)!important;border-bottom:2px solid #FFD400!important;}
-[data-palette="manageri"] #header :is(.brand,#streak-count){color:#fff!important;}
-[data-palette="manageri"] #header .brand{font-weight:700!important;text-transform:uppercase;letter-spacing:.04em;font-size:26px!important;}
-[data-palette="manageri"] #header :is(#theme-toggle-btn){color:#fff!important;border-color:#2B4A8C!important;background:#12244D!important;}
-[data-palette="manageri"] .tr-h1{font-weight:700!important;text-transform:uppercase;font-size:24px;}
-[data-palette="manageri"] :is(.tr-go:not(.ghost),.seg-btn.on,.stars button.active,.chip.on,.ck[aria-pressed="true"]){background:linear-gradient(180deg,#FFE04D,#E6B800)!important;color:#0A1733!important;font-weight:700!important;box-shadow:none!important;}
-[data-palette="manageri"] :is(.tr-go.ghost,.tr-pill,.tr-pick,.stepper-btn,.stars button:not(.active)){background:linear-gradient(180deg,#2F5BAE,#1D3E80)!important;color:#fff!important;border:1px solid #4A78CF!important;}
-[data-palette="manageri"] :is(input,textarea){background:var(--m-well)!important;border:1px solid var(--m-bord)!important;color:var(--m-val)!important;}
-[data-palette="manageri"] .ws-day.logged .ws-dot{background:#3DDC6E!important;color:#0A1733!important;}
-[data-palette="manageri"] .ws-day .ws-dot{border:1px solid var(--m-bord)!important;background:var(--m-well);}
-[data-palette="manageri"] .ws-day.sel .ws-dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #FFD400!important;}
-[data-palette="manageri"] :is(#nav,nav){background:#081127!important;border-top:2px solid #FFD400!important;}
-[data-palette="manageri"] #nav button,[data-palette="manageri"] #nav button *{color:#B8C7E6!important;}
-[data-palette="manageri"] #nav button span.lbl{text-transform:uppercase;letter-spacing:.06em;}
-[data-palette="manageri"] #nav button.active,[data-palette="manageri"] #nav button.active *{color:#FFD400!important;}
-[data-palette="manageri"] #nav button::before{background:#FFD400!important;}
-[data-palette="manageri"] .gt{background:#12244D;border:1px solid #FFD400;color:#E9EFFA;}
-[data-palette="manageri"] .gt .gt-tm{color:#FFD400;} [data-palette="manageri"] .gt .gt-l{color:#9FB3D9;}
-[data-palette="manageri"] .gt button{background:#1D3E80;color:#fff;border:1px solid #4A78CF;}
-[data-palette="manageri"] .gt button.p{background:#FFD400;color:#0A1733;}
-[data-palette="manageri"] .gt .gt-q.on{box-shadow:inset 0 0 0 2px #FFD400;}
-[data-palette="manageri"] .gt .gt-bar{background:#081127;} [data-palette="manageri"] .gt .gt-bar i{background:#FFD400;}
-[data-palette="manageri"] .pr-tag,[data-palette="manageri"] .set .pr{background:#3DDC6E!important;color:#0A1733!important;}
-[data-palette="manageri"] .ex-prmsg{background:#FFD400;color:#0A1733;}
 
 /* Käynnistykset */
 .tb-tekstitv{background:#000;}
@@ -1551,19 +1504,6 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 .tb-tekstitv .tt-mos{display:flex;height:10px;margin:0 0 12px;} .tb-tekstitv .tt-mos i{flex:1;}
 .tb-tekstitv .tt-row{display:flex;justify-content:space-between;} .tb-tekstitv .tt-row span:first-child{color:#00FFFF;} .tb-tekstitv .tt-row span:last-child{color:#FFFF00;}
 .tb-tekstitv .tt-ft{margin-top:14px;display:flex;gap:0;} .tb-tekstitv .tt-ft span{flex:1;text-align:center;color:#000;padding:2px 0;}
-.tb-manageri{background:radial-gradient(ellipse at 50% 30%,#1A3A7A 0%,#0A1733 70%);}
-.tb-manageri .tb-scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 28px;font-family:"J Barlow C","Arial Narrow",sans-serif!important;color:#E9EFFA;}
-.tb-manageri .tb-scr *{font-family:inherit!important;}
-.tb-manageri .mg-t{font-weight:700;font-size:min(11vw,46px);letter-spacing:.04em;line-height:1;text-transform:uppercase;}
-.tb-manageri .mg-t b{color:#FFD400;font-weight:700;}
-.tb-manageri .mg-s{font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9FB3D9;margin:8px 0 28px;font-size:14px;}
-.tb-manageri .mg-l{display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding:5px 0;border-bottom:1px solid #1E3A75;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s;}
-.tb-manageri .mg-l.on{opacity:1;transform:none;} .tb-manageri .mg-l span:last-child{color:#FFD400;}
-.tb-manageri .mg-bar{height:10px;background:#081127;border:1px solid #2B4A8C;margin:22px 0 10px;} .tb-manageri .mg-bar i{display:block;height:100%;width:0;background:linear-gradient(180deg,#FFE04D,#E6B800);transition:width .25s linear;}
-.tb-manageri .mg-st{font-size:14px;color:#9FB3D9;letter-spacing:.06em;text-transform:uppercase;min-height:1.3em;}
-.tb-manageri .mg-go{margin-top:22px;align-self:flex-start;background:linear-gradient(180deg,#FFE04D,#E6B800);color:#0A1733;font-weight:700;font-size:18px;letter-spacing:.08em;padding:8px 22px;text-transform:uppercase;opacity:0;}
-.tb-manageri .mg-go.on{opacity:1;animation:mgPulse .5s ease 2;}
-@keyframes mgPulse{50%{transform:scale(1.06)}}
 
 /* v2.18.41 Käynnistykset alkuperäisille teemoille */
 .tb-kaurapuuro{background:#F4F2EC;} .tb-magnesium{background:#F0F1F3;}
@@ -1588,78 +1528,14 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="tekstitv"] .tr-list{padding:0!important;}
 [data-palette="tekstitv"] .tr-row{padding-left:10px!important;padding-right:10px!important;}
 [data-palette="tekstitv"] #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap,#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap)){margin-bottom:8px;}
-/* ── v2.18.43 Soitin: 90-luvun mediasoitin. Vihreä LCD vain numeroissa. */
-@font-face{font-family:"J Rajdhani";font-weight:500;src:url(fonts/rajdhani-latin-500-normal.woff2) format("woff2");font-display:swap;}
-@font-face{font-family:"J Rajdhani";font-weight:600;src:url(fonts/rajdhani-latin-600-normal.woff2) format("woff2");font-display:swap;}
-@font-face{font-family:"J Rajdhani";font-weight:700;src:url(fonts/rajdhani-latin-700-normal.woff2) format("woff2");font-display:swap;}
-:root[data-palette="soitin"]{--s-pa:#30304A;--s-pb:#22222F;--s-hi:#5A5A7A;--s-lo:#14141C;--s-ba:#5A5A78;--s-bb:#33334A;--s-bhi:#8A8AAA;--s-ta:#3A3A55;--s-tb:#24243A;--s-rib:#6C6C90;--s-tt:#E8E8F0;--s-bt:#E8E8F0;
---bg:#16161F;--surf:#262635;--surf2:#33334A;--bord:#4A4A66;--text:#D6D6E6;--dim:#A8A8C4;--orange:#00E000;--yellow:#E8D23A;--blue:#5AA0FF;--green:#00E000;--red:#E8402C;--purple:#A08CFF;--card-bg:#262635;--header-bg:#16161F;--nav-bg:#101018;--shadow:none;--seg-on:#00E000;--on-accent:#000;--hi:#00E000;--hi-ink:#000;--ol:#4A4A66;--olbg:transparent;color-scheme:dark;}
-:root[data-palette="soitin"][data-theme="light"]{--red:#B81414;--green:#0E7A0E;--s-pa:#E4E4EA;--s-pb:#C9C9D2;--s-hi:#FFFFFF;--s-lo:#8E8E9C;--s-ba:#F2F2F6;--s-bb:#CFCFD8;--s-bhi:#FFFFFF;--s-ta:#D8D8E2;--s-tb:#B8B8C6;--s-rib:#8E8EA2;--s-tt:#22222F;--s-bt:#22222F;
---bg:#B9B9C4;--surf:#DCDCE4;--surf2:#CFCFD8;--bord:#8E8E9C;--text:#1C1C26;--dim:#34344A;--nav-bg:#C9C9D2;--orange:#0A7A0A;--green:#0A7A0A;color-scheme:light;}
-[data-palette="soitin"] body{background:var(--bg);}
-[data-palette="soitin"] *{font-family:"J Rajdhani","Arial Narrow",sans-serif!important;font-weight:600;}
-[data-palette="soitin"] #app *:not(.ws-dot){border-radius:1px!important;}
-[data-palette="soitin"] :is(#track-weight-wrap,#track-sleep-wrap) .stepper input{text-align:center!important;padding:0 24px 0 4px!important;}
-[data-palette="soitin"] #track-sleep-wrap .sleep-hm{left:0;right:0;justify-content:center;}
 /* v2.18.100: Soitin ja Manageri kehystävät paino-, uni- ja askelkentän omaksi paneelikseen; otsikko sisennetään kuten muissa korteissa (Verenpaine) */
-:is([data-palette="soitin"],[data-palette="manageri"]) :is(#track-weight-wrap,#track-sleep-wrap)>.stepper>div:first-child{padding:10px 12px 6px;}
-:is([data-palette="soitin"],[data-palette="manageri"]) #track-steps-wrap>.stepper>.lbl-small{padding-left:12px;}
-[data-palette="soitin"] :is(#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap))>div:first-child{min-height:2.7em;align-items:flex-start!important;}
-[data-palette="soitin"] #view-log .lbl-small{min-width:0;flex:1 1 auto;white-space:normal!important;}
-[data-palette="soitin"] #nav button svg,[data-palette="soitin"] #nav button svg *{stroke:currentColor!important;}
 /* paneelit: metallinen kehys, ohut korostusreuna */
-[data-palette="soitin"] :is(.card,.tr-list,.tw,.g-empty,.ed-day,.g-chart,.wr-banner,.ex,#view-log [id$="-wrap"]>div.stepper,#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap)){background:linear-gradient(180deg,var(--s-pa),var(--s-pb))!important;border:1px solid #0B0B12!important;box-shadow:inset 1px 1px 0 var(--s-hi),inset -1px -1px 0 var(--s-lo)!important;}
 /* otsikkopalkki: uurrettu nauha ja pieni spektrianalysaattori */
-[data-palette="soitin"] :is(.tr-sec,.section-head){display:flex;align-items:center;gap:8px;color:var(--s-tt)!important;font-size:11px!important;letter-spacing:.18em!important;text-transform:uppercase;padding:3px 8px!important;background:linear-gradient(180deg,var(--s-ta),var(--s-tb));border:1px solid #0B0B12;box-shadow:inset 1px 1px 0 var(--s-hi);}
-[data-palette="soitin"] .tr-sec::before,[data-palette="soitin"] .tr-sec::after{content:"";flex:1;height:5px;background:repeating-linear-gradient(180deg,var(--s-rib) 0 1px,transparent 1px 2px);}
-[data-palette="soitin"] .lbl-small{color:var(--dim)!important;text-transform:uppercase;letter-spacing:.12em;font-size:11px!important;}
-[data-palette="soitin"] .tc-h b{text-transform:uppercase;letter-spacing:.08em;font-size:13px;} /* v2.18.216 */
 /* LCD-näytöt: musta pohja, vihreät numerot */
-[data-palette="soitin"] :is(input,textarea){background:#000!important;border:1px solid #0B0B12!important;box-shadow:inset 1px 1px 0 #000,inset -1px -1px 0 #3A3A55!important;color:#00E000!important;}
 /* v2.18.121: kentät ovat mustia myös vaaleassa, joten ehdotusarvot (edellinen kerta) ja −/+ eivät voi käyttää teeman tekstiväriä: sammunut LCD-vihreä ja vaalea harmaa */
-[data-palette="soitin"] :is(input,textarea)::placeholder{color:#2A662A!important;opacity:1!important;}
-[data-palette="soitin"] .kgb{color:#9A9AB8!important;}
-[data-palette="soitin"] #view-log .stepper input.empty::placeholder{color:#2F7F2F!important;}
-[data-palette="soitin"] :is(.big-val,.val,.stepper-val,#view-log .stepper input,.sleep-hm b,.g-sum-kpi b,.gt .gt-tm){font-family:"J VT323",monospace!important;color:#00E000!important;font-weight:400!important;text-shadow:0 0 6px rgba(0,224,0,.5);}
-[data-palette="soitin"] #view-log .stepper input,[data-palette="soitin"] .sleep-hm b{font-size:44px!important;}
-[data-palette="soitin"] .tr-h1{font-family:"J VT323",monospace!important;color:#00E000;font-size:28px;font-weight:400;background:#000;padding:2px 8px;display:inline-block;letter-spacing:.04em;}
-[data-palette="soitin"] .tr-row{border-top:1px solid var(--s-lo)!important;}
 /* napit kuin soittimen ohjausnapit */
-[data-palette="soitin"] :is(.tr-go.ghost,.tr-pill,.tr-pick,.stepper-btn,.stars button:not(.active),.gt button){background:linear-gradient(180deg,var(--s-ba),var(--s-bb))!important;color:var(--s-bt)!important;border:1px solid #0B0B12!important;box-shadow:inset 1px 1px 0 var(--s-bhi)!important;}
-[data-palette="soitin"] :is(.tr-go:not(.ghost),.seg-btn.on,.stars button.active,.chip.on,.ck[aria-pressed="true"]){background:linear-gradient(180deg,#2E2E44,#1A1A28)!important;color:#00E000!important;border:1px solid #0B0B12!important;box-shadow:inset 1px 1px 0 #000,0 0 8px rgba(0,224,0,.35)!important;}
-[data-palette="soitin"] .ws-day .ws-dot{background:#000!important;border:1px solid #3A3A55!important;}
-[data-palette="soitin"] .ws-day.logged .ws-dot{background:#000!important;color:#00E000!important;box-shadow:0 0 6px rgba(0,224,0,.6);}
-[data-palette="soitin"] #header{background:linear-gradient(180deg,var(--s-ta),var(--s-tb))!important;border-bottom:1px solid #000!important;box-shadow:inset 0 -1px 0 var(--s-hi);}
-[data-palette="soitin"] :is(#nav,nav){background:linear-gradient(180deg,var(--s-ta),var(--s-tb))!important;border-top:1px solid #000!important;}
-[data-palette="soitin"] #nav button,[data-palette="soitin"] #nav button *{color:var(--dim)!important;}
-[data-palette="soitin"][data-theme="light"] #nav button.active,[data-palette="soitin"][data-theme="light"] #nav button.active *{color:#055A05!important;} [data-palette="soitin"] #nav button.active,[data-palette="soitin"] #nav button.active *{color:#00E000!important;}
 /* edistyminen kuin taajuusnäyttö: vihreä → keltainen → punainen */
-[data-palette="soitin"] .g-prog{height:10px;background:#000;border:1px solid #0B0B12;}
-[data-palette="soitin"] .g-prog span{background:repeating-linear-gradient(90deg,transparent 0 3px,#000 3px 4px),linear-gradient(90deg,#00E000 0%,#E8D23A 70%,#E8402C 100%)!important;background-size:auto,calc(100vw - 32px) 100%!important;}
-[data-palette="soitin"] .ex-prmsg{background:#000;color:#00E000;border:1px solid #00E000;font-family:"J VT323",monospace!important;font-size:18px;font-weight:400;}
-[data-palette="soitin"] .pr-tag,[data-palette="soitin"] .set .pr{background:#E8D23A!important;color:#000!important;}
-[data-palette="soitin"] .gt{background:linear-gradient(180deg,var(--s-pa),var(--s-pb));border:1px solid #000;color:var(--text);}
-[data-palette="soitin"] .gt .gt-l{color:var(--dim);} [data-palette="soitin"] .gt .gt-q.on{box-shadow:inset 0 0 0 2px #00E000!important;} [data-palette="soitin"] .gt .gt-bar{background:#000;} [data-palette="soitin"] .gt .gt-bar i{background:#00E000;}
-[data-palette="soitin"] #header img{filter:grayscale(1) contrast(1.2);}
 
-.tb-soitin{background:#16161F;}
-.tb-soitin .tb-scr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
-.tb-soitin .sp{width:min(88vw,360px);background:linear-gradient(180deg,#30304A,#22222F);border:1px solid #000;box-shadow:inset 1px 1px 0 #5A5A7A,0 10px 30px rgba(0,0,0,.6);padding:10px;font-family:"J Rajdhani",sans-serif!important;opacity:0;transform:translateY(10px);animation:spIn .35s ease .05s forwards;}
-.tb-soitin .sp *{font-family:inherit!important;}
-.tb-soitin .sp-bar{display:flex;align-items:center;gap:8px;color:#E8E8F0;font-size:10px;letter-spacing:.2em;font-weight:700;margin-bottom:8px;}
-.tb-soitin .sp-bar::before,.tb-soitin .sp-bar::after{content:"";flex:1;height:5px;background:repeating-linear-gradient(180deg,#6C6C90 0 1px,transparent 1px 2px);}
-.tb-soitin .sp-lcd{background:#000;border:1px solid #000;box-shadow:inset -1px -1px 0 #3A3A55;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;}
-.tb-soitin .sp-time{font-family:"J VT323",monospace!important;color:#00E000;font-size:42px;line-height:1;text-shadow:0 0 6px rgba(0,224,0,.6);}
-.tb-soitin .sp-an{display:flex;align-items:flex-end;gap:2px;height:34px;}
-.tb-soitin .sp-an i{flex:1;background:linear-gradient(0deg,#00E000 0%,#00E000 55%,#E8D23A 80%,#E8402C 100%);background-size:100% 34px;background-position:bottom;height:10%;animation:spBar .42s ease-in-out infinite alternate;}
-.tb-soitin .sp-ttl{grid-column:1/-1;overflow:hidden;white-space:nowrap;color:#00E000;font-family:"J VT323",monospace!important;font-size:20px;}
-.tb-soitin .sp-ttl span{display:inline-block;padding-left:100%;animation:spScroll 3.2s linear infinite;}
-.tb-soitin .sp-btn{display:flex;gap:4px;margin-top:8px;}
-.tb-soitin .sp-btn b{flex:1;text-align:center;background:linear-gradient(180deg,#5A5A78,#33334A);border:1px solid #000;box-shadow:inset 1px 1px 0 #8A8AAA;color:#E8E8F0;font-size:14px;padding:4px 0;}
-.tb-soitin .sp-btn b.on{background:linear-gradient(180deg,#2E2E44,#1A1A28);color:#00E000;box-shadow:inset 1px 1px 0 #000,0 0 8px rgba(0,224,0,.4);}
-@keyframes spIn{to{opacity:1;transform:none}} @keyframes spScroll{to{transform:translateX(-100%)}}
-@keyframes spBar{from{height:var(--h0,10%)}to{height:var(--h1,90%)}}
-@media (prefers-reduced-motion:reduce){.tb-soitin .sp-an i,.tb-soitin .sp-ttl span{animation:none}}
 
 
 /* v2.18.55 kiinnitetty liikehuomio ja lihasryhmät */
@@ -1799,8 +1675,6 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 @media (prefers-reduced-motion:reduce){.tb-ampiainen *,.tb-lasi *,.tb-kaurapuuro *{animation:none!important;opacity:1!important;}}
 /* v2.18.74 Android-tilarivi samaan väriin kuin sovelluksen yläreuna (theme-color luetaan --status-muuttujasta, jos teema asettaa sen) */
 [data-palette="lasi"]{--status:#161C3E;} [data-palette="lasi"][data-theme="light"]{--status:#DCE5F8;}
-[data-palette="manageri"]{--status:#142F68;}
-[data-palette="soitin"]{--status:var(--s-ta);}
 [data-palette="fosfori"]{--status:#020402;} [data-palette="fosfori"][data-theme="light"]{--status:#A9D0AE;}
 /* v2.18.71 kelluva alapalkki myös Kaurapuurossa (pehmeä pilleri) ja Järkäleessä (terävä, paksu reuna). Lasi omana tyylinään yllä. */
 :is([data-palette="kaurapuuro"],[data-palette="ampiainen"]) #nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),456px);padding:5px!important;z-index:50;}
@@ -1833,12 +1707,10 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="ampiainen"][data-theme="light"] #nav button.active,[data-palette="ampiainen"][data-theme="light"] #nav button.active *{color:var(--hi-ink)!important;}
 [data-palette="ampiainen"][data-theme="light"] #nav button.active svg,[data-palette="ampiainen"][data-theme="light"] #nav button.active svg *{stroke:var(--hi-ink)!important;}
 /* v2.18.44 luettavuuskorjaukset (auditointi: kontrasti ≥ 4,5 pientä tekstiä) */
-:is([data-palette="soitin"]) .gt .gt-l{color:var(--dim)!important;}
-[data-palette="soitin"] #view-log .stepper-row>div>span,[data-palette="soitin"] .sleep-hm small{color:#7FC07F!important;opacity:1!important;}
 
 /* v2.18.45 Otsikkorivin Kirjattu-merkki: erikoisteemoissa piiloon (leveät fontit eivät mahdu, viikkonauha näyttää kirjauksen),
    perusteemoissa vain kapeilla näytöillä */
-:is([data-palette="soitin"],[data-palette="fosfori"],[data-palette="tekstitv"],[data-palette="manageri"],[data-palette="kuusnelonen"]) #today-check{display:none!important;}
+:is([data-palette="fosfori"],[data-palette="tekstitv"],[data-palette="kuusnelonen"]) #today-check{display:none!important;}
 @media (max-width:400px){#today-check{display:none!important;}}
 
 /* v2.18.45 Teksti-TV, Kirjaa: yksi kirjasin ja kaksi kokoa kuten teksti-TV:ssä (normaali ja kaksinkertainen korkeus),
@@ -1971,7 +1843,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
   background:var(--l-on)!important;color:var(--on-accent)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:var(--l-on-sh)!important;}
 [data-palette="lasi"] #view-log .stepper-btn:active,[data-palette="lasi"] #view-log .stars button:active{transform:scale(.94);transition:transform .12s;}
 /* v2.18.54 viikkonauhan pallot samoiksi kupliksi kuin napit */
-[data-palette="lasi"] #week-status,:is([data-palette="soitin"],[data-palette="manageri"]) #week-status{padding:12px 0 10px!important;}
+[data-palette="lasi"] #week-status{padding:12px 0 10px!important;}
 [data-palette="lasi"] .ws-day .ws-dot{background:var(--l-bub)!important;border:1px solid var(--l-bub-edge)!important;box-shadow:var(--l-bub-sh)!important;}
 [data-palette="lasi"] .ws-day.logged .ws-dot{background:var(--l-on)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:var(--l-on-sh)!important;color:var(--on-accent)!important;}
 [data-palette="lasi"] .ws-day.future .ws-dot{background:transparent!important;border:1px dashed var(--l-bub-edge)!important;box-shadow:none!important;}
@@ -2055,11 +1927,11 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
   #view-log.row3>#track-steps-wrap .stepper-row>input{order:-1;flex:1 1 100%!important;width:100%!important;min-width:0;text-align:left;font-size:28px!important;height:44px!important;}
   #view-log.row3>#track-steps-wrap .stepper-row>.stepper-btn{flex:1 1 0!important;width:auto!important;}
   /* luvun tasaus kuten painossa: vasemmalle kevyissä teemoissa, keskelle näyttöteemoissa */
-  :is([data-palette="soitin"],[data-palette="manageri"],[data-palette="tekstitv"],[data-palette="fosfori"],[data-palette="kuusnelonen"],[data-palette="magnesium"]) #view-log.row3>#track-steps-wrap .stepper-row>input{text-align:center;}
+  :is([data-palette="tekstitv"],[data-palette="fosfori"],[data-palette="kuusnelonen"],[data-palette="magnesium"]) #view-log.row3>#track-steps-wrap .stepper-row>input{text-align:center;}
 }
 /* v2.18.223: unen piilokentän ohjeteksti ei näy luvun päällä (Soitin), Managerin eilinen uni himmeänä kuten paino */
 #view-log #track-sleep-wrap .stepper-row>div:not(.editing) input::placeholder{color:transparent!important;text-shadow:none!important;}
-:is([data-palette="manageri"],[data-palette="soitin"],[data-palette="tekstitv"]) #view-log #track-sleep-wrap .sleep-hm.ghost :is(b,small){opacity:.4!important;}
+:is([data-palette="tekstitv"]) #view-log #track-sleep-wrap .sleep-hm.ghost :is(b,small){opacity:.4!important;}
 /* v2.18.224: Ruokavalio-kortti koko leveydeltä (myös tabletilla), muistiinpanokenttä kuten muut kentät */
 #view-log>#track-diet-wrap{grid-column:1 / -1!important;}
 #stars-diet button{font-size:14px;}
@@ -2117,12 +1989,10 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
   #view-log #track-sleep-wrap .stepper-row>div:not(.editing) input{color:transparent!important;text-shadow:none!important;}
   #view-log>#track-steps-wrap .stepper-row>input{padding-left:4px!important;}
   /* v2.18.277: kehystetyissä teemoissa luvut ilman kehystä kuten Järkäle-teemassa (Akun toive: laatikko liian iso, luku kiinni reunassa); kehys näkyy vain muokatessa */
-  :is([data-palette="fosfori"],[data-palette="kuusnelonen"],[data-palette="manageri"]) #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding-right:0!important;}
-  :is([data-palette="fosfori"],[data-palette="kuusnelonen"],[data-palette="manageri"]) #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input:focus{background:var(--surf2)!important;border-color:var(--bord)!important;}
+  :is([data-palette="fosfori"],[data-palette="kuusnelonen"]) #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input{background:transparent!important;border-color:transparent!important;box-shadow:none!important;padding-right:0!important;}
+  :is([data-palette="fosfori"],[data-palette="kuusnelonen"]) #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input:focus{background:var(--surf2)!important;border-color:var(--bord)!important;}
   [data-palette="kuusnelonen"] #view-log :is(#track-weight-wrap,#track-sleep-wrap,#track-steps-wrap) .stepper-row input:focus{background:var(--k-well)!important;}
   /* Soitin: musta LCD-näyttö on teeman tunnus ja pitää vihreät luvut luettavina vaaleassakin, joten kehys jää; luku 12 px irti reunasta */
-  [data-palette="soitin"] #view-log :is(#track-weight-wrap,#track-sleep-wrap) .stepper input,[data-palette="soitin"] #view-log>#track-steps-wrap .stepper-row>input{padding-left:12px!important;}
-  [data-palette="soitin"] #view-log #track-sleep-wrap .sleep-hm{left:12px!important;}
   /* otsikko luvun yläpuolelle (.lstack), kun vierekkäin luku pienenisi liikaa (iso tekstikoko, kapea näyttö) ja aina Teksti-TV:ssä (otsikkopalkki) */
   #view-log.lstack>:is(#track-weight-wrap,#track-sleep-wrap)>.stepper{flex-wrap:wrap!important;row-gap:4px;}
   #view-log.lstack :is(#track-weight-wrap,#track-sleep-wrap) .stepper>div:first-child{min-height:0!important;flex:0 0 100%!important;width:100%!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between!important;align-items:baseline!important;column-gap:8px;}
@@ -2633,7 +2503,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.277</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.278</span>
       </div>
     </div>
   </div>
@@ -2698,8 +2568,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.277", d:"joulukuu 2026", items:[
-    "Fosfori ja Manageri kuten Kuusnelonen: Kirjaa-näkymän paino, uni ja askeleet ilman kehystä Järkäle-teeman asettelussa (Akun palaute: laatikko liian iso). Kehys näkyy vain muokatessa. Soitin pitää mustan LCD-kehyksen (vihreä luku ei erotu vaaleasta kortista), luku 12 px irti reunasta."
+  {v:"2.18.278", d:"joulukuu 2026", items:[
+    "Käyttöönottoon varmuuskopiovaihe: valintojen jälkeen Yhdistä Google Drive tai Myöhemmin. Ei sovelluksen sisäisessä selaimessa eikä iPhonen Safarissa (Koti-valikon versiolla oma tallennustila). Myöhemmin siirtää myös ensimmäisen varmuuskopiokortin, ettei samasta asiasta tule kahta kehotusta. Aiempi käyttäjä saa tiedot palautettua samalla.",
+    "Teemat Soitin ja Manageri poistettu (7 teemaa). Niitä käyttänyt siirtyy Järkäle-teemaan. Rajdhani- ja Barlow Condensed -fontit poistettu."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3254,11 +3125,24 @@ function renderSetupScreen(){
   // Uudella käyttäjällä kaikki oletuksena kiinni
   if(!S.settings.tracking) S.settings.tracking={};
   const t=S.settings.tracking;
+  if(SU_STEP==="drive"){
+    // v2.18.278: varmuuskopio osaksi käyttöönottoa. Vain kun Drive toimii: ei sovelluksen sisäisessä selaimessa eikä iPhonen Safarissa
+    // (Koti-valikkoon lisätyllä on eri tallennustila, joten yhteys tehdään siellä). "Myöhemmin" siirtää myös ensimmäisen varmuuskopiokortin.
+    try{ loadGis().catch(()=>{}); }catch(_){}
+    el.innerHTML=`<div class="su-head"><button class="su-back" onclick="SU_STEP=SU_MODE==='gym'?null:'list';renderSetupScreen()">‹ Takaisin</button><div class="su-h1">Varmuuskopio omaan Driveen</div>
+      <div class="su-sub">Kirjaukset tallentuvat tähän puhelimeen. Jos puhelin vaihtuu tai selaimen tiedot tyhjennetään, ne katoavat ilman varmuuskopiota.</div></div>
+      <div class="su-card su-drive">
+        <p>Google Drive -yhteys pitää kopion omassa Drivessasi ja päivittää sen itsestään. Järkäle näkee Drivessa vain omat tiedostonsa.</p>
+        <p>Jos olet käyttänyt Järkälettä aiemmin toisella laitteella, aiemmat tietosi palautuvat samalla.</p>
+      </div>
+      <div class="su-dock su-dock2"><button onclick="setupDrive()" class="btn-primary-lg su-go">Yhdistä Google Drive</button><button onclick="setupDriveLater()" class="su-later">Myöhemmin</button></div>`;
+    el.style.display="block"; return;
+  }
   if(SU_STEP!=="list"){
     el.innerHTML=`<div class="su-hero"><img src="aloitus.webp" alt="" width="720" height="900"><span class="su-mark" aria-hidden="true">J.</span>
         <h1 class="su-name">Järkäle.</h1><div class="su-tag">Treenipäiväkirja niille, jotka haluavat kehittyä.</div></div>
       ${inAppBrowser()?IN_APP_HTML():iosNeedsInstall()?IOS_SETUP_HTML():""}
-      <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan ja ulkoasun voi muuttaa myöhemmin Asetuksista (9 teemaa).</div>
+      <div class="su-ask">Mitä haluat tehdä ensin?</div><div class="su-sub">Valinnan ja ulkoasun voi muuttaa myöhemmin Asetuksista (7 teemaa).</div>
       <button class="su-choice" onclick="setupPick('gym')"><b>Kirjata treenejä</b><span>Oma tai valmentajan ohjelma, sarjat ja kilot salilla. Vanhan historian voi tuoda Strongista tai Hevystä.</span></button>
       <button class="su-choice" onclick="setupPick('body')"><b>Seurata kehoa ja vointia</b><span>Paino, uni, palautuminen, kivut ja muut valitsemasi asiat.</span></button>
       <button class="su-choice" onclick="setupPick('both')"><b>Molempia</b><span>Treenit ja päiväseuranta samassa sovelluksessa.</span></button>
@@ -3353,10 +3237,20 @@ function renderBodyOnlyNote(){
     <div style="font-size:13px;line-height:1.5;color:var(--text);margin-bottom:10px">Mittaukset kirjataan Mitat-sivulla, esimerkiksi kerran kuussa. Päivittäisiä kirjauksia ei tarvita.</div>
     <div class="chips" style="flex-wrap:nowrap"><button class="chip grow on" onclick="setTab('historia')">Avaa Mitat</button><button class="chip grow" onclick="openSettingsSection('tracking')">Mitä seuraat?</button></div>`;
 }
+function setupDriveStep(){ try{ return SYNC_AVAILABLE&&!syncState().enabled&&!inAppBrowser()&&!iosNeedsInstall(); }catch(_){ return false; } }
+function setupDrive(){ finishSetup(); syncNow(); } // syncNow napautuksesta (Googlen kirjautumisikkuna vaatii sen); keskeytys näkyy Asetuksissa ja varmuuskopiokortissa
+function setupDriveLater(){ try{ localStorage.setItem(FB_LATER,String(Date.now())); }catch(_){} finishSetup(); }
 function completeSetup(){
   const anyOn=S.settings.tracking&&Object.values(S.settings.tracking).some(Boolean);
   const gymWanted=SU_GYM||SU_MODE==="gym";
   if(!anyOn&&!gymWanted){jAlert("Valitse ainakin yksi seuranta!");return;}
+  if(SU_STEP!=="drive"&&setupDriveStep()){ SU_STEP="drive"; renderSetupScreen(); try{ window.scrollTo(0,0); }catch(_){} return; }
+  finishSetup();
+}
+function finishSetup(){
+  const anyOn=S.settings.tracking&&Object.values(S.settings.tracking).some(Boolean);
+  const gymWanted=SU_GYM||SU_MODE==="gym";
+  if(!anyOn&&!gymWanted) return;
   if(gymWanted){ S.settings.gym={...gymCfg(),enabled:true}; }
   saveAll();
   try{localStorage.setItem("seuranta-setup-done","1");}catch(_){}
@@ -3527,8 +3421,6 @@ const PALETTES=[
   {id:"magnesium",l:"Magnesium",d:"Mustavalkoinen, ei värikorostuksia",sw:["#FFFFFF","#888888","#000000"]},
   {id:"kuusnelonen",l:"Kuusnelonen",d:"80-luvun kotitietokone: sininen ruutu tai harmaa",sw:["#40318D","#7869C4","#333333"]},
   {id:"tekstitv",l:"Teksti-TV",d:"Sivu 100: mustalla tai valkoisella",sw:["#000000","#0000FF","#FFFF00"]},
-  {id:"manageri",l:"Manageri",d:"90-luvun manageripelin tilastoruudut",sw:["#0A1733","#2F5BAE","#FFD400"]},
-  {id:"soitin",l:"Soitin",d:"90-luvun mediasoitin: metalli ja vihreä LCD",sw:["#22222F","#00E000","#5A5A78"]},
   {id:"lasi",l:"Lasi",d:"Huurrettu lasi pehmeän valon päällä",sw:["#EEF2FA","#BCD5FF","#0A5FD1"]},
   {id:"fosfori",l:"Fosfori",d:"Vihreä kuvaputkipääte, vaaleana LCD-näyttö",sw:["#050B07","#C2E6C6","#5CFF8F"]}
 ];
@@ -3596,15 +3488,6 @@ function themeBoot(pal){
     at(1480,()=>{ try{haptic(10);}catch(_){} });
     at(1560,()=>o.classList.add("jt-name-in"));
     at(2550,()=>bootEnd());
-  } else if(pal==="soitin"){
-    const pad2=x=>String(x).padStart(2,"0");
-    o.innerHTML=`<div class="tb-scr"><div class="sp"><div class="sp-bar">JÄRKÄLE</div><div class="sp-lcd"><div class="sp-time">00:00</div><div class="sp-an">${Array.from({length:16},(_,i)=>`<i style="--h0:${8+((i*37)%30)}%;--h1:${40+((i*53)%60)}%;animation-delay:${(i*47)%400}ms"></i>`).join("")}</div>
-      <div class="sp-ttl"><span>*** JÄRKÄLE · ${n} kirjausta · putki ${st} pv · ***</span></div></div>
-      <div class="sp-btn"><b>⏮︎</b><b class="pl">▶︎</b><b>⏸︎</b><b>⏹︎</b><b>⏭︎</b></div></div></div>`;
-    const tm=o.querySelector(".sp-time");
-    at(250,()=>o.querySelector(".pl").classList.add("on"));
-    for(let i=1;i<=9;i++) at(250+i*260,()=>{ const sec=Math.round(i*st/9)||i; tm.textContent=`${pad2(Math.floor(sec/60)%100)}:${pad2(sec%60)}`; });
-    at(2900,()=>bootEnd());
   } else if(pal==="tekstitv"){
     const d=new Date(), pad2=x=>String(x).padStart(2,"0"), WD=["su","ma","ti","ke","to","pe","la"];
     const clock=()=>{ const t=new Date(); return `${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())}`; };
@@ -3620,18 +3503,6 @@ function themeBoot(pal){
     const tEnd=1050+R.length*130;
     at(tEnd+80,()=>{ o.querySelector(".tt-ft").style.opacity=1; });
     at(tEnd+1000,()=>bootEnd());
-  } else if(pal==="manageri"){
-    const yr=new Date().getFullYear(), m=new Date().getMonth();
-    const season=m>=6?`${yr}/${String(yr+1).slice(2)}`:`${yr-1}/${String(yr).slice(2)}`;
-    o.innerHTML=`<div class="tb-scr"><div class="mg-t">Järkäle <b>Manageri</b></div><div class="mg-s">Kausi ${season}</div>
-      <div class="mg-ls"></div><div class="mg-bar"><i></i></div><div class="mg-st">Ladataan tietokantaa</div><div class="mg-go">Jatka ›</div></div>`;
-    const ls=o.querySelector(".mg-ls"), bar=o.querySelector(".mg-bar i"), stt=o.querySelector(".mg-st");
-    const L=[["Kirjaukset",String(n)],["Putki",st+" pv"],...(gym?[["Saliohjelma","Ladattu"]]:[]),["Treenejä 28 pv",String(Object.values(S.entries||{}).filter(e=>e&&e.training_done&&e.date>=iso(new Date(Date.now()-27*864e5))).length)]];
-    L.forEach((l,i)=>{ const d2=document.createElement("div"); d2.className="mg-l"; d2.innerHTML=`<span>${esc(l[0])}</span><span>${esc(l[1])}</span>`; ls.appendChild(d2);
-      at(450+i*260,()=>{ d2.classList.add("on"); bar.style.width=Math.round((i+1)/L.length*100)+"%"; }); });
-    const tEnd=450+L.length*260;
-    at(tEnd,()=>{ stt.textContent="Valmis"; o.querySelector(".mg-go").classList.add("on"); });
-    at(tEnd+1100,()=>bootEnd());
   } else {
     o.innerHTML=`<div class="tb-frame"></div><div class="tb-scr"><pre class="tb-txt"></pre></div>`;
     const pre=o.querySelector(".tb-txt"), frame=o.querySelector(".tb-frame");
@@ -7216,6 +7087,9 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"14.12.2026", items:[
+    "Teemat Soitin ja Manageri on poistettu. Jos käytit jompaakumpaa, Järkäle vaihtuu oletusteemaan, ja muun voi valita Asetuksista."
+  ]},
   {d:"13.12.2026", items:[
     "Kehon mittauksessa jokaisen mitan alla kerrotaan, mistä kohdasta se mitataan, joten luvut ovat vertailukelpoisia kerrasta toiseen.",
     "Asetuksissa jokaisen seurattavan asian vieressä on i-nappi, josta näet, mitä siinä kirjataan ja miksi.",
@@ -12740,7 +12614,7 @@ function fiDecNode(root){
   const start=()=>{ run(); mo.observe(document.body,{subtree:true,childList:true,characterData:true}); };
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
 }catch(_){} })();
-(()=>{if(S.settings.palette&&S.settings.palette!==curPalette()){S.settings.palette=curPalette();try{saveAll();}catch(_){}} /* v2.18.53: poistettu teema (Hahmo, Hi-score) → Järkäle */ document.documentElement.setAttribute("data-palette",curPalette());const t=S.settings.theme||"dark";const r=t==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.setAttribute("data-theme",r);})();
+(()=>{if(S.settings.palette&&S.settings.palette!==curPalette()){S.settings.palette=curPalette();try{saveAll();}catch(_){}} /* v2.18.53: poistettu teema (Hahmo, Hi-score; v2.18.278 Soitin, Manageri) → Järkäle */ document.documentElement.setAttribute("data-palette",curPalette());const t=S.settings.theme||"dark";const r=t==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.setAttribute("data-theme",r);})();
 window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if(S.settings.theme==="system") applyTheme("system");});
 loadDayIntoForm(S.date);
 renderAll();
