@@ -59,6 +59,8 @@ p{max-width:52ch;color:var(--mu);}
 .hero p{margin:28px 0 36px;font-size:clamp(18px,1.7vw,21px);color:#c4c7cb;max-width:34ch;}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;}
 .hero .meta{margin:22px 0 0;font-size:14px;color:var(--mu);}
+.meta-m{display:none;}
+.ph1 picture{display:block;width:100%;height:100%;}
 .hphone{position:absolute;right:max(4vw,calc((100vw - 1240px)/2));top:50%;transform:translateY(-46%);width:min(clamp(260px,24vw,330px),calc(80svh / 2.164));}
 .ph1{aspect-ratio:1170/2532;border-radius:46px;background:#000;padding:9px;box-shadow:0 0 0 1.5px #3a3f44 inset,0 40px 90px -20px #000,0 0 0 1px #000;}
 .ph1 img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:38px;}
@@ -69,8 +71,10 @@ p{max-width:52ch;color:var(--mu);}
   .hero .w{padding-top:96px;padding-bottom:0;}
   .hero h1{font-size:clamp(64px,19vw,96px);}
   .hero p{margin:14px 0 24px;}
-  .hphone{position:relative;right:auto;top:auto;transform:none;width:min(74vw,320px);margin:36px auto 0;height:min(118vw,470px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);}
-  .ph1{border-radius:40px;padding:8px;} .ph1 img{border-radius:33px;}
+  .meta-m{display:block;}
+  .hphone{position:relative;right:auto;top:auto;transform:none;width:auto;margin:28px var(--pad) 0;}
+  .ph1{aspect-ratio:1170/1320;border-radius:22px;padding:0;background:transparent;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #000;overflow:hidden;} .ph1 img{border-radius:0;}
+  .hero .w:not(.meta-m)>.meta{display:none;} .hero .meta-m{padding-top:0;padding-bottom:48px;}
 }
 @media (min-width:760px) and (max-width:1099px){.hero .w{padding-right:340px;}}
 </style>
@@ -85,7 +89,8 @@ p{max-width:52ch;color:var(--mu);}
     <div class="cta"><a class="go" href="https://amyggs.github.io/jarkale-pilotti/">Avaa Järkäle</a><a class="lnk" href="#kirjaus">Näin se toimii</a></div>
     <p class="meta">Ilmainen, eikä tiliä tarvita. Ei latausta sovelluskaupasta: Järkäle avautuu puhelimen selaimessa ja lisätään kotinäytölle kuin sovellus.</p>
   </div>
-  <div class="hphone" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran kilot ja toistot näkyvissä ja uusi ennätys merkitty"><div class="ph1"><img src="kuvat/esi-treeni.webp" alt="" width="1170" height="2532" fetchpriority="high"></div></div>
+  <div class="hphone" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran kilot ja toistot näkyvissä ja uusi ennätys merkitty"><div class="ph1"><picture><source media="(max-width:759px)" srcset="kuvat/esi-treeni-m.webp" width="1170" height="1320"><img src="kuvat/esi-treeni.webp" alt="" width="1170" height="2532" fetchpriority="high"></picture></div></div>
+  <div class="w meta-m"><p class="meta">Ilmainen, eikä tiliä tarvita. Ei latausta sovelluskaupasta: Järkäle avautuu puhelimen selaimessa ja lisätään kotinäytölle kuin sovellus.</p></div>
 </section>
 
 
