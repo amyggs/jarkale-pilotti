@@ -52,39 +52,40 @@ p{max-width:52ch;color:var(--mu);}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;font-stretch:90%;}
 .logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--y);color:#111;font-style:normal;font-weight:900;font-size:19px;}
 .top .lnk{font-size:15px;}
-.hero{position:relative;overflow:hidden;background:#000;min-height:min(100svh,980px);display:grid;align-items:end;}
-.hero picture{position:absolute;inset:0 0 auto auto;height:100%;width:min(62%,760px);}
-.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 30%),linear-gradient(to top,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 30%),linear-gradient(to top,transparent,#000 22%);mask-composite:intersect;}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 78% 45%,#ffcf1f22,transparent 70%),#000;min-height:min(100svh,940px);display:grid;grid-template-columns:1fr;align-items:center;}
 .hero .w{position:relative;z-index:1;width:100%;padding-top:150px;padding-bottom:clamp(64px,9vw,120px);}
-.hero h1{font-size:clamp(76px,14vw,200px);}
+.hero h1{font-size:clamp(76px,12vw,180px);}
 .hero .sub strong{display:block;color:var(--tx);font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.25;margin-bottom:10px;}
 .hero p{margin:28px 0 36px;font-size:clamp(18px,1.7vw,21px);color:#c4c7cb;max-width:34ch;}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;}
 .hero .meta{margin:22px 0 0;font-size:14px;color:var(--mu);}
-.js .hero picture{opacity:0;animation:fade 1.4s ease-out .1s forwards;}
+.hphone{position:absolute;right:max(4vw,calc((100vw - 1240px)/2));top:50%;transform:translateY(-46%);width:min(clamp(260px,24vw,330px),calc(80svh / 2.164));}
+.ph1{aspect-ratio:1170/2532;border-radius:46px;background:#000;padding:9px;box-shadow:0 0 0 1.5px #3a3f44 inset,0 40px 90px -20px #000,0 0 0 1px #000;}
+.ph1 img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:38px;}
+.js .hphone{opacity:0;animation:fade 1.2s ease-out .15s forwards;}
 @keyframes fade{to{opacity:1;}}
 @media (max-width:759px){
-  .hero{align-items:end;min-height:0;}
-  .hero picture{position:relative;inset:auto;width:100%;height:auto;display:block;aspect-ratio:5/6;margin:56px 0 -34vw;}
-  .hero picture img{object-position:50% 0%;-webkit-mask-image:linear-gradient(to top,transparent 6%,#000 50%);mask-image:linear-gradient(to top,transparent 6%,#000 50%);}
-  .hero p{margin:18px 0 28px;}
-  .hero{display:block;}
-  .hero .w{padding-top:0;padding-bottom:56px;}
+  .hero{display:block;min-height:0;}
+  .hero .w{padding-top:96px;padding-bottom:0;}
+  .hero h1{font-size:clamp(64px,19vw,96px);}
+  .hero p{margin:14px 0 24px;}
+  .hphone{position:relative;right:auto;top:auto;transform:none;width:min(74vw,320px);margin:36px auto 0;height:min(118vw,470px);overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent);}
+  .ph1{border-radius:40px;padding:8px;} .ph1 img{border-radius:33px;}
 }
+@media (min-width:760px) and (max-width:1099px){.hero .w{padding-right:340px;}}
 </style>
 <header class="top"><div class="w">
   <a class="logo" href="#"><i>J.</i>Järkäle</a>
   <a class="lnk" href="https://amyggs.github.io/jarkale-pilotti/">Avaa sovellus</a>
 </div></header>
 <section class="hero" aria-labelledby="h1">
-  <picture><source media="(max-width:759px)" srcset="kuvat/kuva-maastaveto-800.webp"><img src="kuvat/kuva-maastaveto.webp" alt="" width="1600" height="2400" fetchpriority="high"></picture>
   <div class="w">
     <h1 id="h1">Järkäle.</h1>
     <p class="sub"><strong>Treenipäiväkirja puhelimeen niille, jotka haluavat kehittyä.</strong> Kirjaat salilla kilot ja toistot, ja seuraavalla kerralla edellisen kerran luvut ovat valmiina. Kehitys näkyy käyrinä.</p>
     <div class="cta"><a class="go" href="https://amyggs.github.io/jarkale-pilotti/">Avaa Järkäle</a><a class="lnk" href="#kirjaus">Näin se toimii</a></div>
     <p class="meta">Ilmainen, eikä tiliä tarvita. Ei latausta sovelluskaupasta: Järkäle avautuu puhelimen selaimessa ja lisätään kotinäytölle kuin sovellus.</p>
   </div>
+  <div class="hphone" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran kilot ja toistot näkyvissä ja uusi ennätys merkitty"><div class="ph1"><img src="kuvat/esi-treeni.webp" alt="" width="1170" height="2532" fetchpriority="high"></div></div>
 </section>
 
 
@@ -107,12 +108,11 @@ p{max-width:52ch;color:var(--mu);}
 .facts{list-style:none;margin-top:24px;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:20px;}
 .facts li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:#c4c7cb;font-size:17px;}
 .facts svg{width:20px;height:20px;margin-top:3px;color:var(--y);}
-@media (min-width:900px){.split{grid-template-columns:1fr 1fr;}.split.rev>:first-child{order:2;}}
+@media (min-width:900px){.split{grid-template-columns:1fr 1fr;}.split.rev>:first-child{order:2;}.split.kir{grid-template-columns:1fr;max-width:760px;}}
 </style>
 <section class="sec" id="kirjaus" aria-labelledby="h-k">
-  <div class="w split">
-    <div class="stage" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran tulos näkyvissä ja ennätys merkitty, takana liikkeen kehityskäyrä"><div class="ph b"><img src="kuvat/esi-kehitys.webp" alt="" width="1170" height="2532" loading="lazy"></div><div class="ph a"><img src="kuvat/esi-treeni.webp" alt="" width="1170" height="2532" loading="lazy"></div></div>
-    <div>
+  <div class="w split kir">
+        <div>
       <h2 id="h-k">Kirjaaminen salilla</h2>
       <p class="big">Jokaisessa liikkeessä näkyvät viime kerran kilot ja toistot. Kun teet saman sarjan, kuittaat sen yhdellä napautuksella. Ennätys merkitään heti, ja jokaisella liikkeellä on oma kehityskäyränsä.</p>
       <ul class="facts">
