@@ -134,6 +134,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(0.5);}
   box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.025);
 }
 .lbl-small{color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px;}
+#bp-card input::placeholder{font-size:14px;font-weight:500;color:var(--dim);opacity:.75;}
 .section-head{color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
 
 .stepper{margin-bottom:12px;}
@@ -2502,7 +2503,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.286</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.287</span>
       </div>
     </div>
   </div>
@@ -2567,9 +2568,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.286", d:"joulukuu 2026", items:[
-    "Kirjaa: verenpainekortti on yksi rivi (otsikko vasemmalla, ylä- ja alapaine oikealla, vihjeet ylä ja ala), noin puolet aiempaa matalampi (Akun havainto: kortti oli turhan iso).",
-    "Testit: WebKit-savutesti ja oma CI-työ (iPhonen Safarin moottori), test-hold-testin ajoitusvika korjattu."
+  {v:"2.18.287", d:"joulukuu 2026", items:[
+    "Kirjaa: verenpainekentän vihjeet (ylä, ala) pienemmiksi ja himmeämmiksi, jotta ne eivät kilpaile arvojen kanssa."
   ]},
 ];
 const TRAINING_TYPES=[
