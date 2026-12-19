@@ -1845,27 +1845,46 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 [data-palette="hamara"] :is(.section-head,#nav button span.lbl){text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;}
 :is([data-palette="hamara"]) #view-log :is(#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap))>div:first-child>.lbl-small{font-size:min(14px,3.5vw)!important;}
 :is([data-palette="hamara"]) #view-log :is(#track-recovery-wrap,:is(#track-motivation-wrap,#track-diet-wrap))>div:first-child{min-height:calc(2 * 1.3 * min(14px,3.5vw));}
-/* käynnistys: hämärä laskee (tumma) tai sarastaa (vaalea), kovat porrastetut askeleet, nimi paljastuu lohkoina */
-.tb-hamara{background:#0F1B36;} [data-theme="light"] .tb-hamara{background:#CBD7EA;}
-.tb-hamara .hm-sky{position:absolute;left:0;right:0;top:0;height:100%;background:#CBD7EA;border-bottom:2px solid #F0B968;animation:hmDusk 1.25s steps(14,end) .25s forwards;}
-[data-theme="light"] .tb-hamara .hm-sky{top:auto;bottom:0;background:#0F1B36;border-bottom:none;border-top:2px solid #8A4B00;animation-name:hmDawn;}
-@keyframes hmDusk{0%{height:100%;opacity:1}92%{height:0;opacity:1}100%{height:0;opacity:0}}
-@keyframes hmDawn{0%{height:100%;opacity:1}92%{height:0;opacity:1}100%{height:0;opacity:0}}
-.tb-hamara .hm-st{position:absolute;width:3px;height:3px;background:#E4ECFB;opacity:0;animation:hmStar 1.6s steps(2,end) forwards;}
+/* v2.18.289 kokonaisuus: kaikki muodot kovia (2 px), samat reunat kaikissa korteissa ja painikkeissa */
+[data-palette="hamara"] body *:not(svg *):not(svg):not(.tb *):not(.tb){border-radius:2px!important;}
+[data-palette="hamara"] .hint-i{border:2px solid var(--hm-ln)!important;color:var(--text)!important;background:transparent!important;}
+[data-palette="hamara"] #view-log .stars,[data-palette="hamara"] .stars{gap:0;padding:2px;}
+[data-palette="hamara"] #view-log .stars button,[data-palette="hamara"] .stars button{background:transparent!important;border-radius:0!important;}
+[data-palette="hamara"] .stars button+button{border-left:2px dotted var(--bord)!important;}
+[data-palette="hamara"] .stars button.active{border-left-color:transparent!important;}
+[data-palette="hamara"] .stars button.active+button{border-left-color:transparent!important;}
+[data-palette="hamara"] :is(.tw,.g-sum,.ex-card,.w-card,.tr-card){box-shadow:inset 0 0 0 2px var(--hm-ln)!important;}
+[data-palette="hamara"] :is(.g-sum-kpi>div,.tr-go.ghost){box-shadow:inset 0 0 0 2px var(--bord)!important;background:transparent!important;}
+[data-palette="hamara"] button[aria-expanded]{border:2px solid var(--hm-ln)!important;background:transparent!important;}
+[data-palette="hamara"] button[aria-expanded="true"]{border-color:var(--text)!important;}
+[data-palette="hamara"] #nav button span.lbl{letter-spacing:.04em;font-size:10px;}
+/* käynnistys: hämärä laskee (tumma) tai sarastaa (vaalea). Vain transform ja opacity (ei asettelua), jotta animaatio on sulava myös puhelimessa. */
+.tb-hamara{background:#0F1B36;contain:strict;} [data-theme="light"] .tb-hamara{background:#CBD7EA;}
+.tb-hamara .hm-sky{position:absolute;left:0;right:0;top:0;height:100%;background:#CBD7EA;will-change:transform;transform:translate3d(0,0,0);animation:hmDusk 1.3s cubic-bezier(.65,0,.3,1) .2s forwards;}
+.tb-hamara .hm-sky::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#F0B968;}
+[data-theme="light"] .tb-hamara .hm-sky{background:#0F1B36;animation-name:hmDawn;}
+[data-theme="light"] .tb-hamara .hm-sky::after{bottom:auto;top:-2px;background:#8A4B00;}
+@keyframes hmDusk{to{transform:translate3d(0,-102%,0)}}
+@keyframes hmDawn{to{transform:translate3d(0,102%,0)}}
+.tb-hamara .hm-st{position:absolute;width:3px;height:3px;background:#E4ECFB;opacity:0;animation:hmStar 1.4s ease-out forwards;}
 [data-theme="light"] .tb-hamara .hm-st{display:none;}
-@keyframes hmStar{0%{opacity:0}30%{opacity:1}55%{opacity:.25}75%{opacity:1}100%{opacity:.8}}
+@keyframes hmStar{0%{opacity:0}35%{opacity:1}55%{opacity:.35}75%{opacity:1}100%{opacity:.85}}
 .tb-hamara .tb-scr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
 .tb-hamara .hm{display:flex;flex-direction:column;align-items:center;gap:14px;font-family:"J Plex Mono",ui-monospace,monospace!important;color:#E4ECFB;}
 [data-theme="light"] .tb-hamara .hm{color:#141C2E;}
 .tb-hamara .hm *{font-family:inherit!important;}
-.tb-hamara .hm-rule{height:2px;width:0;background:currentColor;animation:hmRule .6s steps(10,end) 1.2s forwards;}
-@keyframes hmRule{to{width:min(66vw,250px)}}
-.tb-hamara .hm-name{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:28px;letter-spacing:.28em;padding-left:.28em;clip-path:inset(0 100% 0 0);animation:hmReveal .7s steps(8,end) 1.45s forwards;}
-@keyframes hmReveal{to{clip-path:inset(0 0 0 0)}}
-.tb-hamara .hm-sq{width:.42em;height:.42em;background:#F0B968;animation:hmBlink .5s steps(1) 2.15s 3;}
+.tb-hamara .hm-rule{height:2px;width:min(66vw,250px);background:currentColor;transform:scaleX(0);transform-origin:left center;will-change:transform;animation:hmRule .7s cubic-bezier(.5,0,.2,1) 1.0s forwards;}
+@keyframes hmRule{to{transform:scaleX(1)}}
+.tb-hamara .hm-nw{position:relative;overflow:hidden;}
+.tb-hamara .hm-name{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:28px;letter-spacing:.28em;padding-left:.28em;}
+.tb-hamara .hm-cov{position:absolute;inset:0;background:#0F1B36;will-change:transform;animation:hmCov .8s steps(8,end) 1.2s forwards;}
+[data-theme="light"] .tb-hamara .hm-cov{background:#CBD7EA;}
+@keyframes hmCov{to{transform:translate3d(101%,0,0)}}
+.tb-hamara .hm-sq{width:.42em;height:.42em;background:#F0B968;animation:hmBlink .5s steps(1) 2.0s 3;}
 [data-theme="light"] .tb-hamara .hm-sq{background:#8A4B00;}
 @keyframes hmBlink{50%{opacity:0}}
-.tb-hamara .hm-sub{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:kpFade .4s steps(4,end) 1.95s forwards;}
+.tb-hamara .hm-sub{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:0;animation:hmSub .5s ease-out 1.8s forwards;}
+@keyframes hmSub{to{opacity:1}}
 
 /* v2.18.51 Lasi: huurrettu lasi pehmeän valon päällä. Oma tulkinta läpikuultavista lasipinnoista, ei kopio minkään järjestelmän ulkoasusta.
    Luettavuus ensin: kortit riittävän peittäviä, teksti ei koskaan suoraan värillisen taustan päällä ilman lasia. */
@@ -2568,7 +2587,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.288</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.289</span>
       </div>
     </div>
   </div>
@@ -2633,10 +2652,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.288", d:"joulukuu 2026", items:[
-    "Uusi teema Hämärä (8.): vaalea jääsininen, tumma yönsininen, kovat 2 px:n reunat, käänteinen valinta, IBM Plex Mono luvuissa, päivämäärässä, otsikoissa ja navigaatiossa. Kirjaa-näkymän paino-, uni- ja askelkortit ovat samankokoiset kuin muissa teemoissa (mono-fontti numeroissa kasvatti niitä 73 → 96 px, joten numerot jäävät Manropeen).",
-    "Hämärä: treenin jakokuvan kuvitukset (otsikkokuva ja leima) piirtyvät pikseligrafiikkana (4 px:n ruudut, kontrasti venytetty, kuvioitu viiteen siniseen sävyyn; leima 2 px:n ruuduin), kun teema on käytössä; muissa teemoissa kuvat ennallaan.",
-    "Hämärän käynnistysanimaatio: tumma = päivä hämärtyy yöksi porrastetuin askelin ja tähdet syttyvät, vaalea = yö sarastaa; nimi paljastuu lohkoina ja neliö vilkkuu kolmesti. test-hamara.js."
+  {v:"2.18.289", d:"joulukuu 2026", items:[
+    "Hämärä viimeistelty: kaikki muodot kovia (2 px), i-painikkeet, tähtivalinta, treenikortti, yhteenveto ja asetusrivit samaa kieltä; navigaation tekstit eivät enää osu reunaan. Aloitusanimaatio uusittu: vain transform/opacity (ei korkeuden animointia), sulava taivas, nimi paljastuu peiteblokin vetäytyessä."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -3560,9 +3577,9 @@ function themeBoot(pal){
     // v2.18.288 Hämärä: tumma = päivä hämärtyy yöksi, vaalea = yö sarastaa; porrastetut askeleet, nimi paljastuu lohkoina, neliö vilkkuu kolmesti
     const ST=[[12,14],[27,9],[41,21],[58,11],[73,19],[86,8],[19,31],[66,33],[91,27],[34,5]];
     o.innerHTML=`<div class="hm-sky"></div>${ST.map(([x,y],i)=>`<i class="hm-st" style="left:${x}%;top:${y}%;animation-delay:${500+i*110}ms"></i>`).join("")}
-      <div class="tb-scr"><div class="hm"><div class="hm-rule"></div><div class="hm-name">JÄRKÄLE<i class="hm-sq"></i></div><div class="hm-sub">${n} ${n===1?"kirjaus":"kirjausta"}</div></div></div>`;
+      <div class="tb-scr"><div class="hm"><div class="hm-rule"></div><div class="hm-nw"><div class="hm-name">JÄRKÄLE<i class="hm-sq"></i></div><i class="hm-cov"></i></div><div class="hm-sub">${n} ${n===1?"kirjaus":"kirjausta"}</div></div></div>`;
     at(1450,()=>{ try{haptic(10);}catch(_){} });
-    at(2900,()=>bootEnd());
+    at(2800,()=>bootEnd());
   } else if(pal==="tekstitv"){
     const d=new Date(), pad2=x=>String(x).padStart(2,"0"), WD=["su","ma","ti","ke","to","pe","la"];
     const clock=()=>{ const t=new Date(); return `${pad2(t.getHours())}:${pad2(t.getMinutes())}:${pad2(t.getSeconds())}`; };
