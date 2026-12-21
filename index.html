@@ -1191,6 +1191,11 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .wrapov .wo-sl{animation:woIn .4s cubic-bezier(.2,.9,.3,1);}
 @keyframes woIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .wrapov .wo-ic{color:var(--orange);margin-bottom:10px;width:76px;height:76px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--surf2);box-shadow:0 0 0 6px var(--surf);}
+.wrapov .wo-il{margin-bottom:8px;color:var(--text);}
+.wrapov .wo-lt{margin-top:12px;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
+.wrapov .wo-l div{flex-wrap:wrap;}
+.wrapov .wo-bar{flex-basis:100%;display:block;height:6px;border-radius:3px;background:var(--orange);overflow:hidden;position:relative;margin-top:2px;}
+.wrapov .wo-bar u{position:absolute;left:0;top:0;bottom:0;background:var(--dim);opacity:.75;border-radius:3px 0 0 3px;}
 .wrapov .wo-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .wrapov .wo-conf i{position:absolute;top:-12px;width:var(--s);height:calc(var(--s)*1.6);border-radius:2px;background:var(--c);opacity:.3;animation:woFall var(--d) linear var(--w) infinite;}
 @keyframes woFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(105vh) rotate(300deg)}}
@@ -2533,7 +2538,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.293</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.294</span>
       </div>
     </div>
   </div>
@@ -2598,8 +2603,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.293", d:"joulukuu 2026", items:[
-    "Vuosikooste: kortti ei enää katoa Kirjaa-näkymästä koosteen avaamisesta, vaan vasta ×-napista, joten kooste löytyy takaisin samasta paikasta. Ennätyskortissa ja jakokuvassa näkyvät nyt parhaat ennätykset liikkeittäin (kilot × toistot), ja kortit saivat isomman kuvituksen sekä hillityn konfetin ennätys- ja lopetuskortille.",
+  {v:"2.18.294", d:"joulukuu 2026", items:[
+    "Vuosikooste sai kaksi uutta korttia: Vahvistuit (liike kerrallaan alkuvuoden paras sarja → vuoden paras sarja, palkeilla) ja Nostettu yhteensä (vuoden tonnit, vertailu henkilöautoihin, kolme raskainta nostoa ja tangon kuva). Jakokuvaan tuli Nostettu-ruutu ja Vahvistuit-osio. Kehittäjä päätti 21.12.2026, että vuosittainen tonnimäärä sallitaan vain koosteessa (ei seurannassa, käyrissä eikä vertailuissa).",
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7119,6 +7124,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"21.12.2026", items:[
+    "Vuosikooste näyttää nyt myös, miten vahvistuit liike kerrallaan, kuinka monta tonnia nostit vuoden aikana ja mitkä olivat raskaimmat nostosi. Kortti pysyy Kirjaa-näkymässä, kunnes suljet sen ×-napista.",
     "Vuosikooste: Kirjaa-näkymässä ja Treeni-kodissa on vuodenvaihteessa kortti, joka näyttää vuotesi korttisarjana: treenit, uudet ennätykset, eniten tehdyt liikkeet, kirjauspäivät sekä unen ja painon vuosi. Lopuksi voit jakaa kuvan. Kuvaan tulevat vain treenit, ennätykset ja kirjaukset, ei painoa, unta eikä kipuja."
   ]},
   {d:"15.12.2026", items:[
@@ -11514,12 +11520,21 @@ function wrapData(Y,full){
   for(let d=new Date(Y,0,1); d<=end; d.setDate(d.getDate()+1)){ if(hasMeaningfulEntry(S.entries[iso(d)])){ logged++; run++; if(run>best) best=run; } else run=0; }
   const W={Y,n:ss.length,days:new Set(ss.map(s=>s.date)).size,logged,run:best,ok:ss.length>=WRAP_MIN_SESSIONS||logged>=WRAP_MIN_DAYS};
   if(!full) return W;
-  const wd=Array(7).fill(0), mo=Array(12).fill(0), ex={}, pq={}; let prs=0;
+  const wd=Array(7).fill(0), mo=Array(12).fill(0), ex={}, pq={}, pg={}; let prs=0, kgSum=0;
   ss.forEach(s=>{ wd[new Date(s.date+"T00:00:00").getDay()]++; mo[+s.date.slice(5,7)-1]++;
-    s.exercises.forEach(e=>{ const d=doneSets(e); if(!d.length) return; const o=ex[e.key]||(ex[e.key]={n:0,name:e.name}); o.n++; o.name=e.name;
+    s.exercises.forEach(e=>{ doneRows(e).forEach(r=>{ if(r.kg>0) kgSum+=r.kg*r.reps; });
+      const d=doneSets(e); if(!d.length) return; const o=ex[e.key]||(ex[e.key]={n:0,name:e.name}); o.n++; o.name=e.name;
       const prev=setsBefore(e.key,s), pr=d.filter(r=>isPR(r,prev)); if(!pr.length) return; prs++;
       const bs=pr.reduce((a,r)=>(r.kg>a.kg||(r.kg===a.kg&&r.reps>a.reps))?r:a), q=pq[e.key]||(pq[e.key]={name:e.name,c:0,kg:0,reps:0}); q.c++; q.name=e.name;
       if(bs.kg>q.kg||(bs.kg===q.kg&&bs.reps>q.reps)){ q.kg=bs.kg; q.reps=bs.reps; } }); });
+  { const A=(a,b)=>e1c(a.kg,a.reps)>=e1c(b.kg,b.reps)?a:b; ss.forEach(s=>s.exercises.forEach(e=>{ const d=doneSets(e).filter(r=>r.kg>0); if(!d.length) return;
+      const g=pg[e.key]||(pg[e.key]={name:e.name,n:0,first:null,best:null,heavy:null}); g.n++; g.name=e.name;
+      const sb=d.reduce((a,r)=>A(a,r)), hv=d.reduce((a,r)=>(r.kg>a.kg||(r.kg===a.kg&&r.reps>a.reps))?r:a);
+      if(!g.first) g.first=sb; if(!g.best||e1c(sb.kg,sb.reps)>e1c(g.best.kg,g.best.reps)) g.best=sb; if(!g.heavy||hv.kg>g.heavy.kg||(hv.kg===g.heavy.kg&&hv.reps>g.heavy.reps)) g.heavy=hv; })); }
+  W.tons=kgSum/1000;
+  W.heavy=Object.values(pg).filter(g=>g.heavy).sort((a,b)=>b.heavy.kg-a.heavy.kg||a.name.localeCompare(b.name,"fi")).slice(0,3).map(g=>({name:g.name,kg:g.heavy.kg,reps:g.heavy.reps}));
+  W.gain=Object.values(pg).filter(g=>g.n>=2&&e1c(g.best.kg,g.best.reps)>e1c(g.first.kg,g.first.reps)).map(g=>({name:g.name,a:g.first,b:g.best,r:e1rm(g.best.kg,g.best.reps)/e1rm(g.first.kg,g.first.reps)}))
+    .sort((x,y)=>y.r-x.r||x.name.localeCompare(y.name,"fi")).slice(0,4);
   W.prs=prs; W.prList=Object.values(pq).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name,"fi")).slice(0,4);
   const top=a=>{ const o=a.map((n,i)=>[n,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]); return o[0][0]&&o[0][0]!==(o[1]&&o[1][0])?{i:o[0][1],n:o[0][0]}:null; };   // tasatilanteessa ei voittajaa
   const tw=W.n>=WRAP_MIN_SESSIONS?top(wd):null, tm=W.n>=WRAP_MIN_SESSIONS?top(mo):null;
@@ -11532,13 +11547,19 @@ function wrapData(Y,full){
   if(wk.length>=4&&(Date.parse(wk[wk.length-1])-Date.parse(wk[0]))/864e5>=28){ const nn=Math.min(7,Math.floor(wk.length/2)), av=a=>a.reduce((x,k)=>x+S.entries[k].weight,0)/a.length; W.weight={a:av(wk.slice(0,nn)),b:av(wk.slice(-nn))}; }
   return W;
 }
-function wrapPrTxt(o){ return o.kg>0?`${String(Math.round(o.kg*100)/100).replace(".",",")} kg × ${o.reps}`:`${o.reps} toistoa`; }
+function wrapKg(n){ return String(Math.round(n*100)/100).replace(".",","); }
+function wrapPrTxt(o){ return o.kg>0?`${wrapKg(o.kg)} kg × ${o.reps}`:`${o.reps} toistoa`; }
+function wrapTons(t){ return t>=10?String(Math.round(t)):(Math.round(t*10)/10).toFixed(1).replace(".",","); }
+function wrapBarbell(){ return `<svg class="wo-bb" viewBox="0 0 180 50" width="180" height="50" aria-hidden="true"><rect x="6" y="23" width="168" height="4" rx="2" fill="var(--dim)"/><rect x="26" y="4" width="9" height="42" rx="3" fill="var(--orange)"/><rect x="37" y="10" width="7" height="30" rx="2.5" fill="var(--orange)" opacity=".7"/><rect x="145" y="4" width="9" height="42" rx="3" fill="var(--orange)"/><rect x="136" y="10" width="7" height="30" rx="2.5" fill="var(--orange)" opacity=".7"/><rect x="2" y="19" width="6" height="12" rx="2" fill="var(--text)"/><rect x="172" y="19" width="6" height="12" rx="2" fill="var(--text)"/></svg>`; }
 function wrapSlides(W){
   const pl=(n,a,b)=>n===1?a:b, sl=[];
   sl.push({ic:"sparkle",big:String(W.Y),head:"Sinun vuotesi Järkäleessä",txt:"Katsotaan, mitä sait aikaan. Luvut ovat vain omiasi."});
   if(W.n){ const parts=[]; if(W.days>1) parts.push(`${W.days} eri päivänä.`); if(W.topWd) parts.push(`Suosituin treenipäivä oli ${W.topWd.name}.`); if(W.topMonth) parts.push(`Vahvin kuukausi oli ${W.topMonth.name}, ${W.topMonth.n} treeniä.`);
     sl.push({ic:"dumbbell",big:String(W.n),unit:pl(W.n,"treeni","treeniä"),head:"Jokainen niistä oli päätös lähteä.",txt:parts.join(" ")}); }
   if(W.prs) sl.push({ic:"trophy",big:String(W.prs),unit:pl(W.prs,"uusi ennätys","uutta ennätystä"),head:"Rima nousi.",txt:"Ennätys syntyy vain, kun jaksat palata ja yrittää uudestaan.",conf:1,list:W.prList&&W.prList.length?W.prList.map(o=>[o.name,wrapPrTxt(o)]):null});
+  if(W.gain&&W.gain.length) sl.push({ic:"activity",head:"Vahvistuit.",txt:"Alkuvuoden paras sarjasi ja vuoden paras sarjasi, liike kerrallaan.",list:W.gain.map(o=>[o.name,`${wrapKg(o.a.kg)} × ${o.a.reps} → ${wrapKg(o.b.kg)} × ${o.b.reps} kg`,Math.round(100/o.r)])});
+  if(W.tons>=1){ const cars=Math.round(W.tons/1.5), t=wrapTons(W.tons);
+    sl.push({svg:"barbell",conf:1,big:t,unit:t==="1,0"||t==="1"?"tonni":"tonnia",head:"Nostettu yhteensä.",txt:(cars>=2?`Se vastaa noin ${cars} henkilöautoa. `:"")+"Jokainen sarja kerrallaan.",list:W.heavy&&W.heavy.length?W.heavy.map(o=>[o.name,wrapPrTxt(o)]):null,lt:"Raskaimmat nostot"}); }
   if(W.fav&&W.fav.length) sl.push({ic:"flame",head:"Vuoden suosikit",txt:"Liikkeet, joiden pariin palasit useimmin.",list:W.fav.map(o=>[o.name,`${o.n} ${pl(o.n,"kerta","kertaa")}`])});
   if(W.logged>=10) sl.push({ic:"calendar",big:String(W.logged),unit:pl(W.logged,"kirjauspäivä","kirjauspäivää"),head:"Tiedot ovat tallessa.",txt:(W.run>=3?`Pisin putki oli ${W.run} päivää. `:"")+"Kun luvut ovat tallessa, kehityksen näkee yhdellä silmäyksellä."});
   const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]); if(W.weight) body.push(["Paino",`${fiN(W.weight.a)} → ${fiN(W.weight.b)} kg`]);
@@ -11547,7 +11568,7 @@ function wrapSlides(W){
   return sl;
 }
 function wrapSlideHTML(s){
-  return `<div class="wo-sl">${s.ic?`<div class="wo-ic">${ico(s.ic,38)}</div>`:""}${s.big!=null?`<div class="wo-big"><b data-n="${esc(s.big)}">${esc(s.big)}</b>${s.unit?`<span>${esc(s.unit)}</span>`:""}</div>`:""}<h2 class="wo-h">${esc(s.head)}</h2>${s.txt?`<p class="wo-t">${esc(s.txt)}</p>`:""}${s.list?`<div class="wo-l">${s.list.map(([a,b])=>`<div>${esc(a)}<span>${esc(b)}</span></div>`).join("")}</div>`:""}</div>`;
+  return `<div class="wo-sl">${s.svg?`<div class="wo-il">${wrapBarbell()}</div>`:s.ic?`<div class="wo-ic">${ico(s.ic,38)}</div>`:""}${s.big!=null?`<div class="wo-big"><b data-n="${esc(s.big)}">${esc(s.big)}</b>${s.unit?`<span>${esc(s.unit)}</span>`:""}</div>`:""}<h2 class="wo-h">${esc(s.head)}</h2>${s.txt?`<p class="wo-t">${esc(s.txt)}</p>`:""}${s.list?`${s.lt?`<div class="wo-lt">${esc(s.lt)}</div>`:""}<div class="wo-l">${s.list.map(([a,b,f])=>`<div>${esc(a)}<span>${esc(b)}</span>${f?`<em class="wo-bar"><u style="width:${f}%"></u></em>`:""}</div>`).join("")}</div>`:""}</div>`;
 }
 let WRAP_ST=null;
 function wrapKey(e){ if(!WRAP_ST) return; if(e.key==="Escape") wrapClose(); else if(e.key==="ArrowRight") wrapGo(1); else if(e.key==="ArrowLeft") wrapGo(-1); }
@@ -11589,10 +11610,12 @@ async function wrapShare(){
   const endTxt=td<W.Y+"-12-31"&&td.startsWith(W.Y+"-")?`${+td.slice(8,10)}.${+td.slice(5,7)}.${W.Y}`:`31.12.${W.Y}`;
   const tiles=[];
   if(W.n) tiles.push({k:"Treenejä",v:String(W.n),s:`${W.days} ${W.days===1?"päivänä":"eri päivänä"}`});
+  if(W.tons>=1) tiles.push({k:"Nostettu",v:wrapTons(W.tons)+" t",s:"yhteensä"});
   if(W.prs) tiles.push({k:"Ennätyksiä",v:String(W.prs),s:"uutta ennätystä"});
   if(W.logged>=10) tiles.push({k:"Kirjauspäiviä",v:String(W.logged),s:W.run>=3?`pisin putki ${W.run} pv`:"tiedot tallessa"});
   if(W.topMonth) tiles.push({k:"Vahvin kuukausi",v:cap(W.topMonth.name),s:`${W.topMonth.n} treeniä`});
   const secs=[]; if(W.prList&&W.prList.length) secs.push({t:"Ennätykset",lines:W.prList.slice(0,3).map(o=>[o.name,wrapPrTxt(o)])});
+  if(W.gain&&W.gain.length) secs.push({t:"Vahvistuit",lines:W.gain.slice(0,3).map(o=>[o.name,`${wrapKg(o.a.kg)} → ${wrapKg(o.b.kg)} kg`])});
   if(W.fav&&W.fav.length) secs.push({t:"Eniten tehdyt liikkeet",lines:W.fav.map(o=>[o.name,`${o.n} ${o.n===1?"kerta":"kertaa"}`])});
   try{ const blob=await shareImage({title:`Vuosi ${W.Y}`,range:`1.1.–${endTxt}`,tiles,secs,foot:"Hyvin tehty. Ensi vuonna taas."});
     await shareBlob(blob,`jarkale-vuosi-${W.Y}.png`,`Vuosi ${W.Y}`);
