@@ -2538,7 +2538,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.295</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.296</span>
       </div>
     </div>
   </div>
@@ -2603,9 +2603,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.295", d:"joulukuu 2026", items:[
-    "Vuosikooste kertoo selkeästi, että luvut koskevat Järkäleeseen kirjattuja treenejä: \"N kirjattua treeniä\", ensimmäisen kirjatun treenin päivä, ennätysten vertailu kirjattuun historiaan ja jakokuvan aikaväli ensimmäisestä kirjauksesta alkaen. Aiemmin kuului siltä, että koko vuoden treenit olisivat mukana.",
-    "Vahvistuit-kortti vertaa liikkeen toiseen kirjattuun kertaan (ensimmäinen on usein kokeilu) ja ottaa mukaan vain liikkeet, joissa paino nousi, ei pelkkiä lisätoistoja. Raskaimmat nostot valitaan enintään 12 toiston sarjoista, jotta 30 toiston koneprässi ei nouse kärkeen.",
+  {v:"2.18.296", d:"joulukuu 2026", items:[
+    "Vuosikooste ei enää näytä painon muutosta: Järkäle ei tiedä käyttäjän tavoitetta, eikä tsemppaava kortti sovi painon nousun tai laskun perään. Kehon puolen kortille jää unen vuosikeskiarvo. Kehittäjä päätti 21.12.2026.",
   ]},
 ];
 const TRAINING_TYPES=[
@@ -11546,8 +11545,6 @@ function wrapData(Y,full){
   const ek=Object.keys(S.entries).filter(k=>k.startsWith(p)).sort();
   const sl=ek.map(k=>S.entries[k].sleep).filter(v=>v!=null&&v>0);
   W.sleep=sl.length>=14?sl.reduce((a,b)=>a+b,0)/sl.length:null;
-  const wk=ek.filter(k=>S.entries[k].weight!=null); W.weight=null;
-  if(wk.length>=4&&(Date.parse(wk[wk.length-1])-Date.parse(wk[0]))/864e5>=28){ const nn=Math.min(7,Math.floor(wk.length/2)), av=a=>a.reduce((x,k)=>x+S.entries[k].weight,0)/a.length; W.weight={a:av(wk.slice(0,nn)),b:av(wk.slice(-nn))}; }
   return W;
 }
 function wrapDM(d){ return `${+d.slice(8,10)}.${+d.slice(5,7)}.`; }
@@ -11566,8 +11563,8 @@ function wrapSlides(W){
     sl.push({svg:"barbell",conf:1,big:t,unit:t==="1,0"||t==="1"?"tonni":"tonnia",head:"Nostettu yhteensä.",txt:(cars>=2?`Se vastaa noin ${cars} henkilöautoa. `:"")+"Luku koskee Järkäleeseen kirjattuja treenejä.",list:W.heavy&&W.heavy.length?W.heavy.map(o=>[o.name,wrapPrTxt(o)]):null,lt:"Raskaimmat nostot (enintään 12 toistoa)"}); }
   if(W.fav&&W.fav.length) sl.push({ic:"flame",head:"Vuoden suosikit",txt:"Liikkeet, joiden pariin palasit useimmin.",list:W.fav.map(o=>[o.name,`${o.n} ${pl(o.n,"kerta","kertaa")}`])});
   if(W.logged>=10) sl.push({ic:"calendar",big:String(W.logged),unit:pl(W.logged,"kirjauspäivä","kirjauspäivää"),head:"Tiedot ovat tallessa.",txt:(W.run>=3?`Pisin putki oli ${W.run} päivää. `:"")+"Kun luvut ovat tallessa, kehityksen näkee yhdellä silmäyksellä."});
-  const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]); if(W.weight) body.push(["Paino",`${fiN(W.weight.a)} → ${fiN(W.weight.b)} kg`]);
-  if(body.length) sl.push({ic:"activity",head:"Kehon puolella",txt:"Vuoden alun ja lopun keskiarvot, pelkät luvut.",list:body});
+  const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]);
+  if(body.length) sl.push({ic:"activity",head:"Kehon puolella",txt:"Vuoden keskiarvo, pelkkä luku.",list:body});
   sl.push({ic:"trophy",conf:1,head:"Hyvin tehty.",txt:"Kiitos, että kirjasit vuoden Järkäleeseen. Ensi vuonna jatketaan siitä, mihin jäit."});
   return sl;
 }
