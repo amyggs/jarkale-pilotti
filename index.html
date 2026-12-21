@@ -1191,11 +1191,6 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .wrapov .wo-sl{animation:woIn .4s cubic-bezier(.2,.9,.3,1);}
 @keyframes woIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .wrapov .wo-ic{color:var(--orange);margin-bottom:10px;width:76px;height:76px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--surf2);box-shadow:0 0 0 6px var(--surf);}
-.wrapov .wo-il{margin-bottom:8px;color:var(--text);}
-.wrapov .wo-lt{margin-top:12px;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
-.wrapov .wo-l div{flex-wrap:wrap;}
-.wrapov .wo-bar{flex-basis:100%;display:block;height:6px;border-radius:3px;background:var(--orange);overflow:hidden;position:relative;margin-top:2px;}
-.wrapov .wo-bar u{position:absolute;left:0;top:0;bottom:0;background:var(--dim);opacity:.75;border-radius:3px 0 0 3px;}
 .wrapov .wo-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .wrapov .wo-conf i{position:absolute;top:-12px;width:var(--s);height:calc(var(--s)*1.6);border-radius:2px;background:var(--c);opacity:.3;animation:woFall var(--d) linear var(--w) infinite;}
 @keyframes woFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(105vh) rotate(300deg)}}
@@ -1203,6 +1198,7 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .wrapov .wo-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
 .wrapov .wo-big b{font-weight:800;font-size:clamp(64px,24vw,96px);line-height:1;color:var(--orange);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .wrapov .wo-big span{font-weight:800;font-size:22px;color:var(--text);}
+.wrapov .wo-big.long b{font-size:clamp(48px,16vw,72px);}   /* +112,5 ja muut pitkät luvut mahtuvat 360 px myös leveillä teemafonteilla */
 .wrapov .wo-h{font-weight:800;font-size:24px;line-height:1.2;margin:10px 0 0;color:var(--text);}
 .wrapov .wo-t{font-weight:500;font-size:15px;line-height:1.5;color:var(--dim);margin:6px 0 0;}
 .wrapov .wo-l{margin-top:12px;display:flex;flex-direction:column;gap:2px;}
@@ -2538,7 +2534,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.296</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.294</span>
       </div>
     </div>
   </div>
@@ -2603,8 +2599,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.296", d:"joulukuu 2026", items:[
-    "Vuosikooste ei enää näytä painon muutosta: Järkäle ei tiedä käyttäjän tavoitetta, eikä tsemppaava kortti sovi painon nousun tai laskun perään. Kehon puolen kortille jää unen vuosikeskiarvo. Kehittäjä päätti 21.12.2026.",
+  {v:"2.18.294", d:"joulukuu 2026", items:[
+    "Vuosikooste: lisää sisältöä ja huumoria, joka nousee omista luvuista. Uudet kortit: salilla vietetyt tunnit (keskikesto, pisin treeni sekä aamuvirkku tai iltatreenaaja aloitusaikojen mukaan; vain 10 min – 4 h kestäneet treenit, ettei unohtunut käynnissä oleva treeni paisuta lukua), isoin nousu (liikkeen vuoden ensimmäinen paras paino → vuoden paras, vähintään 3 kertaa), nippelitietoa (ensimmäinen treeni, aikaisin ja myöhäisin aloitus, painavin ja pisin sarja, kiireisin viikko, eri liikkeiden määrä sekä juhlapäivinä tehdyt treenit), pisin tauko treenien välillä ja Päivässä poikkeavaa -merkinnät (Elämää salin ulkopuolella). Otsikot ja tekstit vaihtelevat lukujen mukaan (esim. treenitahti viikossa, ennätysten määrä, kirjauspäivien osuus vuodesta).",
+    "Vuosikooste, korjaukset: sama luku ei enää toistu (\"138 treeniä … 138 eri päivänä\", \"300 kirjauspäivää … pisin putki 300 päivää\"). Kehon puolella -kortin teksti vastaa sisältöä (paino alku → loppu, uni keskiarvona). Kellonajat näkyvät pisteellä (klo 6.05), ja pitkät isot luvut (+112,5 kg) pienenevät, jotta ne mahtuvat 360 px leveyteen kaikissa teemoissa. Testi: test-yearwrap.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7124,9 +7121,7 @@ function setGender(val){
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
   {d:"21.12.2026", items:[
-    "Vuosikooste kertoo nyt selvemmin, että luvut koskevat Järkäleeseen kirjaamiasi treenejä, ja Vahvistuit-kortti näyttää vain liikkeet, joissa paino oikeasti nousi.",
-    "Vuosikooste näyttää nyt myös, miten vahvistuit liike kerrallaan, kuinka monta tonnia nostit vuoden aikana ja mitkä olivat raskaimmat nostosi. Kortti pysyy Kirjaa-näkymässä, kunnes suljet sen ×-napista.",
-    "Vuosikooste: Kirjaa-näkymässä ja Treeni-kodissa on vuodenvaihteessa kortti, joka näyttää vuotesi korttisarjana: treenit, uudet ennätykset, eniten tehdyt liikkeet, kirjauspäivät sekä unen ja painon vuosi. Lopuksi voit jakaa kuvan. Kuvaan tulevat vain treenit, ennätykset ja kirjaukset, ei painoa, unta eikä kipuja."
+    "Vuosikooste: Kirjaa-näkymässä ja Treeni-kodissa on vuodenvaihteessa kortti, joka näyttää vuotesi korttisarjana: treenit, salilla vietetyt tunnit, uudet ennätykset ja isoin nousu, suosikkiliikkeet, nippelitietoa (esim. aikaisin aloitettu treeni ja painavin sarja), pisin tauko, kirjauspäivät sekä unen ja painon vuosi. Lopuksi voit jakaa kuvan. Kuvaan tulevat vain treenit, ennätykset ja kirjaukset, ei painoa, unta eikä kipuja."
   ]},
   {d:"15.12.2026", items:[
     "Kirjaa: verenpainekortti on nyt yksi matala rivi, ja ylä- ja alapaine kirjataan vierekkäisiin kenttiin. Tilaa jää enemmän muulle."
@@ -11517,26 +11512,42 @@ function wrapYear(forSettings){
 function wrapData(Y,full){
   const p=Y+"-", GS=(typeof G!=="undefined"&&G.sessions)||[];
   const ss=GS.filter(s=>s.endedAt&&s.date&&s.date.startsWith(p)&&s.exercises.some(e=>doneSets(e).length)).sort((a,b)=>a.startedAt-b.startedAt);
-  let logged=0, run=0, best=0, firstLog=null; const end=new Date(Math.min(Date.parse(Y+"-12-31T00:00:00"),Date.parse(today()+"T00:00:00")));
-  for(let d=new Date(Y,0,1); d<=end; d.setDate(d.getDate()+1)){ if(hasMeaningfulEntry(S.entries[iso(d)])){ if(!firstLog) firstLog=iso(d); logged++; run++; if(run>best) best=run; } else run=0; }
-  const fs0=ss.length?ss[0].date:null, W={Y,since:fs0&&(!firstLog||fs0<firstLog)?fs0:firstLog,firstSess:fs0,n:ss.length,days:new Set(ss.map(s=>s.date)).size,logged,run:best,ok:ss.length>=WRAP_MIN_SESSIONS||logged>=WRAP_MIN_DAYS};
+  let logged=0, run=0, best=0; const end=new Date(Math.min(Date.parse(Y+"-12-31T00:00:00"),Date.parse(today()+"T00:00:00")));
+  for(let d=new Date(Y,0,1); d<=end; d.setDate(d.getDate()+1)){ if(hasMeaningfulEntry(S.entries[iso(d)])){ logged++; run++; if(run>best) best=run; } else run=0; }
+  const W={Y,n:ss.length,days:new Set(ss.map(s=>s.date)).size,logged,run:best,yearDays:Math.round((end-new Date(Y,0,1))/864e5)+1,ok:ss.length>=WRAP_MIN_SESSIONS||logged>=WRAP_MIN_DAYS};
   if(!full) return W;
-  const wd=Array(7).fill(0), mo=Array(12).fill(0), ex={}, pq={}, pg={}; let prs=0, kgSum=0;
+  const wd=Array(7).fill(0), mo=Array(12).fill(0), ex={}, pq={}; let prs=0;
   ss.forEach(s=>{ wd[new Date(s.date+"T00:00:00").getDay()]++; mo[+s.date.slice(5,7)-1]++;
-    s.exercises.forEach(e=>{ doneRows(e).forEach(r=>{ if(r.kg>0) kgSum+=r.kg*r.reps; });
-      const d=doneSets(e); if(!d.length) return; const o=ex[e.key]||(ex[e.key]={n:0,name:e.name}); o.n++; o.name=e.name;
+    s.exercises.forEach(e=>{ const d=doneSets(e); if(!d.length) return; const o=ex[e.key]||(ex[e.key]={n:0,name:e.name}); o.n++; o.name=e.name;
       const prev=setsBefore(e.key,s), pr=d.filter(r=>isPR(r,prev)); if(!pr.length) return; prs++;
       const bs=pr.reduce((a,r)=>(r.kg>a.kg||(r.kg===a.kg&&r.reps>a.reps))?r:a), q=pq[e.key]||(pq[e.key]={name:e.name,c:0,kg:0,reps:0}); q.c++; q.name=e.name;
       if(bs.kg>q.kg||(bs.kg===q.kg&&bs.reps>q.reps)){ q.kg=bs.kg; q.reps=bs.reps; } }); });
-  { const A=(a,b)=>e1c(a.kg,a.reps)>=e1c(b.kg,b.reps)?a:b; ss.forEach(s=>s.exercises.forEach(e=>{ const d=doneSets(e).filter(r=>r.kg>0); if(!d.length) return;
-      const g=pg[e.key]||(pg[e.key]={name:e.name,sb:[],best:null,heavy:null}); g.name=e.name;
-      const sb=d.reduce((a,r)=>A(a,r)); g.sb.push(sb); if(!g.best||e1c(sb.kg,sb.reps)>e1c(g.best.kg,g.best.reps)) g.best=sb;
-      const lo=d.filter(r=>r.reps<=12); if(lo.length){ const hv=lo.reduce((a,r)=>(r.kg>a.kg||(r.kg===a.kg&&r.reps>a.reps))?r:a); if(!g.heavy||hv.kg>g.heavy.kg||(hv.kg===g.heavy.kg&&hv.reps>g.heavy.reps)) g.heavy=hv; } })); }
-  W.tons=kgSum/1000;
-  W.heavy=Object.values(pg).filter(g=>g.heavy).sort((a,b)=>b.heavy.kg-a.heavy.kg||a.name.localeCompare(b.name,"fi")).slice(0,3).map(g=>({name:g.name,kg:g.heavy.kg,reps:g.heavy.reps}));
-  // Vahvistuit: vertailukohta on liikkeen toinen kirjattu kerta (ensimmäinen on usein kokeilu), kahden kerran liikkeellä ensimmäinen. Vain jos paino nousi.
-  W.gain=Object.values(pg).filter(g=>g.sb.length>=2).map(g=>({name:g.name,a:g.sb.length>=3?g.sb[1]:g.sb[0],b:g.best})).filter(o=>o.b.kg>o.a.kg&&e1rm(o.b.kg,o.b.reps)>e1rm(o.a.kg,o.a.reps))
-    .map(o=>({...o,r:e1rm(o.b.kg,o.b.reps)/e1rm(o.a.kg,o.a.reps)})).sort((x,y)=>y.r-x.r||x.name.localeCompare(y.name,"fi")).slice(0,4);
+  // Isoin nousu: liikkeen vuoden ensimmäisen treenin paras paino → vuoden paras paino (vain painolliset liikkeet, vähintään 3 kertaa)
+  const rise={}; ss.forEach(s=>s.exercises.forEach(e=>{ const m=Math.max(0,...doneSets(e).map(r=>+r.kg||0)); if(!m) return; const o=rise[e.key]||(rise[e.key]={name:e.name,a:m,b:m,n:0}); o.n++; o.name=e.name; if(m>o.b) o.b=m; }));
+  W.rise=Object.values(rise).filter(o=>o.n>=3&&o.b>o.a).sort((x,y)=>(y.b-y.a)-(x.b-x.a)||x.name.localeCompare(y.name,"fi"))[0]||null;
+  // Salilla vietetty aika: vain uskottavat kestot (10 min – 4 h), ettei unohtunut käynnissä oleva treeni paisuta lukua
+  const du=ss.map(s=>(s.endedAt-s.startedAt)/6e4).filter(m=>m>=10&&m<=240); W.mins=du.length>=5?du.reduce((a,b)=>a+b,0):0; W.minsN=du.length; W.longest=du.length?Math.max(...du):0;
+  const hr=ss.map(s=>new Date(s.startedAt).getHours()); W.early=ss.length?hr.filter(h=>h<10).length/ss.length:0; W.late=ss.length?hr.filter(h=>h>=17).length/ss.length:0;
+  // Pisin tauko kahden treenipäivän välillä
+  const tds=[...new Set(ss.map(s=>s.date))].sort(); let gap=0; for(let i=1;i<tds.length;i++){ const g=Math.round((Date.parse(tds[i])-Date.parse(tds[i-1]))/864e5)-1; if(g>gap) gap=g; }
+  W.gap=W.n>=WRAP_MIN_SESSIONS?gap:null;
+  // Nippelitiedot: pieniä, tarkkoja nostoja omasta datasta (vain jos niitä on)
+  const tv=[], hm=t=>{ const d=new Date(t); return `klo ${d.getHours()}.${String(d.getMinutes()).padStart(2,"0")}`; }, dm=ds=>`${+ds.slice(8,10)}.${+ds.slice(5,7)}.`;
+  if(ss.length){ const f=ss[0], fe=f.exercises.find(e=>doneSets(e).length); tv.push([fe?`Ensimmäinen treeni · ${fe.name}`:"Ensimmäinen treeni",dm(f.date)]);
+    const byT=[...ss].sort((a,b)=>{ const x=new Date(a.startedAt), y=new Date(b.startedAt); return (x.getHours()*60+x.getMinutes())-(y.getHours()*60+y.getMinutes()); });
+    const mm=t=>{ const d=new Date(t); return d.getHours()*60+d.getMinutes(); };
+    if(ss.length>=WRAP_MIN_SESSIONS&&mm(byT[byT.length-1].startedAt)-mm(byT[0].startedAt)>=60){ tv.push(["Aikaisin aloitettu",hm(byT[0].startedAt)]); tv.push(["Myöhäisin aloitettu",hm(byT[byT.length-1].startedAt)]); }
+    let hv=null, rp=null; ss.forEach(s=>s.exercises.forEach(e=>doneSets(e).forEach(r=>{ if(+r.kg>0&&(!hv||+r.kg>hv.kg)) hv={kg:+r.kg,reps:r.reps,name:e.name}; if(+r.reps>0&&(!rp||+r.reps>rp.reps)) rp={reps:+r.reps,name:e.name}; })));
+    if(hv) tv.push([`Painavin sarja · ${hv.name}`,`${String(hv.kg).replace(".",",")} kg`]);
+    if(rp&&rp.reps>=15) tv.push([`Pisin sarja · ${rp.name}`,`${rp.reps} toistoa`]);
+    const wkc={}; ss.forEach(s=>{ const k=isoWeekNo(new Date(s.date+"T00:00:00")); wkc[k]=(wkc[k]||0)+1; }); const bw=Object.entries(wkc).sort((a,b)=>b[1]-a[1])[0];
+    if(bw&&bw[1]>=4) tv.push(["Kiireisin viikko",`${bw[1]} treeniä (vko ${bw[0]})`]);
+    const nx=new Set(); ss.forEach(s=>s.exercises.forEach(e=>{ if(doneSets(e).length) nx.add(e.key); })); if(nx.size>=5) tv.push(["Eri liikkeitä",String(nx.size)]); }
+  W.trivia=tv;
+  // Juhlapäivinä treenaaminen ansaitsee maininnan
+  const jh=(()=>{ for(let d=19;d<=25;d++){ const x=new Date(Y,5,d); if(x.getDay()===5) return iso(x); } return ""; })();
+  const HD=[[Y+"-01-01","uudenvuodenpäivänä"],[Y+"-05-01","vappuna"],[jh,"juhannusaattona"],[Y+"-12-06","itsenäisyyspäivänä"],[Y+"-12-24","jouluaattona"],[Y+"-12-25","joulupäivänä"],[Y+"-12-31","uudenvuodenaattona"]];
+  const td=new Set(ss.map(s=>s.date)); W.holidays=HD.filter(h=>td.has(h[0])).map(h=>h[1]);
   W.prs=prs; W.prList=Object.values(pq).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name,"fi")).slice(0,4);
   const top=a=>{ const o=a.map((n,i)=>[n,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]); return o[0][0]&&o[0][0]!==(o[1]&&o[1][0])?{i:o[0][1],n:o[0][0]}:null; };   // tasatilanteessa ei voittajaa
   const tw=W.n>=WRAP_MIN_SESSIONS?top(wd):null, tm=W.n>=WRAP_MIN_SESSIONS?top(mo):null;
@@ -11545,31 +11556,50 @@ function wrapData(Y,full){
   const ek=Object.keys(S.entries).filter(k=>k.startsWith(p)).sort();
   const sl=ek.map(k=>S.entries[k].sleep).filter(v=>v!=null&&v>0);
   W.sleep=sl.length>=14?sl.reduce((a,b)=>a+b,0)/sl.length:null;
+  const wk=ek.filter(k=>S.entries[k].weight!=null); W.weight=null;
+  if(wk.length>=4&&(Date.parse(wk[wk.length-1])-Date.parse(wk[0]))/864e5>=28){ const nn=Math.min(7,Math.floor(wk.length/2)), av=a=>a.reduce((x,k)=>x+S.entries[k].weight,0)/a.length; W.weight={a:av(wk.slice(0,nn)),b:av(wk.slice(-nn))}; }
+  const fc={}; ek.forEach(k=>(S.entries[k].day_factors||[]).forEach(f=>{ fc[f]=(fc[f]||0)+1; }));
+  W.factors=DAY_FACTORS.filter(f=>fc[f.id]).map(f=>({l:f.l,n:fc[f.id]})).sort((a,b)=>b.n-a.n).slice(0,3);
   return W;
 }
-function wrapDM(d){ return `${+d.slice(8,10)}.${+d.slice(5,7)}.`; }
-function wrapKg(n){ return String(Math.round(n*100)/100).replace(".",","); }
-function wrapPrTxt(o){ return o.kg>0?`${wrapKg(o.kg)} kg × ${o.reps}`:`${o.reps} toistoa`; }
-function wrapTons(t){ return t>=10?String(Math.round(t)):(Math.round(t*10)/10).toFixed(1).replace(".",","); }
-function wrapBarbell(){ return `<svg class="wo-bb" viewBox="0 0 180 50" width="180" height="50" aria-hidden="true"><rect x="6" y="23" width="168" height="4" rx="2" fill="var(--dim)"/><rect x="26" y="4" width="9" height="42" rx="3" fill="var(--orange)"/><rect x="37" y="10" width="7" height="30" rx="2.5" fill="var(--orange)" opacity=".7"/><rect x="145" y="4" width="9" height="42" rx="3" fill="var(--orange)"/><rect x="136" y="10" width="7" height="30" rx="2.5" fill="var(--orange)" opacity=".7"/><rect x="2" y="19" width="6" height="12" rx="2" fill="var(--text)"/><rect x="172" y="19" width="6" height="12" rx="2" fill="var(--text)"/></svg>`; }
+function wrapPrTxt(o){ return o.kg>0?`${String(Math.round(o.kg*100)/100).replace(".",",")} kg × ${o.reps}`:`${o.reps} toistoa`; }
+// Äänensävy: tsemppaava ja hieman huumorilla, mutta huumori nousee käyttäjän omista luvuista. Ei neuvoja eikä vertailua muihin.
 function wrapSlides(W){
-  const pl=(n,a,b)=>n===1?a:b, sl=[];
-  sl.push({ic:"sparkle",big:String(W.Y),head:"Sinun vuotesi Järkäleessä",txt:"Katsotaan, mitä sait aikaan. Luvut perustuvat siihen, mitä olet kirjannut Järkäleeseen."});
-  if(W.n){ const parts=[]; if(W.days>1) parts.push(`${W.days} eri päivänä.`); if(W.firstSess) parts.push(`Ensimmäinen kirjaamasi treeni oli ${wrapDM(W.firstSess)} Aiemmat treenit eivät näy tässä.`); if(W.topWd) parts.push(`Suosituin treenipäivä oli ${W.topWd.name}.`); if(W.topMonth) parts.push(`Vahvin kuukausi oli ${W.topMonth.name}, ${W.topMonth.n} treeniä.`);
-    sl.push({ic:"dumbbell",big:String(W.n),unit:pl(W.n,"kirjattu treeni","kirjattua treeniä"),head:"Jokainen niistä oli päätös lähteä.",txt:parts.join(" ")}); }
-  if(W.prs) sl.push({ic:"trophy",big:String(W.prs),unit:pl(W.prs,"uusi ennätys","uutta ennätystä"),head:"Rima nousi.",txt:"Ennätys syntyy vain, kun jaksat palata ja yrittää uudestaan. Vertailu perustuu Järkäleeseen kirjattuun historiaan.",conf:1,list:W.prList&&W.prList.length?W.prList.map(o=>[o.name,wrapPrTxt(o)]):null});
-  if(W.gain&&W.gain.length) sl.push({ic:"activity",head:"Vahvistuit.",txt:"Aiempi työsarjasi ja vuoden paras sarjasi, liike kerrallaan. Mukana vain liikkeet, joissa paino nousi.",list:W.gain.map(o=>[o.name,`${wrapKg(o.a.kg)} × ${o.a.reps} → ${wrapKg(o.b.kg)} × ${o.b.reps} kg`,Math.round(100/o.r)])});
-  if(W.tons>=1){ const cars=Math.round(W.tons/1.5), t=wrapTons(W.tons);
-    sl.push({svg:"barbell",conf:1,big:t,unit:t==="1,0"||t==="1"?"tonni":"tonnia",head:"Nostettu yhteensä.",txt:(cars>=2?`Se vastaa noin ${cars} henkilöautoa. `:"")+"Luku koskee Järkäleeseen kirjattuja treenejä.",list:W.heavy&&W.heavy.length?W.heavy.map(o=>[o.name,wrapPrTxt(o)]):null,lt:"Raskaimmat nostot (enintään 12 toistoa)"}); }
-  if(W.fav&&W.fav.length) sl.push({ic:"flame",head:"Vuoden suosikit",txt:"Liikkeet, joiden pariin palasit useimmin.",list:W.fav.map(o=>[o.name,`${o.n} ${pl(o.n,"kerta","kertaa")}`])});
-  if(W.logged>=10) sl.push({ic:"calendar",big:String(W.logged),unit:pl(W.logged,"kirjauspäivä","kirjauspäivää"),head:"Tiedot ovat tallessa.",txt:(W.run>=3?`Pisin putki oli ${W.run} päivää. `:"")+"Kun luvut ovat tallessa, kehityksen näkee yhdellä silmäyksellä."});
-  const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]);
-  if(body.length) sl.push({ic:"activity",head:"Kehon puolella",txt:"Vuoden keskiarvo, pelkkä luku.",list:body});
-  sl.push({ic:"trophy",conf:1,head:"Hyvin tehty.",txt:"Kiitos, että kirjasit vuoden Järkäleeseen. Ensi vuonna jatketaan siitä, mihin jäit."});
+  const pl=(n,a,b)=>n===1?a:b, sl=[], kg=v=>String(Math.round(v*100)/100).replace(".",","), pc=v=>Math.round(v*100);
+  sl.push({ic:"sparkle",big:String(W.Y),head:"Sinun vuotesi Järkäleessä",txt:"Minä pidin kirjaa, sinä teit raskaan työn. Katsotaan, mitä siitä tuli. Luvut ovat vain sinun."});
+  if(W.n){ const wk=W.n/Math.max(1,W.yearDays/7), parts=[];
+    if(W.days!==W.n) parts.push(`${W.days} eri päivänä.`);
+    if(W.topWd) parts.push(W.topWd.name==="maanantai"?"Suosituin treenipäivä oli maanantai. Harva sanoo maanantaista mitään hyvää, mutta sinä teit siitä omasi.":`Suosituin treenipäivä oli ${W.topWd.name}.`);
+    if(W.topMonth) parts.push(`Vahvin kuukausi oli ${W.topMonth.name}, ${W.topMonth.n} treeniä.`);
+    const head=wk>=4?"Sali alkaa jo tuntea sinut nimeltä.":wk>=2.5?`Keskimäärin ${fiN(wk)} treeniä viikossa. Koko vuoden.`:wk>=1?"Tasaisesti läpi vuoden. Juuri siitä kehitys syntyy.":"Jokainen kerta lasketaan. Tässä ne ovat.";
+    sl.push({ic:"dumbbell",big:String(W.n),unit:pl(W.n,"treeni","treeniä"),head,txt:parts.join(" ")}); }
+  const h=Math.round((W.mins||0)/60);
+  if(h>=1){ const d=Math.floor(h/24), dur=m=>{ m=Math.round(m); return m<60?`${m} min`:fmtSleepText(m/60); }, rows=[["Treenin kesto keskimäärin",dur(W.mins/W.minsN)],["Pisin treeni",dur(W.longest)]];
+    const ic=W.early>=.5?"sun":W.late>=.5?"moon":"activity";
+    const who=W.early>=.5?`Aamuvirkku: ${pc(W.early)} % treeneistä alkoi ennen kymmentä. Kun muut vasta etsivät kahvinkeitintä, sinä olit jo lämmitellyt.`
+      :W.late>=.5?`Iltatreenaaja: ${pc(W.late)} % treeneistä alkoi viiden jälkeen. Päivän paras hetki säästettiin loppuun.`
+      :"Treenasit silloin, kun ehdit, aamusta iltaan. Sekin on taito.";
+    sl.push({ic,big:String(h),unit:pl(h,"tunti salilla","tuntia salilla"),head:d>=1?`Yhteensä yli ${d} ${pl(d,"vuorokausi","vuorokautta")}.`:"Aika, joka käytettiin hyvin.",txt:who,list:rows}); }
+  if(W.prs){ const t=W.prs>=30?"Niitä tuli niin tiuhaan, että konfettia piti tilata lisää.":W.prs>=10?"Jokainen on kirjattu, joten yhtäkään ei voi kiistää.":"Harvinaisia, ja siksi niin makeita.";
+    sl.push({ic:"trophy",big:String(W.prs),unit:pl(W.prs,"uusi ennätys","uutta ennätystä"),head:"Rima nousi.",txt:t,conf:1,list:W.prList&&W.prList.length?W.prList.map(o=>[o.name,wrapPrTxt(o)]):null}); }
+  if(W.rise) sl.push({ic:"trend_up",big:"+"+kg(W.rise.b-W.rise.a),unit:"kg",head:`Isoin nousu: ${W.rise.name}`,txt:`Vuoden ensimmäisellä kerralla ${kg(W.rise.a)} kg, parhaimmillaan ${kg(W.rise.b)} kg. Rauta ei valehtele, ja nyt se on vielä kirjattukin.`});
+  if(W.fav&&W.fav.length) sl.push({ic:"flame",head:"Vuoden suosikit",txt:W.fav[0].n>=30?`${W.fav[0].name} ${W.fav[0].n} kertaa. Se ei ole enää liike, se on suhde.`:"Liikkeet, joiden pariin palasit useimmin.",list:W.fav.map(o=>[o.name,`${o.n} ${pl(o.n,"kerta","kertaa")}`])});
+  if(W.trivia&&W.trivia.length>=2){ const hd=W.holidays||[], j=a=>a.length>1?a.slice(0,-1).join(", ")+" ja "+a[a.length-1]:a[0];
+    sl.push({ic:"bulb",head:"Nippelitietoa",txt:hd.length?`Treenasit myös ${j(hd)}. ${hd.length>1?"Perinteet ovat perinteitä.":"Muut söivät, sinä nostit."}`:"Asioita, joita kukaan ei kysynyt, mutta tässä ne silti ovat.",list:W.trivia}); }
+  if(W.gap!=null&&W.gap>=2) sl.push({ic:"battery",big:String(W.gap),unit:pl(W.gap,"päivä","päivää"),head:"Pisin tauko",
+    txt:W.gap>=14?"Elämä vei välillä muualle. Ratkaisevaa ei ollut tauko vaan se, että palasit. Ja sinä palasit.":W.gap>=7?"Viikon verran hengähdystä, sitten taas menoksi. Lepokin kuuluu asiaan.":"Pisinkin tauko jäi alle viikon. Loma olisi ollut sallittu, mutta et näköjään kaivannut sitä."});
+  if(W.logged>=10){ const share=Math.min(1,W.logged/W.yearDays), x=[];
+    if(W.run>=3&&W.run!==W.logged) x.push(`Pisin putki oli ${W.run} päivää.`);
+    x.push(share>=.8?"Melkein joka päivä. Paperinen muistikirja olisi jo hajonnut käsiin.":share>=.4?"Kun luvut ovat tallessa, kehityksen näkee yhdellä silmäyksellä.":"Jokainen kirjattu päivä on palanen kuvaa, jota muisti ei pidä.");
+    sl.push({ic:"calendar",big:String(W.logged),unit:pl(W.logged,"kirjauspäivä","kirjauspäivää"),head:`Tiedot tallessa ${pc(share)} % vuoden päivistä.`,txt:x.join(" ")}); }
+  if(W.factors&&W.factors.reduce((a,f)=>a+f.n,0)>=3) sl.push({ic:"note",head:"Elämää salin ulkopuolella",txt:"Treeni ei ole koskaan päivän ainoa asia. Nämä kirjasit talteen, jotta luvut saavat selityksensä.",list:W.factors.map(f=>[f.l,`${f.n} ${pl(f.n,"päivä","päivää")}`])});
+  const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]); if(W.weight) body.push(["Paino, alku → loppu",`${fiN(W.weight.a)} → ${fiN(W.weight.b)} kg`]);
+  if(body.length) sl.push({ic:"activity",head:"Kehon puolella",txt:"Pelkät luvut, ei tulkintaa. Sen osaat itse.",list:body});
+  sl.push({ic:"trophy",conf:1,head:"Hyvin tehty.",txt:`Vuosi ${W.Y} on kirjattu. Kun ${W.Y+1} alkaa, viime kerran luvut odottavat salilla valmiina.`});
   return sl;
 }
 function wrapSlideHTML(s){
-  return `<div class="wo-sl">${s.svg?`<div class="wo-il">${wrapBarbell()}</div>`:s.ic?`<div class="wo-ic">${ico(s.ic,38)}</div>`:""}${s.big!=null?`<div class="wo-big"><b data-n="${esc(s.big)}">${esc(s.big)}</b>${s.unit?`<span>${esc(s.unit)}</span>`:""}</div>`:""}<h2 class="wo-h">${esc(s.head)}</h2>${s.txt?`<p class="wo-t">${esc(s.txt)}</p>`:""}${s.list?`${s.lt?`<div class="wo-lt">${esc(s.lt)}</div>`:""}<div class="wo-l">${s.list.map(([a,b,f])=>`<div>${esc(a)}<span>${esc(b)}</span>${f?`<em class="wo-bar"><u style="width:${f}%"></u></em>`:""}</div>`).join("")}</div>`:""}</div>`;
+  return `<div class="wo-sl">${s.ic?`<div class="wo-ic">${ico(s.ic,38)}</div>`:""}${s.big!=null?`<div class="wo-big${String(s.big).length>=5?" long":""}"><b data-n="${esc(s.big)}">${esc(s.big)}</b>${s.unit?`<span>${esc(s.unit)}</span>`:""}</div>`:""}<h2 class="wo-h">${esc(s.head)}</h2>${s.txt?`<p class="wo-t">${esc(s.txt)}</p>`:""}${s.list?`<div class="wo-l">${s.list.map(([a,b])=>`<div>${esc(a)}<span data-raw>${esc(b)}</span></div>`).join("")}</div>`:""}</div>`;
 }
 let WRAP_ST=null;
 function wrapKey(e){ if(!WRAP_ST) return; if(e.key==="Escape") wrapClose(); else if(e.key==="ArrowRight") wrapGo(1); else if(e.key==="ArrowLeft") wrapGo(-1); }
@@ -11610,15 +11640,13 @@ async function wrapShare(){
   if(!WRAP_ST) return; const W=WRAP_ST.W, cap=t=>t.replace(/^./,m=>m.toUpperCase()), td=today();
   const endTxt=td<W.Y+"-12-31"&&td.startsWith(W.Y+"-")?`${+td.slice(8,10)}.${+td.slice(5,7)}.${W.Y}`:`31.12.${W.Y}`;
   const tiles=[];
-  if(W.n) tiles.push({k:"Treenejä",v:String(W.n),s:"kirjattu Järkäleeseen"});
-  if(W.tons>=1) tiles.push({k:"Nostettu",v:wrapTons(W.tons)+" t",s:"yhteensä"});
+  if(W.n) tiles.push({k:"Treenejä",v:String(W.n),s:`${W.days} ${W.days===1?"päivänä":"eri päivänä"}`});
   if(W.prs) tiles.push({k:"Ennätyksiä",v:String(W.prs),s:"uutta ennätystä"});
   if(W.logged>=10) tiles.push({k:"Kirjauspäiviä",v:String(W.logged),s:W.run>=3?`pisin putki ${W.run} pv`:"tiedot tallessa"});
   if(W.topMonth) tiles.push({k:"Vahvin kuukausi",v:cap(W.topMonth.name),s:`${W.topMonth.n} treeniä`});
   const secs=[]; if(W.prList&&W.prList.length) secs.push({t:"Ennätykset",lines:W.prList.slice(0,3).map(o=>[o.name,wrapPrTxt(o)])});
-  if(W.gain&&W.gain.length) secs.push({t:"Vahvistuit",lines:W.gain.slice(0,3).map(o=>[o.name,`${wrapKg(o.a.kg)} → ${wrapKg(o.b.kg)} kg`])});
   if(W.fav&&W.fav.length) secs.push({t:"Eniten tehdyt liikkeet",lines:W.fav.map(o=>[o.name,`${o.n} ${o.n===1?"kerta":"kertaa"}`])});
-  try{ const blob=await shareImage({title:`Vuosi ${W.Y}`,range:`${W.since?wrapDM(W.since):"1.1."}–${endTxt}`,tiles,secs,foot:"Hyvin tehty. Ensi vuonna taas."});
+  try{ const blob=await shareImage({title:`Vuosi ${W.Y}`,range:`1.1.–${endTxt}`,tiles,secs,foot:"Hyvin tehty. Ensi vuonna taas."});
     await shareBlob(blob,`jarkale-vuosi-${W.Y}.png`,`Vuosi ${W.Y}`);
   }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
 }
