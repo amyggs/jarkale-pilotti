@@ -1179,6 +1179,30 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .news-card .ni{margin-top:8px;}
 .news-card .ni b{display:block;font:800 15px Manrope,system-ui,sans-serif;color:var(--text);}
 .news-card .ni p{margin:3px 0 6px;font:500 13px/1.45 Manrope,system-ui,sans-serif;color:var(--dim);}
+/* v2.18.292 Vuosikooste: koko ruudun korttisarja, teeman omat värit ja fontti */
+.wrapov{position:fixed;inset:0;z-index:99500;background:var(--bg);color:var(--text);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 22px calc(18px + env(safe-area-inset-bottom,0px));font-family:inherit;opacity:0;transition:opacity .2s;touch-action:pan-y;}
+.wrapov.in{opacity:1;}
+.wrapov .wo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;}
+.wrapov .wo-dots{display:flex;gap:6px;}
+.wrapov .wo-dots i{display:block;width:18px;height:4px;border-radius:2px;background:var(--bord);}
+.wrapov .wo-dots i.on{background:var(--orange);}
+.wrapov .wo-x{border:none;background:var(--surf2);color:var(--text);width:44px;height:44px;border-radius:999px;font:700 22px/1 inherit;display:flex;align-items:center;justify-content:center;}
+.wrapov .wo-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0;overflow-y:auto;}
+.wrapov .wo-sl{animation:woIn .4s cubic-bezier(.2,.9,.3,1);}
+@keyframes woIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrapov .wo-ic{color:var(--orange);margin-bottom:6px;}
+.wrapov .wo-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.wrapov .wo-big b{font-weight:800;font-size:clamp(64px,24vw,96px);line-height:1;color:var(--orange);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.wrapov .wo-big span{font-weight:800;font-size:22px;color:var(--text);}
+.wrapov .wo-h{font-weight:800;font-size:24px;line-height:1.2;margin:10px 0 0;color:var(--text);}
+.wrapov .wo-t{font-weight:500;font-size:15px;line-height:1.5;color:var(--dim);margin:6px 0 0;}
+.wrapov .wo-l{margin-top:12px;display:flex;flex-direction:column;gap:2px;}
+.wrapov .wo-l div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--bord);font-weight:700;font-size:16px;color:var(--text);}
+.wrapov .wo-l div span{color:var(--dim);font-weight:600;white-space:nowrap;}
+.wrapov .wo-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;}
+.wrapov .wo-nav .tr-go{min-height:50px;flex:1;font-size:16px;}
+.wrapov .wo-nav .tr-pill{min-height:50px;min-width:50px;padding:0 18px;}
+@media (prefers-reduced-motion:reduce){.wrapov,.wrapov .wo-sl{animation:none;transition:none;}}
 .news-card.sv .sv-o{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
 .news-card.sv .sv-o .tr-pill{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:42px;padding:8px 14px;}
 .news-card.sv .na{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;}
@@ -2306,7 +2330,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
           <div style="display:flex;align-items:center;gap:10px">
             <div style="flex:1;min-width:0">
               <span class="lbl-small" style="margin:0;display:block">Verenpaine</span>
-              <span id="bp-monday-badge" style="display:none;color:var(--red);font-size:10px;font-weight:600">● Maanantai</span>
+              <span id="bp-monday-badge" style="display:none;color:var(--red);font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">● Maanantai</span>
             </div>
             <input type="text" id="inp-bp-sys" inputmode="numeric" placeholder="ylä" aria-label="Yläpaine"
               style="width:84px;height:46px;background:var(--surf2);border:1.5px solid var(--bord);border-radius:12px;color:var(--red);font-size:22px;font-weight:700;text-align:center;outline:none"
@@ -2396,6 +2420,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
     <!-- ASETUKSET VIEW -->
     <div id="view-asetukset" class="view">
+      <div id="wrap-set" style="margin-top:14px"></div>
 
       <!-- Mitä seuraat toggle -->
       <div id="stgl-tracking" style="margin:14px 0 8px"></div><!-- v2.18.257: väli yläpalkkiin (ennen ensimmäinen rajattu laatikko heti palkin alla) -->
@@ -2504,7 +2529,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.291</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.292</span>
       </div>
     </div>
   </div>
@@ -2569,8 +2594,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.291", d:"joulukuu 2026", items:[
-    "Hämärä-teema poistettu (kehittäjä: liian paljon viimeistelyä vaativia ongelmia: kovat reunat inline-tyylejä vasten, tasalevyinen fontti kasvatti Kirjaa-kortteja, aloitusanimaatio tökki puhelimessa). Teemoja on taas 7; Hämärän valinnut siirtyy Järkäleeseen (curPalette). Jakokuvan pikselikuvitus poistui samalla; treenin jakokuva on ennallaan muiden teemojen kanssa."
+  {v:"2.18.292", d:"joulukuu 2026", items:[
+    "Verenpainekortin Maanantai-merkki ei enää rivity usealle riville ja kasvata korttia kapeissa teemoissa (Tekstitv, Fosfori suurella tekstillä). Testi käytti oikeaa kelloa eikä huomannut vikaa kuin maanantaisin; nyt kello on kiinteä ja maanantai testataan erikseen.",
+    "Vuosikooste: 20.12.–15.1. Kirjaa-näkymässä ja Treeni-kodissa on kortti, joka avaa kalenterivuoden korttisarjana (treenit, uudet ennätykset, eniten tehdyt liikkeet, kirjauspäivät, unen ja painon vuosi). Tsemppaava sävy, mutta vain faktoja: ei tonneja eikä volyymia, ei pisteitä eikä vertailua muihin. Näytetään, jos treenejä on vähintään 8 tai kirjauspäiviä 30. Avaaminen tai × kuittaa kortin, ja koosteen löytää Asetusten alusta 31.1. asti. Jakokuvaan lähtee vain treenit, ennätykset ja kirjaukset (ei painoa, unta, kipuja eikä lääkkeitä). Takaisin-ele sulkee koosteen. Kehittäjä päätti 21.12.2026 tehdä koosteen kaikille (featurefreezen poikkeus: vuosikooste on ajankohtainen vain vuodenvaihteessa)."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -4074,7 +4100,7 @@ function renderLog() {
   document.getElementById("date-picker").style.display=S.showDatePicker?"block":"none";
   if(S.showDatePicker) document.getElementById("date-picker").value=ds;
   document.getElementById("back-today-btn").style.display=(!isToday&&!S.showDatePicker)?"block":"none";
-  document.getElementById("bp-monday-badge").style.display=dow===1?"inline":"none";
+  document.getElementById("bp-monday-badge").style.display=dow===1?"block":"none";
   const bpCard=document.getElementById("bp-card");
   if(bpCard) bpCard.style.display=trk("bp")?"block":"none";
   // logged-badge poistettu käytöstä — header-pilli + toast riittävät
@@ -7089,6 +7115,9 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"21.12.2026", items:[
+    "Vuosikooste: Kirjaa-näkymässä ja Treeni-kodissa on vuodenvaihteessa kortti, joka näyttää vuotesi korttisarjana: treenit, uudet ennätykset, eniten tehdyt liikkeet, kirjauspäivät sekä unen ja painon vuosi. Lopuksi voit jakaa kuvan. Kuvaan tulevat vain treenit, ennätykset ja kirjaukset, ei painoa, unta eikä kipuja."
+  ]},
   {d:"15.12.2026", items:[
     "Kirjaa: verenpainekortti on nyt yksi matala rivi, ja ylä- ja alapaine kirjataan vierekkäisiin kenttiin. Tilaa jää enemmän muulle."
   ]},
@@ -7357,6 +7386,7 @@ function renderPersistStatus(){
     :PERSIST_STATE==="unsupported"?"Selain ei tue tallennuksen suojausta.":"";
 }
 function renderAsetukset(){
+  try{ renderWrapSettings(); }catch(_){}
   renderPersistStatus();
   renderSafetyRow();
   try{ renderHapticsSection(); }catch(_){}
@@ -11461,6 +11491,117 @@ async function measShare(){
     await shareBlob(blob,`jarkale-mitat-${d.last.date}.png`,"Mitat");
   }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
 }
+// ═══ VUOSIKOOSTE (v2.18.292) ═══
+// Kalenterivuoden yhteenveto kortteina: treenit, ennätykset, eniten tehdyt liikkeet, kirjauspäivät sekä uni ja paino.
+// Tsemppaava ääni, mutta pelkkiä faktoja: ei volyymia eikä tonneja, ei pisteitä, ei vertailua muihin eikä neuvoja.
+// Kortti Kirjaa-näkymässä ja Treeni-kodissa 20.12.–15.1. (rivi Asetuksissa 31.1. asti). Avaaminen kuittaa kortin.
+// Jakokuvaan lähtee vain treenit, ennätykset ja kirjaukset: ei painoa, unta, kipuja eikä lääkkeitä.
+// Kooste tehdään vain, jos treenejä on vähintään 8 tai kirjauspäiviä 30; muuten kortit jäisivät ohuiksi.
+const WRAP_MIN_SESSIONS=8, WRAP_MIN_DAYS=30, WD_NOM=["sunnuntai","maanantai","tiistai","keskiviikko","torstai","perjantai","lauantai"];
+function wrapYear(forSettings){
+  const t=today(), y=+t.slice(0,4), m=+t.slice(5,7), d=+t.slice(8,10);
+  if(m===12&&d>=20) return y;
+  if(m===1&&(forSettings||d<=15)) return y-1;
+  return null;
+}
+function wrapData(Y,full){
+  const p=Y+"-", GS=(typeof G!=="undefined"&&G.sessions)||[];
+  const ss=GS.filter(s=>s.endedAt&&s.date&&s.date.startsWith(p)&&s.exercises.some(e=>doneSets(e).length)).sort((a,b)=>a.startedAt-b.startedAt);
+  let logged=0, run=0, best=0; const end=new Date(Math.min(Date.parse(Y+"-12-31T00:00:00"),Date.parse(today()+"T00:00:00")));
+  for(let d=new Date(Y,0,1); d<=end; d.setDate(d.getDate()+1)){ if(hasMeaningfulEntry(S.entries[iso(d)])){ logged++; run++; if(run>best) best=run; } else run=0; }
+  const W={Y,n:ss.length,days:new Set(ss.map(s=>s.date)).size,logged,run:best,ok:ss.length>=WRAP_MIN_SESSIONS||logged>=WRAP_MIN_DAYS};
+  if(!full) return W;
+  const wd=Array(7).fill(0), mo=Array(12).fill(0), ex={}; let prs=0;
+  ss.forEach(s=>{ wd[new Date(s.date+"T00:00:00").getDay()]++; mo[+s.date.slice(5,7)-1]++;
+    s.exercises.forEach(e=>{ const d=doneSets(e); if(!d.length) return; const o=ex[e.key]||(ex[e.key]={n:0,name:e.name}); o.n++; o.name=e.name;
+      const prev=setsBefore(e.key,s); if(d.some(r=>isPR(r,prev))) prs++; }); });
+  W.prs=prs;
+  const top=a=>{ const o=a.map((n,i)=>[n,i]).sort((x,y)=>y[0]-x[0]||x[1]-y[1]); return o[0][0]&&o[0][0]!==(o[1]&&o[1][0])?{i:o[0][1],n:o[0][0]}:null; };   // tasatilanteessa ei voittajaa
+  const tw=W.n>=WRAP_MIN_SESSIONS?top(wd):null, tm=W.n>=WRAP_MIN_SESSIONS?top(mo):null;
+  W.topWd=tw?{name:WD_NOM[tw.i],n:tw.n}:null; W.topMonth=tm?{i:tm.i,name:MTHS_NOM[tm.i],n:tm.n}:null;
+  W.fav=Object.values(ex).filter(o=>o.n>=2).sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,"fi")).slice(0,3);
+  const ek=Object.keys(S.entries).filter(k=>k.startsWith(p)).sort();
+  const sl=ek.map(k=>S.entries[k].sleep).filter(v=>v!=null&&v>0);
+  W.sleep=sl.length>=14?sl.reduce((a,b)=>a+b,0)/sl.length:null;
+  const wk=ek.filter(k=>S.entries[k].weight!=null); W.weight=null;
+  if(wk.length>=4&&(Date.parse(wk[wk.length-1])-Date.parse(wk[0]))/864e5>=28){ const nn=Math.min(7,Math.floor(wk.length/2)), av=a=>a.reduce((x,k)=>x+S.entries[k].weight,0)/a.length; W.weight={a:av(wk.slice(0,nn)),b:av(wk.slice(-nn))}; }
+  return W;
+}
+function wrapSlides(W){
+  const pl=(n,a,b)=>n===1?a:b, sl=[];
+  sl.push({ic:"sparkle",big:String(W.Y),head:"Sinun vuotesi Järkäleessä",txt:"Katsotaan, mitä sait aikaan. Luvut ovat vain omiasi."});
+  if(W.n){ const parts=[]; if(W.days>1) parts.push(`${W.days} eri päivänä.`); if(W.topWd) parts.push(`Suosituin treenipäivä oli ${W.topWd.name}.`); if(W.topMonth) parts.push(`Vahvin kuukausi oli ${W.topMonth.name}, ${W.topMonth.n} treeniä.`);
+    sl.push({ic:"dumbbell",big:String(W.n),unit:pl(W.n,"treeni","treeniä"),head:"Jokainen niistä oli päätös lähteä.",txt:parts.join(" ")}); }
+  if(W.prs) sl.push({ic:"trophy",big:String(W.prs),unit:pl(W.prs,"uusi ennätys","uutta ennätystä"),head:"Rima nousi.",txt:"Ennätys syntyy vain, kun jaksat palata ja yrittää uudestaan."});
+  if(W.fav&&W.fav.length) sl.push({ic:"flame",head:"Vuoden suosikit",txt:"Liikkeet, joiden pariin palasit useimmin.",list:W.fav.map(o=>[o.name,`${o.n} ${pl(o.n,"kerta","kertaa")}`])});
+  if(W.logged>=10) sl.push({ic:"calendar",big:String(W.logged),unit:pl(W.logged,"kirjauspäivä","kirjauspäivää"),head:"Tiedot ovat tallessa.",txt:(W.run>=3?`Pisin putki oli ${W.run} päivää. `:"")+"Kun luvut ovat tallessa, kehityksen näkee yhdellä silmäyksellä."});
+  const body=[]; if(W.sleep) body.push(["Unta keskimäärin",fmtSleepText(W.sleep)]); if(W.weight) body.push(["Paino",`${fiN(W.weight.a)} → ${fiN(W.weight.b)} kg`]);
+  if(body.length) sl.push({ic:"activity",head:"Kehon puolella",txt:"Vuoden alun ja lopun keskiarvot, pelkät luvut.",list:body});
+  sl.push({ic:"trophy",head:"Hyvin tehty.",txt:"Kiitos, että kirjasit vuoden Järkäleeseen. Ensi vuonna jatketaan siitä, mihin jäit."});
+  return sl;
+}
+function wrapSlideHTML(s){
+  return `<div class="wo-sl">${s.ic?`<div class="wo-ic">${ico(s.ic,40)}</div>`:""}${s.big!=null?`<div class="wo-big"><b data-n="${esc(s.big)}">${esc(s.big)}</b>${s.unit?`<span>${esc(s.unit)}</span>`:""}</div>`:""}<h2 class="wo-h">${esc(s.head)}</h2>${s.txt?`<p class="wo-t">${esc(s.txt)}</p>`:""}${s.list?`<div class="wo-l">${s.list.map(([a,b])=>`<div>${esc(a)}<span>${esc(b)}</span></div>`).join("")}</div>`:""}</div>`;
+}
+let WRAP_ST=null;
+function wrapKey(e){ if(!WRAP_ST) return; if(e.key==="Escape") wrapClose(); else if(e.key==="ArrowRight") wrapGo(1); else if(e.key==="ArrowLeft") wrapGo(-1); }
+function wrapClose(){ const o=document.getElementById("wrapov"); document.removeEventListener("keydown",wrapKey); WRAP_ST=null; if(o){ o.remove(); return true; } return false; }
+function wrapGo(d){ if(!WRAP_ST) return; const i=Math.max(0,Math.min(WRAP_ST.sl.length-1,WRAP_ST.i+d)); if(i===WRAP_ST.i) return; WRAP_ST.i=i; haptic(8); wrapRender(); }
+function wrapRender(){
+  const o=document.getElementById("wrapov"); if(!o||!WRAP_ST) return;
+  const {sl,i}=WRAP_ST, last=i===sl.length-1;
+  o.querySelector(".wo-dots").innerHTML=sl.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
+  const body=o.querySelector(".wo-body"); body.innerHTML=wrapSlideHTML(sl[i]); body.scrollTop=0;
+  const nv=o.querySelector(".wo-nav");
+  nv.innerHTML=(i>0?`<button class="tr-pill" data-a="prev" aria-label="Edellinen">‹</button>`:"")+(last?`<button class="tr-go" data-a="share">Jaa kuvana</button><button class="tr-pill" data-a="close">Sulje</button>`:`<button class="tr-go" data-a="next">${i===0?"Näytä":"Seuraava"}</button>`);
+  const b=body.querySelector(".wo-big b"), n=b&&+b.dataset.n;
+  if(b&&n>=3&&!window.__jdlgAuto&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){   // luku nousee nollasta
+    const t0=performance.now(), D=650, f=t=>{ if(!b.isConnected) return; const k=Math.min(1,(t-t0)/D); b.textContent=String(Math.round(n*(1-Math.pow(1-k,3)))); if(k<1) requestAnimationFrame(f); else b.textContent=String(n); };
+    b.textContent="0"; requestAnimationFrame(f); setTimeout(()=>{ if(b.isConnected) b.textContent=String(n); },1000);
+  }
+}
+function wrapOpen(Y){
+  const W=wrapData(Y,true); if(!W.ok){ jAlert("Koostetta ei vielä voi tehdä: treenejä tai kirjauspäiviä on liian vähän."); return; }
+  wrapClose();
+  try{ localStorage.setItem("jarkale-wrap-"+Y,"1"); }catch(_){}
+  try{ renderNewsCard(); if(S.tab==="treeni"&&GU.mode==="home") renderGym(); }catch(_){}
+  WRAP_ST={W,sl:wrapSlides(W),i:0};
+  const o=document.createElement("div"); o.id="wrapov"; o.className="wrapov"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true"); o.setAttribute("aria-label","Vuosikooste "+Y);
+  o.innerHTML=`<div class="wo-top"><div class="wo-dots"></div><button class="wo-x" aria-label="Sulje">×</button></div><div class="wo-body"></div><div class="wo-nav"></div>`;
+  document.body.appendChild(o); void o.offsetWidth; o.classList.add("in");
+  o.querySelector(".wo-x").onclick=()=>wrapClose();
+  o.addEventListener("click",e=>{ const bt=e.target.closest("button[data-a]"); if(!bt){ if(!e.target.closest("button")) wrapGo(1); return; }
+    const a=bt.dataset.a; if(a==="next") wrapGo(1); else if(a==="prev") wrapGo(-1); else if(a==="close") wrapClose(); else if(a==="share") wrapShare(); });
+  let tx=null; o.addEventListener("touchstart",e=>{ tx=e.touches[0].clientX; },{passive:true});
+  o.addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>60) wrapGo(dx<0?1:-1); },{passive:true});
+  document.addEventListener("keydown",wrapKey);
+  wrapRender();
+}
+async function wrapShare(){
+  if(!WRAP_ST) return; const W=WRAP_ST.W, cap=t=>t.replace(/^./,m=>m.toUpperCase()), td=today();
+  const endTxt=td<W.Y+"-12-31"&&td.startsWith(W.Y+"-")?`${+td.slice(8,10)}.${+td.slice(5,7)}.${W.Y}`:`31.12.${W.Y}`;
+  const tiles=[];
+  if(W.n) tiles.push({k:"Treenejä",v:String(W.n),s:`${W.days} ${W.days===1?"päivänä":"eri päivänä"}`});
+  if(W.prs) tiles.push({k:"Ennätyksiä",v:String(W.prs),s:"uutta ennätystä"});
+  if(W.logged>=10) tiles.push({k:"Kirjauspäiviä",v:String(W.logged),s:W.run>=3?`pisin putki ${W.run} pv`:"tiedot tallessa"});
+  if(W.topMonth) tiles.push({k:"Vahvin kuukausi",v:cap(W.topMonth.name),s:`${W.topMonth.n} treeniä`});
+  const secs=W.fav&&W.fav.length?[{t:"Eniten tehdyt liikkeet",lines:W.fav.map(o=>[o.name,`${o.n} ${o.n===1?"kerta":"kertaa"}`])}]:[];
+  try{ const blob=await shareImage({title:`Vuosi ${W.Y}`,range:`1.1.–${endTxt}`,tiles,secs,foot:"Hyvin tehty. Ensi vuonna taas."});
+    await shareBlob(blob,`jarkale-vuosi-${W.Y}.png`,`Vuosi ${W.Y}`);
+  }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
+}
+function wrapCardHTML(){
+  const Y=wrapYear(); if(!Y) return "";
+  try{ if(localStorage.getItem("jarkale-wrap-"+Y)) return ""; }catch(_){ return ""; }
+  if(!wrapData(Y).ok) return "";
+  return `<div class="tw" id="wrap-card"><span class="ic">${ico("sparkle",20)}</span><div class="t"><div class="n">Vuosi ${Y} Järkäleessä</div><div class="s">Katso, mitä sait aikaan</div></div><button class="tr-go" onclick="wrapOpen(${Y})">Näytä</button><button class="tr-pill" style="min-width:42px;padding-left:0;padding-right:0" aria-label="Ohita" onclick="wrapDismiss(${Y})">×</button></div>`;
+}
+function wrapDismiss(Y){ try{ localStorage.setItem("jarkale-wrap-"+Y,"1"); }catch(_){} haptic(8); renderNewsCard(); if(S.tab==="treeni"&&GU.mode==="home") renderGym(); }
+function renderWrapSettings(){
+  const el=document.getElementById("wrap-set"); if(!el) return;
+  const Y=wrapYear(true); if(!Y||!wrapData(Y).ok){ el.innerHTML=""; return; }
+  el.innerHTML=`<div class="tw"><span class="ic">${ico("sparkle",20)}</span><div class="t"><div class="n">Vuosi ${Y} Järkäleessä</div><div class="s">Katso, mitä sait aikaan</div></div><button class="tr-go" onclick="wrapOpen(${Y})">Näytä</button></div>`;
+}
 // Kuukauden 1.–3. päivänä kerran: ehdotus jakaa edellinen kuukausi (Treeni-etusivu)
 function monthShareCardHTML(){
   const d=+today().slice(8,10); if(d>3) return ""; const c=monthChoices(); if(!c.prevN) return "";
@@ -12319,8 +12460,8 @@ function newsPending(){
 }
 // v2.18.120: sama kortti myös Treeni-kodissa – pelkkää treeniä kirjaava aloittaa Treeni-välilehdeltä eikä näe Kirjaa-näkymää
 function newsCardHTML(){
-  const list=newsPending(); if(!list.length) return surveyCardHTML();
-  return `<div class="news-card"><span class="nk">Uutta Järkäleessä</span>
+  const wc=wrapCardHTML(), list=newsPending(); if(!list.length) return wc+surveyCardHTML();
+  return wc+`<div class="news-card"><span class="nk">Uutta Järkäleessä</span>
     ${list.map(n=>`<div class="ni"><b>${n.title}</b><p>${n.text}</p>${n.act?`<button onclick="newsGo('${n.go}')">${n.act} ›</button>`:""}</div>`).join("")}
     <div class="na"><a href="esittely.html#uutta" target="_blank" rel="noopener">Lue lisää</a><button class="tr-go" onclick="newsDismiss()">Selvä</button></div></div>`;
 }
@@ -12660,6 +12801,7 @@ window.addEventListener("popstate",e=>{
   if(NAV_PENDING){ NAV_PENDING=false; NAV_LEN=jk; navUpdate(); return; }
   // Käyttäjän takaisin-ele: noustaan taso ylöspäin
   NAV_LEN=jk;
+  if(typeof wrapClose==="function"&&wrapClose()){ navUpdate(); return; }   // vuosikooste auki: takaisin sulkee sen
   if(S.tab==="treeni"&&GU.mode!=="home"){ gBack(); } // v2.18.184: sama paluu kuin Takaisin-napilla (liikkeen sivulta listan kohtaan)
   else if(S.tab!=="log") setTab("log");
   navUpdate();
