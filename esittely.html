@@ -167,7 +167,6 @@ p{max-width:52ch;color:var(--mu);}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Aiemman treenihistorian voi tuoda Strongista tai Hevystä.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ohjelma on sinun tai valmentajasi. Järkäle pitää kirjaa, ei neuvo.</span></li>
       </ul>
-      <p style="margin-top:24px">Ei ohjelmaa vielä? <a class="lnk" href="ohjelmat.html">Katso Järkäleen omat ohjelmat</a></p>
     </div>
     <div class="pp" aria-label="Esimerkki: valmentajan viesti ja Järkäleen tunnistama ohjelma">
       <p class="step-l"><span>1</span>Kopioit tämän tekstin, esimerkiksi valmentajan viestistä</p>
@@ -193,6 +192,32 @@ Ranskalainen punnerrus 2 x max</div>
         <div class="ex"><span class="xn">Ranskalainen punnerrus</span><span class="xg">2 × max</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<style>
+.progs{background:var(--s1);border-block:1px solid var(--line);}
+.progs .w{display:grid;gap:22px;}
+.progs .pg{display:grid;gap:14px;margin-top:10px;}
+.progs .pc{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;transition:border-color .15s;}
+.progs .pc:hover{border-color:var(--y);}
+.progs .pc b{display:block;font-size:24px;font-weight:800;font-stretch:80%;line-height:1.15;}
+.progs .pc p{margin-top:8px;font-size:16px;line-height:1.5;}
+.progs ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:18px;}
+.progs ol li{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:650;}
+.progs ol i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#111;font-style:normal;font-weight:800;font-size:14px;}
+@media (min-width:860px){.progs .pg{grid-template-columns:1.5fr 1fr 1fr;gap:18px;}}
+</style>
+<section class="sec progs" id="ohjelmat" aria-labelledby="h-j">
+  <div class="w">
+    <h2 id="h-j">Ei ohjelmaa vielä? Ota Järkäleen oma</h2>
+    <p class="big">Järkäle alkoi penkkiohjelmasta. Nyt omia ohjelmia on kuusi. Valitse sopiva, kopioi teksti ja liitä se sovellukseen. Painot valitset itse.</p>
+    <div class="pg">
+      <a class="pc" href="ohjelmat.html#penkki"><b>Järkäle-penkki</b><p>Neljä osaa, 22 viikkoa. Ensin toistoja ja tekniikkaa, lopuksi uusi maksimi.</p><ol><li><i>1</i>Perusta</li><li><i>2</i>Louhinta</li><li><i>3</i>Järkäle</li><li><i>4</i>Hionta</li></ol></a>
+      <a class="pc" href="ohjelmat.html#murikka"><b>Murikka</b><p>Koko keho kahdella vuorottelevalla treenillä. Pääosassa olkapäät, rinta ja selkä.</p></a>
+      <a class="pc" href="ohjelmat.html#lohkare"><b>Lohkare</b><p>Koko keho kolmella treenillä. Enemmän sarjoja ja jokaisella treenillä oma pääosa.</p></a>
+    </div>
+    <div><a class="go" href="ohjelmat.html">Katso ohjelmat</a></div>
   </div>
 </section>
 
