@@ -2544,7 +2544,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.300</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.301</span>
       </div>
     </div>
   </div>
@@ -2609,9 +2609,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.300", d:"joulukuu 2026", items:[
-    "Aamupainon i-nappi otsikon perässä samalla rivillä (ennen iso laatikko rivittyi otsikon alle omalle rivilleen, ja kortti venyi). Kapeimmilla puhelimilla (noin 360 px), joilla nappi ei mahdu viereen pinoamatta rivejä, nappi jää pois ja otsikko itse avaa ohjeen (pisteviiva otsikon alla).",
-    "Kirjaa-näkymän riviasettelu mittaa leveydet nyt oikein myös, kun puhelimessa on Vähennä liikettä -asetus päällä: asetus teki jokaisesta tyylimuutoksesta lyhyen siirtymän, ja heti luettu leveys oli vielä vanha. Mittauksen ajaksi siirtymät ovat pois. Testit: test-polish.js, test-logfit.js."
+  {v:"2.18.301", d:"joulukuu 2026", items:[
+    "Aamupainon muutosrivi (7 pv ka tai muutos eilisestä): luku, yksikkö ja nuoli pysyvät yhdessä. Ennen kapeassa otsikkosarakkeessa nuoli saattoi jäädä yksin omalle rivilleen. Testi: test-polish.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -4440,13 +4439,14 @@ function renderSteppers() {
       const dayCol=Math.abs(dayDiff)<0.3?"var(--dim)":"var(--text)"; // v2.18.150: ei arvottavaa väriä
       maEl.style.display="inline";
       const arrow=Math.abs(dayDiff)<0.1?"→":dayDiff>0?"↑ +":"↓ ";
-      maEl.innerHTML=arrow+`<span style="color:${dayCol};font-weight:600">${Math.abs(dayDiff)===0?"sama":String(Math.abs(dayDiff)).replace(".",",")+" kg eilisestä"}</span><span style="color:var(--dim)">${maStr}</span>`;
+      // v2.18.301: luku, yksikkö ja nuoli pysyvät yhdessä (ennen nuoli saattoi jäädä yksin omalle rivilleen kapeassa otsikkosarakkeessa)
+      maEl.innerHTML=Math.abs(dayDiff)===0?`→ <span style="color:${dayCol};font-weight:600">sama</span>`:`<span style="white-space:nowrap">${arrow}<span style="color:${dayCol};font-weight:600">${String(Math.abs(dayDiff)).replace(".",",")}\u00a0kg</span></span> eilisestä<span style="color:var(--dim)">${maStr}</span>`;
     } else if(ma!==null&&S.weight!=null){ // pelkkä ka ilman päivän arvoa näkyy jo viikkokortissa
       const diff=S.weight!=null?+(S.weight-ma).toFixed(1):null;
       const arrow=diff===null?"":diff>0.3?" ↑":diff<-0.3?" ↓":" →";
       const col=diff===null||Math.abs(diff)<=0.3?"var(--dim)":"var(--text)"; // v2.18.150: ei arvottavaa väriä
       maEl.style.display="inline";
-      maEl.innerHTML=`7 pv ka <span style="color:${col};font-weight:600">${ma} kg${arrow}</span>`;
+      maEl.innerHTML=`7 pv ka <span style="color:${col};font-weight:600;white-space:nowrap">${ma}\u00a0kg${arrow.replace(" ","\u00a0")}</span>`;
     } else {
       maEl.style.display="none";
     }
