@@ -65,7 +65,7 @@ pre{font:400 14px/1.6 "Archivo",system-ui,sans-serif;white-space:pre-wrap;overfl
 .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;} .dh h3{font-stretch:80%;font-weight:800;font-size:21px;} .dh span{font-size:13px;color:var(--mu);white-space:nowrap;}
 .ex{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;margin:6px 0;border-radius:12px;background:var(--s1);box-shadow:0 0 0 1px var(--line);font-size:15px;}
 .xn{display:grid;gap:2px;font-weight:600;} .xn i{font-style:normal;font-weight:400;font-size:13px;color:var(--mu);} .xg{color:var(--y);font-weight:750;white-space:nowrap;font-size:14px;padding-top:1px;}
-.wks{list-style:none;display:grid;gap:9px;} .wks li{display:grid;grid-template-columns:42px 1fr 98px;gap:10px;align-items:center;font-size:14px;color:var(--mu);}
+.wks{list-style:none;display:grid;gap:9px;} .wks li{display:grid;grid-template-columns:64px 1fr 98px;gap:10px;align-items:center;font-size:14px;color:var(--mu);}
 .wks .tr{height:14px;border-radius:4px;background:var(--s1);overflow:hidden;} .wks i{display:block;height:100%;background:var(--y);border-radius:4px;} .wks i.lo{background:#6d7278;} .wks b{color:var(--tx);display:inline-block;min-width:32px;} .wks .rp{white-space:nowrap;}
 .cap{font-size:14px;margin-top:14px;}
 .start{list-style:none;display:grid;gap:16px;margin-top:24px;max-width:36em;} .start li{display:grid;grid-template-columns:30px 1fr;gap:12px;color:var(--mu);font-size:17px;} .start b{color:var(--tx);} .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--y);color:#111;font-weight:800;font-size:15px;}
@@ -92,6 +92,9 @@ section[id]{scroll-margin-top:26px;}
 .pick .q{color:var(--y);font-weight:700;font-size:18px;} .pick b{color:var(--tx);font-size:30px;line-height:1;font-stretch:75%;font-weight:820;} .pick .m{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;} .pick i{font-style:normal;font-size:14px;color:var(--tx);padding:4px 10px;border-radius:8px;background:var(--s1);box-shadow:0 0 0 1px var(--line);}
 @media (min-width:900px){.pick ul{grid-template-columns:repeat(3,1fr);gap:18px;} .pick a{padding:26px;} .pick b{font-size:38px;} .bar .w{justify-content:flex-start;gap:36px;}}
 @media (max-width:374px){.bar a{font-size:14px;}}
+.ryt{display:grid;gap:24px;margin-top:44px;} .ryt h3{font-size:clamp(26px,3vw,36px);font-stretch:75%;font-weight:820;line-height:1.05;margin-bottom:12px;} .ryt p{max-width:44ch;}
+.ryt ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-self:center;} .ryt li{display:grid;justify-items:center;gap:8px;font-size:13px;color:var(--mu);} .ryt li b{display:grid;place-items:center;width:100%;max-width:64px;aspect-ratio:1;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:20px;font-weight:800;} .ryt .t{color:var(--tx);} .ryt .t b{background:var(--y);color:#111;box-shadow:none;}
+@media (min-width:900px){.ryt{grid-template-columns:1fr 1fr;gap:72px;margin-top:64px;}}
 </style>
 </head>
 <body>
@@ -102,7 +105,7 @@ section[id]{scroll-margin-top:26px;}
   <p><b style="color:var(--tx)">Vahva penkki ja leveä yläkroppa.</b> Kuusi ohjelmaa, joissa painotus on olkapäissä, rinnassa ja selässä. Jalatkin treenataan. Kopioi ohjelma, liitä se Järkäleeseen ja aloita.</p></div>
 </section>
 <nav class="bar" aria-label="Ohjelmat"><div class="w"><a href="#penkki">Penkki</a><a href="#murikka">Murikka</a><a href="#lohkare">Lohkare</a><a href="#lammittely">Lämmittely</a><a href="#ohje">Ohje</a></div></nav>
-<section class="sec pick" id="valitse" aria-labelledby="h-v"><div class="w"><h2 id="h-v">Valitse ohjelma</h2><ul><li><a href="#penkki"><span class="q">Jumittaako penkki?</span><b>Järkäle-penkki</b><span class="d">Niin jumitti minullakin. Siksi tein tämän ohjelman. Neljä osaa, 22 viikkoa ja yksi selkeä tavoite: enemmän kiloja penkkiin.</span><span class="m"><i>3 treeniä viikossa</i></span></a></li><li><a href="#murikka"><span class="q">Yksinkertainen on kaunista.</span><b>Murikka</b><span class="d">Kokovartalotreeniä kaikessa yksinkertaisuudessaan. Kaksi vuorottelevaa treeniä, seitsemän liikettä kerrallaan ja kaikki olennainen lihaskasvua ajatellen.</span><span class="m"><i>2–3 treeniä viikossa</i></span></a></li><li><a href="#lohkare"><span class="q">Murikkamaxxing.</span><b>Lohkare</b><span class="d">Leveämmät hartiat, paksumpi selkä ja isompi rinta. Kolme kokovartalotreeniä viikossa, jokaisessa oma painotuksensa. Jalkojakaan ei ole unohdettu. Sopii sinulle, joka olet treenannut jo pidempään.</span><span class="m"><i>3 treeniä viikossa</i></span></a></li></ul></div></section>
+<section class="sec pick" id="valitse" aria-labelledby="h-v"><div class="w"><h2 id="h-v">Valitse ohjelma</h2><ul><li><a href="#penkki"><span class="q">Jumittaako penkki?</span><b>Järkäle-penkki</b><span class="d">Niin jumitti minullakin. Siksi tein tämän ohjelman. Neljä osaa, 65 treeniä ja yksi selkeä tavoite: enemmän kiloja penkkiin.</span><span class="m"><i>Joka toinen päivä</i><i>4–5 kuukautta</i></span></a></li><li><a href="#murikka"><span class="q">Yksinkertainen on kaunista.</span><b>Murikka</b><span class="d">Kokovartalotreeniä kaikessa yksinkertaisuudessaan. Kaksi vuorottelevaa treeniä, seitsemän liikettä kerrallaan ja kaikki olennainen lihaskasvua ajatellen.</span><span class="m"><i>Joka toinen päivä</i><i>15 sarjaa treenissä</i></span></a></li><li><a href="#lohkare"><span class="q">Murikkamaxxing.</span><b>Lohkare</b><span class="d">Leveämmät hartiat, paksumpi selkä ja isompi rinta. Kolme vuorottelevaa kokovartalotreeniä, jokaisessa oma painotuksensa. Jalkojakaan ei ole unohdettu. Sopii sinulle, joka olet treenannut jo pidempään.</span><span class="m"><i>Joka toinen päivä</i><i>19–20 sarjaa treenissä</i></span></a></li></ul><div class="ryt"><div><h3>Unohda viikonpäivät.</h3><p>En ole koskaan ajatellut treenejä viikkoina. Teen seuraavan treenin, kun olen palautunut edellisestä, yleensä joka toinen päivä. Jos väliin tulee ylimääräinen lepopäivä, mikään ei mene pilalle. Jatka siitä, mihin jäit.</p></div><ol aria-label="Esimerkki: treeni A, lepo, treeni B, lepo, treeni C, lepo"><li class="t"><b>A</b><span>Treeni</span></li><li><b></b><span>Lepo</span></li><li class="t"><b>B</b><span>Treeni</span></li><li><b></b><span>Lepo</span></li><li class="t"><b>C</b><span>Treeni</span></li><li><b></b><span>Lepo</span></li></ol></div></div></section>
 <section class="sec" aria-labelledby="h-t"><div class="w two st">
   <h2 id="h-t">Kaikki alkoi penkistä</h2>
   <div><p class="pull">Järkäle ei alkanut sovelluksesta. Se alkoi penkkiohjelmasta.</p>
@@ -121,492 +124,492 @@ section[id]{scroll-margin-top:26px;}
   <div class="parsed oth"><div class="dh"><h3>Nousevat sarjat</h3><span>ennen penkkiä</span></div><div class="ex"><span class="xn">Tyhjä tanko</span><span class="xg">10</span></div><div class="ex"><span class="xn">50 %<i>Esimerkki: työpaino 60 kg, siis 30 kg</i></span><span class="xg">5</span></div><div class="ex"><span class="xn">70 %<i>42,5 kg</i></span><span class="xg">3</span></div><div class="ex"><span class="xn">85 %<i>50 kg</i></span><span class="xg">1</span></div><p class="cap">Prosentit ovat päivän työpainosta, eivät maksimista. Jos työpaino on lähellä tyhjää tankoa, tangolla tehty sarja riittää. Muissa isoissa liikkeissä tee yksi tai kaksi kevyempää sarjaa.</p></div></div></details>
 </div></section>
 <section class="sec alt" id="penkki" aria-labelledby="h-b"><div class="w two">
-  <div><h2 id="h-b">Järkäle-penkki</h2><p class="big">Neljä osaa, 22 viikkoa. Ensin toistoja, sitten tekniikoita, sitten painoa.</p><p>Jokainen osa on oma ohjelmansa. Aloita Perustasta, tai jos penkki jo sujuu, suoraan Louhinnasta.</p><p style="margin-top:16px">Yksi sääntö kulkee läpi kaikkien osien: jokainen toisto tehdään samalla tavalla. Pysäytä tanko rinnalle ja punnerra se räjähtävästi ylös.</p></div>
-  <ol class="path"><li><a href="#perusta"><span class="num">1</span><span><b>Perusta</b>Tuhat hyvää toistoa</span><i>8 vk</i></a></li><li><a href="#louhinta"><span class="num">2</span><span><b>Louhinta</b>Uudet tekniikat</span><i>6 vk</i></a></li><li><a href="#jarkale"><span class="num">3</span><span><b>Järkäle</b>Raskaat painot</span><i>5 vk</i></a></li><li><a href="#hionta"><span class="num">4</span><span><b>Hionta</b>Viimeistely ja maksimitesti</span><i>3 vk</i></a></li></ol>
+  <div><h2 id="h-b">Järkäle-penkki</h2><p class="big">Neljä osaa, 65 treeniä. Ensin toistoja, sitten tekniikoita, sitten painoa.</p><p>Yksi kierros on kolme treeniä: A, B ja C. Joka toinen päivä treenaten koko ohjelmaan menee 4–5 kuukautta. Jokainen osa on oma ohjelmansa. Aloita Perustasta, tai jos penkki jo sujuu, suoraan Louhinnasta.</p><p style="margin-top:16px">Yksi sääntö kulkee läpi kaikkien osien: jokainen toisto tehdään samalla tavalla. Pysäytä tanko rinnalle ja punnerra se räjähtävästi ylös.</p></div>
+  <ol class="path"><li><a href="#perusta"><span class="num">1</span><span><b>Perusta</b>Tuhat hyvää toistoa</span><i>24 treeniä</i></a></li><li><a href="#louhinta"><span class="num">2</span><span><b>Louhinta</b>Uudet tekniikat</span><i>18 treeniä</i></a></li><li><a href="#jarkale"><span class="num">3</span><span><b>Järkäle</b>Raskaat painot</span><i>15 treeniä</i></a></li><li><a href="#hionta"><span class="num">4</span><span><b>Hionta</b>Viimeistely ja maksimitesti</span><i>8 treeniä</i></a></li></ol>
 </div></section>
 <section class="sec alt" style="border-top:0" id="perusta" aria-labelledby="h-p"><div class="w two">
   <div><p class="sum">Järkäle-penkki · osa 1/4</p><h2 id="h-p">Perusta</h2>
     <p class="big">Tuhat hyvää penkkitoistoa.</p>
-    <p>Sinulle, joka olet käynyt salilla jonkin aikaa ja haluat oppia penkkaamaan kunnolla. Neljä ensimmäistä viikkoa paino pysyy samana ja toistot lisääntyvät.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>8 viikkoa, 3 treeniä viikossa, 4 liikettä treenissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Aloita painolla, jolla jaksaisit noin 20 toistoa.</span></li></ul>
+    <p>Sinulle, joka olet käynyt salilla jonkin aikaa ja haluat oppia penkkaamaan kunnolla. Neljällä ensimmäisellä kierroksella paino pysyy samana ja toistot lisääntyvät.</p>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>8 kierrosta eli 24 treeniä, 4 liikettä treenissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Aloita painolla, jolla jaksaisit noin 20 toistoa.</span></li></ul>
     
     <div class="copy"><button class="go" type="button" data-copy="t-p">Kopioi Perusta</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 2–3 toistoa varaa (RIR 2–3, RPE 7–8). Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jalat tukevasti lattiassa, lavat yhdessä ja alhaalla. Lyhyt pysäytys rinnalla joka toistossa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tekniikka hajoaa, lopeta sarja ja kevennä painoa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää penkkisarjojen välissä 2–3 minuuttia, muissa 1–2.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Paino pysyy samana neljä viikkoa, jotta opit liikkeen etkä jahtaa kiloja. Liikkeitä on vain neljä, jotta voimat riittävät penkkiin. Selkäliike on joka treenissä, koska vahva selkä antaa penkkiin tukevan alustan.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 2–3 toistoa varaa (RIR 2–3, RPE 7–8). Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jalat tukevasti lattiassa, lavat yhdessä ja alhaalla. Lyhyt pysäytys rinnalla joka toistossa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tekniikka hajoaa, lopeta sarja ja kevennä painoa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää penkkisarjojen välissä 2–3 minuuttia, muissa 1–2.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Paino pysyy samana neljä kierrosta, jotta opit liikkeen etkä jahtaa kiloja. Liikkeitä on vain neljä, jotta voimat riittävät penkkiin. Selkäliike on joka treenissä, koska vahva selkä antaa penkkiin tukevan alustan.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-p" tabindex="0">Ohjelman nimi: Perusta
 
-Tuhat hyvää toistoa penkkipunnerrusta kahdeksassa viikossa. Treenaa kolmesti viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
-Aloita painolla, jolla jaksaisit noin 20 toistoa. Viikoilla 1–4 paino pysyy samana ja vain toistot lisääntyvät.
+Tuhat hyvää toistoa penkkipunnerrusta kahdeksassa kierroksessa. Yksi kierros on treenit A, B ja C. Treenaa joka toinen päivä eli pidä jokaisen treenin välissä lepopäivä. Jos väliin tulee ylimääräinen lepopäivä, jatka siitä, mihin jäit.
+Aloita painolla, jolla jaksaisit noin 20 toistoa. Kierroksilla 1–4 paino pysyy samana ja vain toistot lisääntyvät.
 Pidä jokainen toisto samanlaisena: jalat tukevasti lattiassa, lavat yhdessä ja alhaalla, tanko hallitusti rintaan, lyhyt pysäytys ja ylös.
 Jos tekniikka hajoaa, lopeta sarja ja kevennä painoa.
 Muissa liikkeissä teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.
 Lepää penkkisarjojen välissä 2–3 minuuttia ja muissa liikkeissä 1–2 minuuttia.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
-Viikko 1 · A
+Kierros 1 · A
 Penkkipunnerrus 3 x 10 (Paino, jolla jaksaisit noin 20 toistoa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 1 · B
+Kierros 1 · B
 Penkkipunnerrus 3 x 10 (Paino, jolla jaksaisit noin 20 toistoa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 1 · C
+Kierros 1 · C
 Penkkipunnerrus 3 x 10 (Paino, jolla jaksaisit noin 20 toistoa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 2 · A
-Penkkipunnerrus 3 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 2 · A
+Penkkipunnerrus 3 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 2 · B
-Penkkipunnerrus 3 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 2 · B
+Penkkipunnerrus 3 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 2 · C
-Penkkipunnerrus 3 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 2 · C
+Penkkipunnerrus 3 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 3 · A
-Penkkipunnerrus 4 x 10 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 3 · A
+Penkkipunnerrus 4 x 10 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 3 · B
-Penkkipunnerrus 4 x 10 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 3 · B
+Penkkipunnerrus 4 x 10 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 3 · C
-Penkkipunnerrus 4 x 10 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 3 · C
+Penkkipunnerrus 4 x 10 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 4 · A
-Penkkipunnerrus 4 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 4 · A
+Penkkipunnerrus 4 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 4 · B
-Penkkipunnerrus 4 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 4 · B
+Penkkipunnerrus 4 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 4 · C
-Penkkipunnerrus 4 x 12 (Sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 4 · C
+Penkkipunnerrus 4 x 12 (Sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 5 · A
-Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 5 · A
+Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 5 · B
-Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 5 · B
+Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 5 · C
-Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin viikolla 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 5 · C
+Penkkipunnerrus 3 x 10 (Kevennys, sama paino kuin kierroksella 1. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 6 · A
-Penkkipunnerrus 5 x 10 (Nosta hieman, jos viikko 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 6 · A
+Penkkipunnerrus 5 x 10 (Nosta hieman, jos kierros 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 6 · B
-Penkkipunnerrus 5 x 10 (Nosta hieman, jos viikko 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 6 · B
+Penkkipunnerrus 5 x 10 (Nosta hieman, jos kierros 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 6 · C
-Penkkipunnerrus 5 x 10 (Nosta hieman, jos viikko 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
+Kierros 6 · C
+Penkkipunnerrus 5 x 10 (Nosta hieman, jos kierros 4 meni puhtaasti. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 7 · A
+Kierros 7 · A
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 7 · B
+Kierros 7 · B
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 7 · C
+Kierros 7 · C
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)
 
-Viikko 8 · A
+Kierros 8 · A
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Takaolkapäät laitteessa 2 x 12-15 (RIR 2–3)
 
-Viikko 8 · B
+Kierros 8 · B
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Ylätalja 3 x 10-12 (RIR 2–3)
 Reiden koukistus 3 x 10-12 (RIR 2–3)
 Vatsarutistus taljassa 2 x 10-15 (RIR 2–3)
 
-Viikko 8 · C
+Kierros 8 · C
 Penkkipunnerrus 5 x 10 (2–3 toistoa jää varaa. Lämmittele ensin: 10 ja 5 toistoa kevyemmällä)
 Alatalja 3 x 10-12 (RIR 2–3)
 Jalkaprässi 3 x 10-12 (RIR 2–3)
 Hauiskääntö käsipainoilla 2 x 10-12 (RIR 2–3)</pre></details></div>
-  <details class="cd"><summary>Viikot ja liikkeet</summary><div class="cards"><div class="parsed" style="padding-bottom:20px"><div class="dh"><h3>Penkkitoistoja viikossa</h3><span>yhteensä 1 002</span></div><ol class="wks" style="margin-top:14px"><li><span class="wk">Vk 1</span><span class="tr"><i style="width:60%"></i></span><span class="rp"><b>90</b> 3 × 10</span></li><li><span class="wk">Vk 2</span><span class="tr"><i style="width:72%"></i></span><span class="rp"><b>108</b> 3 × 12</span></li><li><span class="wk">Vk 3</span><span class="tr"><i style="width:80%"></i></span><span class="rp"><b>120</b> 4 × 10</span></li><li><span class="wk">Vk 4</span><span class="tr"><i style="width:96%"></i></span><span class="rp"><b>144</b> 4 × 12</span></li><li><span class="wk">Vk 5</span><span class="tr"><i style="width:60%" class=lo></i></span><span class="rp"><b>90</b> 3 × 10</span></li><li><span class="wk">Vk 6</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li><li><span class="wk">Vk 7</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li><li><span class="wk">Vk 8</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li></ol><p class="cap">Oikealla toistot viikossa ja sarjat yhdessä treenissä. Viikko 5 on kevennys.</p></div>
-  <div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–15</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Vatsarutistus taljassa</span><span class="xg">2 × 10–15</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 10–12</span></div><p class="cap">Samat liikkeet joka viikko.</p></div></div></details>
+  <details class="cd"><summary>Kierrokset ja liikkeet</summary><div class="cards"><div class="parsed" style="padding-bottom:20px"><div class="dh"><h3>Penkkitoistoja kierroksessa</h3><span>yhteensä 1 002</span></div><ol class="wks" style="margin-top:14px"><li><span class="wk">Kierros 1</span><span class="tr"><i style="width:60%"></i></span><span class="rp"><b>90</b> 3 × 10</span></li><li><span class="wk">Kierros 2</span><span class="tr"><i style="width:72%"></i></span><span class="rp"><b>108</b> 3 × 12</span></li><li><span class="wk">Kierros 3</span><span class="tr"><i style="width:80%"></i></span><span class="rp"><b>120</b> 4 × 10</span></li><li><span class="wk">Kierros 4</span><span class="tr"><i style="width:96%"></i></span><span class="rp"><b>144</b> 4 × 12</span></li><li><span class="wk">Kierros 5</span><span class="tr"><i style="width:60%" class=lo></i></span><span class="rp"><b>90</b> 3 × 10</span></li><li><span class="wk">Kierros 6</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li><li><span class="wk">Kierros 7</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li><li><span class="wk">Kierros 8</span><span class="tr"><i style="width:100%"></i></span><span class="rp"><b>150</b> 5 × 10</span></li></ol><p class="cap">Oikealla toistot kierroksessa ja sarjat yhdessä treenissä. Kierros 5 on kevennys.</p></div>
+  <div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–15</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Vatsarutistus taljassa</span><span class="xg">2 × 10–15</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 10–12</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 10–12</span></div><p class="cap">Samat liikkeet joka kierroksella.</p></div></div></details>
 </div></section>
 <section class="sec" id="louhinta" aria-labelledby="h-louhinta"><div class="w two">
   <div><p class="sum">Järkäle-penkki · osa 2/4</p><h2 id="h-louhinta">Louhinta</h2>
     <p class="big">Kolme uutta penkkitekniikkaa, yksi kerrallaan.</p><p>Sinulle, jolta penkki sujuu ja joka haluaa siihen lisää voimaa. Mukaan tulevat stoppipenkki, kapea penkki ja nopeuspenkki.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>6 viikkoa, 3 treeniä viikossa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ensimmäinen treeni alkaa kovalla viitosella: viisi toistoa, joista jää yksi varaa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
-    <div class="calc" data-calc="louhinta"><label for="c-louhinta">Viikon 1 kova viitonen</label><p>Tee ensimmäinen treeni ja kirjoita kovan viitosen paino tähän. Kopioitava ohjelma jatkuu silloin viikon 1 B-treenistä, ja kilot ovat siinä valmiina.</p><div class="cf"><input id="c-louhinta" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-louhinta"><span>kg</span></div><output id="o-louhinta" for="c-louhinta"></output></div>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>6 kierrosta eli 18 treeniä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ensimmäinen treeni alkaa kovalla viitosella: viisi toistoa, joista jää yksi varaa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
+    <div class="calc" data-calc="louhinta"><label for="c-louhinta">Ensimmäinen kova viitonen</label><p>Tee ensimmäinen treeni ja kirjoita kovan viitosen paino tähän. Kopioitava ohjelma jatkuu silloin kierroksen 1 B-treenistä, ja kilot ovat siinä valmiina.</p><div class="cf"><input id="c-louhinta" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-louhinta"><span>kg</span></div><output id="o-louhinta" for="c-louhinta"></output></div>
     <div class="copy"><button class="go" type="button" data-copy="t-louhinta">Kopioi Louhinta</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä isoissa 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tulet suoraan Perustasta, pidä ensin 3–4 lepopäivää.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Maksimiarvio on kovan viitosen paino kertaa 1,2. Järkäleen oma arvio on hieman pienempi, koska se ei tiedä varaan jääneestä toistosta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Viimeisessä treenissä teet saman uudelleen ja näet, paljonko kehityit.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Penkkaat kolmesti viikossa, ja yksi kerta on muita raskaampi. Kaksi muuta opettavat noston eri kohtia: stoppi lähtöä rinnalta, kapea loppuojennusta ja nopeuspenkki räjähtävyyttä. Viimeinen viikko on kevennys, jotta uusi viitonen näyttää, mitä työ tuotti.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä isoissa 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tulet suoraan Perustasta, pidä ensin 3–4 lepopäivää.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Maksimiarvio on kovan viitosen paino kertaa 1,2. Järkäleen oma arvio on hieman pienempi, koska se ei tiedä varaan jääneestä toistosta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Viimeisessä treenissä teet saman uudelleen ja näet, paljonko kehityit.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla kierroksella. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Penkkaat joka treenissä, ja kierroksen A-treeni on raskain. Kaksi muuta opettavat noston eri kohtia: stoppi lähtöä rinnalta, kapea loppuojennusta ja nopeuspenkki räjähtävyyttä. Viimeinen kierros on kevennys, jotta uusi viitonen näyttää, mitä työ tuotti.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-louhinta" tabindex="0">Ohjelman nimi: Louhinta
 
-Järkäle-penkin toinen osa. Kuudessa viikossa opit kolme uutta penkkitekniikkaa ja nostat painoja hallitusti. Treenaa kolmesti viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
+Järkäle-penkin toinen osa. Kuudessa kierroksessa opit kolme uutta penkkitekniikkaa ja nostat painoja hallitusti. Yksi kierros on treenit A, B ja C. Treenaa joka toinen päivä eli pidä jokaisen treenin välissä lepopäivä. Jos väliin tulee ylimääräinen lepopäivä, jatka siitä, mihin jäit.
 Jos tulet suoraan Perustasta, pidä ensin 3–4 lepopäivää.
 Ensimmäisen treenin kovasta sarjasta saat arvion maksimistasi: kerro sarjan paino luvulla 1,2. Laske kaikki prosentit siitä.
 Käytä kovassa sarjassa varmistajaa tai turvarautoja.
 Stoppipenkki opettaa voimaa rinnalta. Pidä tanko paikallaan rinnalla yhden sekunnin ajan ja punnerra vasta sitten.
 Kapea penkki vahvistaa ojentajia ja loppuojennusta. Ota ote noin hartioiden leveydeltä.
 Nopeuspenkki opettaa räjähtävyyttä. Laske tanko hallitusti ja punnerra jokainen toisto niin nopeasti kuin pystyt.
-Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä painoa 5 prosenttia ja jatka siitä.
-Penkissä painon määräävät prosentit. Muissa liikkeissä teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla. Viikolla 6 pidä painot samoina.
+Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla kierroksella. Jos niin käy kahdesti peräkkäin, vähennä painoa 5 prosenttia ja jatka siitä.
+Penkissä painon määräävät prosentit. Muissa liikkeissä teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla. Kierroksella 6 pidä painot samoina.
 Lepää penkkisarjojen välissä 3 minuuttia, nopeuspenkissä 1–2 minuuttia ja muissa liikkeissä 1–2 minuuttia.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
-Viikko 1 · A
+Kierros 1 · A
 Penkkipunnerrus 1 x 5 &amp; 3 x 5 (1. sarja kova, 1 toisto jää varaa. Muut 15 % kevyemmällä. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 8-12 (RIR 1–2)
 Jalkaprässi 3 x 8-12 (RIR 1–2)
 Ojentajat taljassa 2 x 10-15 (RIR 1)
 
-Viikko 1 · B
+Kierros 1 · B
 Stoppipenkki 4 x 4 (65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Ylätalja 3 x 8-12 (RIR 1–2)
 Reiden koukistus 3 x 8-12 (RIR 1)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 1)
 
-Viikko 1 · C
+Kierros 1 · C
 Penkkipunnerrus 3 x 8 (62,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 1–2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 1)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 1)
 
-Viikko 2 · A
+Kierros 2 · A
 Penkkipunnerrus 5 x 5 (70 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 8-12 (RIR 1–2)
 Jalkaprässi 3 x 8-12 (RIR 1–2)
 Ojentajat taljassa 2 x 10-15 (RIR 1)
 
-Viikko 2 · B
+Kierros 2 · B
 Stoppipenkki 4 x 4 (67,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Ylätalja 3 x 8-12 (RIR 1–2)
 Reiden koukistus 3 x 8-12 (RIR 1)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 1)
 
-Viikko 2 · C
+Kierros 2 · C
 Penkkipunnerrus 3 x 8 (65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 1–2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 1)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 1)
 
-Viikko 3 · A
+Kierros 3 · A
 Penkkipunnerrus 5 x 5 (72,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 8-12 (RIR 1–2)
 Jalkaprässi 3 x 8-12 (RIR 1–2)
 Ojentajat taljassa 2 x 10-15 (RIR 1)
 
-Viikko 3 · B
+Kierros 3 · B
 Stoppipenkki 4 x 4 (70 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Ylätalja 3 x 8-12 (RIR 1–2)
 Reiden koukistus 3 x 8-12 (RIR 1)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 1)
 
-Viikko 3 · C
+Kierros 3 · C
 Kapea penkki 3 x 8 (60 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 1–2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 1)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 1)
 
-Viikko 4 · A
+Kierros 4 · A
 Penkkipunnerrus 5 x 5 (75 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 8-12 (RIR 1–2)
 Jalkaprässi 3 x 8-12 (RIR 1–2)
 Ojentajat taljassa 2 x 10-15 (RIR 1)
 
-Viikko 4 · B
+Kierros 4 · B
 Nopeuspenkki 5 x 3 (55 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 4 x 4 (72,5 % maksimista)
 Ylätalja 3 x 8-12 (RIR 1–2)
 Reiden koukistus 3 x 8-12 (RIR 1)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 1)
 
-Viikko 4 · C
+Kierros 4 · C
 Kapea penkki 3 x 8 (62,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 1–2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 1)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 1)
 
-Viikko 5 · A
+Kierros 5 · A
 Penkkipunnerrus 5 x 5 (77,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 8-12 (RIR 1–2)
 Jalkaprässi 3 x 8-12 (RIR 1–2)
 Ojentajat taljassa 2 x 10-15 (RIR 1)
 
-Viikko 5 · B
+Kierros 5 · B
 Nopeuspenkki 6 x 3 (57,5 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 5 x 3 (75 % maksimista)
 Ylätalja 3 x 8-12 (RIR 1–2)
 Reiden koukistus 3 x 8-12 (RIR 1)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 1)
 
-Viikko 5 · C
+Kierros 5 · C
 Kapea penkki 3 x 8 (65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 1–2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 1)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 1)
 
-Viikko 6 · A
+Kierros 6 · A
 Penkkipunnerrus 3 x 5 (Kevennys, 65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 2 x 8-12 (RIR 3)
 Jalkaprässi 2 x 8-12 (RIR 3)
 Ojentajat taljassa 2 x 10-15 (RIR 3)
 
-Viikko 6 · B
+Kierros 6 · B
 Stoppipenkki 2 x 3 (60 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Ylätalja 2 x 8-12 (RIR 3)
 Reiden koukistus 2 x 8-12 (RIR 3)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 3)
 
-Viikko 6 · C
-Penkkipunnerrus 1 x 5 (Kova sarja, 1 toisto jää varaa. Vertaa viikkoon 1. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
+Kierros 6 · C
+Penkkipunnerrus 1 x 5 (Kova sarja, 1 toisto jää varaa. Vertaa kierrokseen 1. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 2 x 8-12 (RIR 3)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 3)
 Hauiskääntö käsipainoilla 2 x 8-15 (RIR 3)</pre></details></div>
-  <details class="cd"><summary>Viikot ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki viikoittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col">Vk</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>1 × 5 + 3 × 5</b><span>kova viitonen</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>65 %</span></div></td><td><div><b>3 × 8</b><span>62,5 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>5 × 5</b><span>70 %</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>67,5 %</span></div></td><td><div><b>3 × 8</b><span>65 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>5 × 5</b><span>72,5 %</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>70 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>60 %</span></div></td></tr><tr><th scope="row">4</th><td><div><b>5 × 5</b><span>75 %</span></div></td><td><div><em>Nopeus</em><b>5 × 3</b><span>55 %</span></div><div><em>Stoppi</em><b>4 × 4</b><span>72,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>62,5 %</span></div></td></tr><tr><th scope="row">5</th><td><div><b>5 × 5</b><span>77,5 %</span></div></td><td><div><em>Nopeus</em><b>6 × 3</b><span>57,5 %</span></div><div><em>Stoppi</em><b>5 × 3</b><span>75 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>65 %</span></div></td></tr><tr><th scope="row">6</th><td><div><b>3 × 5</b><span>65 %</span></div></td><td><div><em>Stoppi</em><b>2 × 3</b><span>60 %</span></div></td><td><div><b>1 × 5</b><span>kova viitonen</span></div></td></tr></tbody></table><p class="cap">Stoppi: tanko sekunnin paikallaan rinnalla. Kapea: ote noin hartioiden leveydeltä. Nopeus: ylös niin räjähtävästi kuin pystyt.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Ojentajat taljassa</span><span class="xg">2 × 10–15</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 8–15</span></div><p class="cap">Viikolla 6 selkä- ja jalkaliikkeissä on yksi sarja vähemmän.</p></div></div></details>
+  <details class="cd"><summary>Kierrokset ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki kierroksittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col" aria-label="Kierros">#</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>1 × 5 + 3 × 5</b><span>kova viitonen</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>65 %</span></div></td><td><div><b>3 × 8</b><span>62,5 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>5 × 5</b><span>70 %</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>67,5 %</span></div></td><td><div><b>3 × 8</b><span>65 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>5 × 5</b><span>72,5 %</span></div></td><td><div><em>Stoppi</em><b>4 × 4</b><span>70 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>60 %</span></div></td></tr><tr><th scope="row">4</th><td><div><b>5 × 5</b><span>75 %</span></div></td><td><div><em>Nopeus</em><b>5 × 3</b><span>55 %</span></div><div><em>Stoppi</em><b>4 × 4</b><span>72,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>62,5 %</span></div></td></tr><tr><th scope="row">5</th><td><div><b>5 × 5</b><span>77,5 %</span></div></td><td><div><em>Nopeus</em><b>6 × 3</b><span>57,5 %</span></div><div><em>Stoppi</em><b>5 × 3</b><span>75 %</span></div></td><td><div><em>Kapea</em><b>3 × 8</b><span>65 %</span></div></td></tr><tr><th scope="row">6</th><td><div><b>3 × 5</b><span>65 %</span></div></td><td><div><em>Stoppi</em><b>2 × 3</b><span>60 %</span></div></td><td><div><b>1 × 5</b><span>kova viitonen</span></div></td></tr></tbody></table><p class="cap">Stoppi: tanko sekunnin paikallaan rinnalla. Kapea: ote noin hartioiden leveydeltä. Nopeus: ylös niin räjähtävästi kuin pystyt.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Ojentajat taljassa</span><span class="xg">2 × 10–15</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 8–15</span></div><p class="cap">Kierroksella 6 selkä- ja jalkaliikkeissä on yksi sarja vähemmän.</p></div></div></details>
 </div></section><section class="sec alt" id="jarkale" aria-labelledby="h-jarkale"><div class="w two">
   <div><p class="sum">Järkäle-penkki · osa 3/4</p><h2 id="h-jarkale">Järkäle</h2>
-    <p class="big">Raskaat painot tutuiksi.</p><p>Sinulle, joka olet tehnyt Louhinnan tai penkannut pidempään. Toistot vähenevät ja paino nousee joka viikko.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>5 viikkoa, 3 treeniä viikossa. Viimeinen viikko on kevennys.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
-    <div class="calc" data-calc="jarkale"><label for="c-jarkale">Louhinnan viimeinen kova viitonen</label><p>Viisi toistoa, joista jäi yksi varaa. Saat jokaisen viikon kilot taulukkoon ja kopioitavaan tekstiin.</p><div class="cf"><input id="c-jarkale" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-jarkale"><span>kg</span></div><output id="o-jarkale" for="c-jarkale"></output></div>
+    <p class="big">Raskaat painot tutuiksi.</p><p>Sinulle, joka olet tehnyt Louhinnan tai penkannut pidempään. Toistot vähenevät ja paino nousee joka kierroksella.</p>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>5 kierrosta eli 15 treeniä. Viimeinen kierros on kevennys.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
+    <div class="calc" data-calc="jarkale"><label for="c-jarkale">Louhinnan viimeinen kova viitonen</label><p>Viisi toistoa, joista jäi yksi varaa. Saat jokaisen kierroksen kilot taulukkoon ja kopioitavaan tekstiin.</p><div class="cf"><input id="c-jarkale" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-jarkale"><span>kg</span></div><output id="o-jarkale" for="c-jarkale"></output></div>
     <div class="copy"><button class="go" type="button" data-copy="t-jarkale">Kopioi Järkäle</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 2 toistoa varaa (RIR 2, RPE 8). Älä vie niitä loppuun asti, jotta voimat riittävät penkkiin.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä maksimiarviota, jonka sait Louhinnan viimeisestä viitosesta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Raskaassa penkissä lepo on 3–5 minuuttia.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Slingshot on vapaaehtoinen. Ohje on tekstissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Toistot vähenevät viidestä kahteen, kun paino nousee 80 prosentista lähelle 90:tä. Näin totut raskaaseen tankoon vähitellen. Muuta työtä on vähemmän kuin Louhinnassa, koska raskaasta penkistä palautuminen kestää pidempään.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 2 toistoa varaa (RIR 2, RPE 8). Älä vie niitä loppuun asti, jotta voimat riittävät penkkiin.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä maksimiarviota, jonka sait Louhinnan viimeisestä viitosesta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos edellinen treeni painaa vielä, pidä toinenkin lepopäivä. Raskaassa penkissä sarjojen väli on 3–5 minuuttia.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Slingshot on vapaaehtoinen. Ohje on tekstissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla kierroksella. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Toistot vähenevät viidestä kahteen, kun paino nousee 80 prosentista lähelle 90:tä. Näin totut raskaaseen tankoon vähitellen. Muuta työtä on vähemmän kuin Louhinnassa, koska raskaasta penkistä palautuminen kestää pidempään.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-jarkale" tabindex="0">Ohjelman nimi: Järkäle
 
-Järkäle-penkin kolmas osa. Viidessä viikossa opit käsittelemään raskaita painoja: toistot vähenevät ja paino nousee. Treenaa kolmesti viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
+Järkäle-penkin kolmas osa. Viidessä kierroksessa opit käsittelemään raskaita painoja: toistot vähenevät ja paino nousee. Yksi kierros on treenit A, B ja C. Treenaa joka toinen päivä. Jos edellinen treeni painaa vielä, pidä toinenkin lepopäivä.
 Laske prosentit maksimiarviosta, jonka sait Louhinnan viimeisestä kovasta sarjasta: sarjan paino kerrotaan luvulla 1,2.
 Jos et tule suoraan Louhinnasta, tee ensin yksi kova viiden toiston sarja, jossa jää yksi toisto varaa, ja lepää sen jälkeen kaksi päivää.
 Jokainen toisto tehdään puhtaasti. Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.
-Slingshot on vapaaehtoinen. Jos sinulla on sellainen, tee raskaan penkin jälkeen kaksi kolmen toiston sarjaa: viikolla 2 noin 90 prosentilla ja viikolla 4 noin 95 prosentilla.
-Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä painoa 5 prosenttia ja jatka siitä.
-Muissa liikkeissä teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla. Älä vie niitä loppuun asti, jotta voimat riittävät penkkiin. Viikolla 5 pidä painot samoina.
+Slingshot on vapaaehtoinen. Jos sinulla on sellainen, tee raskaan penkin jälkeen kaksi kolmen toiston sarjaa: kierroksella 2 noin 90 prosentilla ja kierroksella 4 noin 95 prosentilla.
+Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla kierroksella. Jos niin käy kahdesti peräkkäin, vähennä painoa 5 prosenttia ja jatka siitä.
+Muissa liikkeissä teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla. Älä vie niitä loppuun asti, jotta voimat riittävät penkkiin. Kierroksella 5 pidä painot samoina.
 Lepää raskaassa penkissä 3–5 minuuttia, stoppi- ja kapeassa penkissä 2–3 minuuttia ja muissa 1–2 minuuttia.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
-Viikko 1 · A
+Kierros 1 · A
 Penkkipunnerrus 4 x 5 (80 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 6-10 (RIR 2)
 Jalkaprässi 2 x 6-10 (RIR 2)
 Ojentajat taljassa 2 x 8-12 (RIR 2)
 
-Viikko 1 · B
+Kierros 1 · B
 Nopeuspenkki 6 x 2 (60 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 3 x 4 (75 % maksimista)
 Ylätalja 3 x 6-10 (RIR 2)
 Reiden koukistus 2 x 8-12 (RIR 2)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 2)
 
-Viikko 1 · C
+Kierros 1 · C
 Kapea penkki 3 x 6 (67,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 2)
 Hauiskääntö käsipainoilla 2 x 8-12 (RIR 2)
 
-Viikko 2 · A
+Kierros 2 · A
 Penkkipunnerrus 4 x 4 (82,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 6-10 (RIR 2)
 Jalkaprässi 2 x 6-10 (RIR 2)
 Ojentajat taljassa 2 x 8-12 (RIR 2)
 
-Viikko 2 · B
+Kierros 2 · B
 Nopeuspenkki 6 x 2 (62,5 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 3 x 3 (77,5 % maksimista)
 Ylätalja 3 x 6-10 (RIR 2)
 Reiden koukistus 2 x 8-12 (RIR 2)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 2)
 
-Viikko 2 · C
+Kierros 2 · C
 Kapea penkki 3 x 6 (70 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 2)
 Hauiskääntö käsipainoilla 2 x 8-12 (RIR 2)
 
-Viikko 3 · A
+Kierros 3 · A
 Penkkipunnerrus 4 x 3 (85 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 6-10 (RIR 2)
 Jalkaprässi 2 x 6-10 (RIR 2)
 Ojentajat taljassa 2 x 8-12 (RIR 2)
 
-Viikko 3 · B
+Kierros 3 · B
 Nopeuspenkki 6 x 2 (65 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 3 x 3 (80 % maksimista)
 Ylätalja 3 x 6-10 (RIR 2)
 Reiden koukistus 2 x 8-12 (RIR 2)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 2)
 
-Viikko 3 · C
+Kierros 3 · C
 Kapea penkki 3 x 6 (72,5 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 2)
 Hauiskääntö käsipainoilla 2 x 8-12 (RIR 2)
 
-Viikko 4 · A
+Kierros 4 · A
 Penkkipunnerrus 3 x 2 (87,5–90 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 3 x 6-10 (RIR 2)
 Jalkaprässi 2 x 6-10 (RIR 2)
 Ojentajat taljassa 2 x 8-12 (RIR 2)
 
-Viikko 4 · B
+Kierros 4 · B
 Nopeuspenkki 5 x 2 (65 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 3 x 2 (82,5 % maksimista)
 Ylätalja 3 x 6-10 (RIR 2)
 Reiden koukistus 2 x 8-12 (RIR 2)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 2)
 
-Viikko 4 · C
+Kierros 4 · C
 Kapea penkki 3 x 5 (75 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 3 x 8-12 (RIR 2)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 2)
 Hauiskääntö käsipainoilla 2 x 8-12 (RIR 2)
 
-Viikko 5 · A
+Kierros 5 · A
 Penkkipunnerrus 3 x 3 (Kevennys, 65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 2 x 6-10 (RIR 3)
 Jalkaprässi 2 x 6-10 (RIR 3)
 Ojentajat taljassa 2 x 8-12 (RIR 3)
 
-Viikko 5 · B
+Kierros 5 · B
 Nopeuspenkki 3 x 2 (Kevennys, 55 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 2 x 2 (Kevennys, 65 % maksimista)
 Ylätalja 2 x 6-10 (RIR 3)
 Reiden koukistus 2 x 8-12 (RIR 3)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 3)
 
-Viikko 5 · C
+Kierros 5 · C
 Kapea penkki 2 x 5 (Kevennys, 60 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 2 x 8-12 (RIR 3)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 3)
 Hauiskääntö käsipainoilla 2 x 8-12 (RIR 3)</pre></details></div>
-  <details class="cd"><summary>Viikot ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki viikoittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col">Vk</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>4 × 5</b><span>80 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>3 × 4</b><span>75 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>67,5 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>4 × 4</b><span>82,5 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>62,5 %</span></div><div><em>Stoppi</em><b>3 × 3</b><span>77,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>70 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>4 × 3</b><span>85 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>65 %</span></div><div><em>Stoppi</em><b>3 × 3</b><span>80 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>72,5 %</span></div></td></tr><tr><th scope="row">4</th><td><div><b>3 × 2</b><span>87,5–90 %</span></div></td><td><div><em>Nopeus</em><b>5 × 2</b><span>65 %</span></div><div><em>Stoppi</em><b>3 × 2</b><span>82,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 5</b><span>75 %</span></div></td></tr><tr><th scope="row">5</th><td><div><b>3 × 3</b><span>65 %</span></div></td><td><div><em>Nopeus</em><b>3 × 2</b><span>55 %</span></div><div><em>Stoppi</em><b>2 × 2</b><span>65 %</span></div></td><td><div><em>Kapea</em><b>2 × 5</b><span>60 %</span></div></td></tr></tbody></table><p class="cap">Viikko 4 on ohjelman kovin.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">3 × 6–10</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">2 × 6–10</span></div><div class="ex"><span class="xn">Ojentajat taljassa</span><span class="xg">2 × 8–12</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 6–10</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">2 × 8–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 8–12</span></div><p class="cap">Viikolla 5 selkäliikkeissä on yksi sarja vähemmän.</p></div></div></details>
+  <details class="cd"><summary>Kierrokset ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki kierroksittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col" aria-label="Kierros">#</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>4 × 5</b><span>80 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>3 × 4</b><span>75 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>67,5 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>4 × 4</b><span>82,5 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>62,5 %</span></div><div><em>Stoppi</em><b>3 × 3</b><span>77,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>70 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>4 × 3</b><span>85 %</span></div></td><td><div><em>Nopeus</em><b>6 × 2</b><span>65 %</span></div><div><em>Stoppi</em><b>3 × 3</b><span>80 %</span></div></td><td><div><em>Kapea</em><b>3 × 6</b><span>72,5 %</span></div></td></tr><tr><th scope="row">4</th><td><div><b>3 × 2</b><span>87,5–90 %</span></div></td><td><div><em>Nopeus</em><b>5 × 2</b><span>65 %</span></div><div><em>Stoppi</em><b>3 × 2</b><span>82,5 %</span></div></td><td><div><em>Kapea</em><b>3 × 5</b><span>75 %</span></div></td></tr><tr><th scope="row">5</th><td><div><b>3 × 3</b><span>65 %</span></div></td><td><div><em>Nopeus</em><b>3 × 2</b><span>55 %</span></div><div><em>Stoppi</em><b>2 × 2</b><span>65 %</span></div></td><td><div><em>Kapea</em><b>2 × 5</b><span>60 %</span></div></td></tr></tbody></table><p class="cap">Kierros 4 on ohjelman kovin.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">3 × 6–10</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">2 × 6–10</span></div><div class="ex"><span class="xn">Ojentajat taljassa</span><span class="xg">2 × 8–12</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">3 × 6–10</span></div><div class="ex"><span class="xn">Reiden koukistus</span><span class="xg">2 × 8–12</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">3 × 8–12</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><div class="ex"><span class="xn">Hauiskääntö käsipainoilla</span><span class="xg">2 × 8–12</span></div><p class="cap">Kierroksella 5 selkäliikkeissä on yksi sarja vähemmän.</p></div></div></details>
 </div></section><section class="sec" id="hionta" aria-labelledby="h-hionta"><div class="w two">
   <div><p class="sum">Järkäle-penkki · osa 4/4</p><h2 id="h-hionta">Hionta</h2>
     <p class="big">Final cut: raskaat ykköset ja uusi maksimi.</p><p>Sinulle, joka olet tehnyt Järkäle-osan. Vähän sarjoja, paljon lepoa ja lopuksi testi.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>3 viikkoa. Testi on viikon 3 toinen treeni.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Testaa vain varmistajan kanssa tai turvaraudoissa. Jos nosto epäonnistuu, testi päättyy siihen.</span></li></ul>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>3 kierrosta eli 8 treeniä. Viimeinen treeni on maksimitesti.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Testaa vain varmistajan kanssa tai turvaraudoissa. Jos nosto epäonnistuu, testi päättyy siihen.</span></li></ul>
     <div class="calc" data-calc="hionta"><label for="c-hionta">Louhinnan viimeinen kova viitonen</label><p>Sama luku kuin Järkäle-osassa. Saat kilot taulukkoon ja kopioitavaan tekstiin.</p><div class="cf"><input id="c-hionta" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-hionta"><span>kg</span></div><output id="o-hionta" for="c-hionta"></output></div>
     <div class="copy"><button class="go" type="button" data-copy="t-hionta">Kopioi Hionta</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 3 toistoa varaa (RIR 3, RPE 7), äläkä nosta painoja.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kahdella ensimmäisellä viikolla yksikään nosto ei saa jäädä kesken.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Pidä ennen testiä kaksi tai kolme lepopäivää.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Voima on rakennettu jo aiemmissa osissa. Nyt se otetaan käyttöön. Siksi sarjoja on vähän ja lepoa paljon. Raskaat ykköset opettavat, miltä iso paino tuntuu, ennen kuin testaat.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Muissa liikkeissä jätä 3 toistoa varaa (RIR 3, RPE 7), äläkä nosta painoja.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kahdella ensimmäisellä kierroksella yksikään nosto ei saa jäädä kesken.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Pidä ennen testiä kaksi tai kolme lepopäivää.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Voima on rakennettu jo aiemmissa osissa. Nyt se otetaan käyttöön. Siksi sarjoja on vähän ja lepoa paljon. Raskaat ykköset opettavat, miltä iso paino tuntuu, ennen kuin testaat.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-hionta" tabindex="0">Ohjelman nimi: Hionta
 
-Järkäle-penkin neljäs ja viimeinen osa. Kolmessa viikossa hiot raskaat ykköset ja testaat uuden maksimisi. Tee tämä vasta, kun olet tehnyt Järkäle-osan tai muuten tottunut raskaisiin painoihin.
+Järkäle-penkin neljäs ja viimeinen osa. Kolmessa kierroksessa hiot raskaat ykköset ja testaat uuden maksimisi. Treenaa joka toinen päivä. Jos edellinen treeni painaa vielä, pidä toinenkin lepopäivä. Tee tämä vasta, kun olet tehnyt Järkäle-osan tai muuten tottunut raskaisiin painoihin.
 Laske prosentit samasta maksimiarviosta kuin Järkäle-osassa.
-Kahdella ensimmäisellä viikolla yksikään nosto ei saa jäädä kesken. Jos ykkönen tuntuu tahmealta, vähennä painoa 5 prosenttia.
+Kahdella ensimmäisellä kierroksella yksikään nosto ei saa jäädä kesken. Jos ykkönen tuntuu tahmealta, vähennä painoa 5 prosenttia.
 Pidä ennen maksimitestiä kaksi tai kolme lepopäivää.
 Lämmittele testiin nousevilla sarjoilla: 5 toistoa 50 prosentilla, 3 toistoa 70 prosentilla, 1 toisto 80 prosentilla ja 1 toisto 87,5 prosentilla.
 Testaa vain varmistajan kanssa tai turvaraudoissa. Jos nosto epäonnistuu, testi päättyy siihen.
 Muissa liikkeissä teho on merkitty RIR-lukuna: RIR 3 tarkoittaa, että jaksaisit vielä kolme toistoa. RPE:nä se on 7. Älä nosta niissä painoja, vaan säästä voimat penkkiin.
 Lepää raskaissa ykkösissä ja testissä 3–5 minuuttia ja muissa liikkeissä 1–2 minuuttia.
-Testin jälkeen pidä kevyt viikko. Sitten voit aloittaa uudelleen Louhinnasta uudella maksimillasi.
+Testin jälkeen ota viikko kevyesti. Sitten voit aloittaa uudelleen Louhinnasta uudella maksimillasi.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
-Viikko 1 · A
+Kierros 1 · A
 Penkkipunnerrus 3 x 1 &amp; 2 x 3 (Ykköset 87,5 %, kolmoset 80 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 2 x 8-10 (RIR 3)
 
-Viikko 1 · B
+Kierros 1 · B
 Nopeuspenkki 5 x 2 (60 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 2 x 2 (77,5 % maksimista)
 Ylätalja 2 x 8-10 (RIR 3)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 3)
 
-Viikko 1 · C
+Kierros 1 · C
 Kapea penkki 2 x 5 (70 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 2 x 8-12 (RIR 3)
 Jalkaprässi 2 x 8-10 (RIR 3)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 3)
 
-Viikko 2 · A
+Kierros 2 · A
 Penkkipunnerrus 3 x 1 &amp; 2 x 2 (Ykköset 92,5 %, kakkoset 80 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Tuettu soutu 2 x 8-10 (RIR 3)
 
-Viikko 2 · B
+Kierros 2 · B
 Nopeuspenkki 4 x 2 (60 % maksimista. Lämmittele ensin: 10, 5 ja 3 toistoa nousevalla painolla)
 Stoppipenkki 2 x 1 (80 % maksimista)
 Ylätalja 2 x 8-10 (RIR 3)
 Takaolkapäät laitteessa 2 x 12-20 (RIR 3)
 
-Viikko 2 · C
+Kierros 2 · C
 Kapea penkki 2 x 4 (65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 2 x 8-12 (RIR 3)
 Jalkaprässi 2 x 8-10 (RIR 3)
 Sivuvipunosto taljassa 2 x 12-20 (RIR 3)
 
-Viikko 3 · A
+Kierros 3 · A
 Penkkipunnerrus 3 x 2 (Kevyt, 65 % maksimista. Lämmittele ensin: 10, 5, 3 ja 1 toistoa nousevalla painolla)
 Alatalja 2 x 10-12 (RIR 3)
 
-Viikko 3 · Maksimitesti
+Kierros 3 · Maksimitesti
 Penkkipunnerrus 3 x 1 (92,5 %, 100 % ja ennätysyritys 102,5–105 %. Lämmittely: 5 toistoa 50 %, 3 toistoa 70 %, 1 toisto 80 % ja 1 toisto 87,5 %)</pre></details></div>
-  <details class="cd"><summary>Viikot ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki viikoittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col">Vk</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>3 × 1 + 2 × 3</b><span>87,5 %<br>80 %</span></div></td><td><div><em>Nopeus</em><b>5 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>2 × 2</b><span>77,5 %</span></div></td><td><div><em>Kapea</em><b>2 × 5</b><span>70 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>3 × 1 + 2 × 2</b><span>92,5 %<br>80 %</span></div></td><td><div><em>Nopeus</em><b>4 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>2 × 1</b><span>80 %</span></div></td><td><div><em>Kapea</em><b>2 × 4</b><span>65 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>3 × 2</b><span>65 %</span></div></td><td>–</td><td><div><b>3 × 1</b><span>maksimitesti</span></div></td></tr></tbody></table><p class="cap">Testissä kolme nostoa: 92,5 %, 100 % ja ennätysyritys 102,5–105 %.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">2 × 8–10</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">2 × 8–10</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">2 × 8–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">2 × 8–10</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><p class="cap">Viikolla 3 tehdään penkin lisäksi vain alatalja, eikä testipäivänä muuta.</p></div></div></details>
+  <details class="cd"><summary>Kierrokset ja liikkeet</summary><div class="cards"><div class="parsed pct"><div class="dh"><h3>Penkki kierroksittain</h3><span>% maksimista</span></div><table><thead><tr><th scope="col" aria-label="Kierros">#</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">1</th><td><div><b>3 × 1 + 2 × 3</b><span>87,5 %<br>80 %</span></div></td><td><div><em>Nopeus</em><b>5 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>2 × 2</b><span>77,5 %</span></div></td><td><div><em>Kapea</em><b>2 × 5</b><span>70 %</span></div></td></tr><tr><th scope="row">2</th><td><div><b>3 × 1 + 2 × 2</b><span>92,5 %<br>80 %</span></div></td><td><div><em>Nopeus</em><b>4 × 2</b><span>60 %</span></div><div><em>Stoppi</em><b>2 × 1</b><span>80 %</span></div></td><td><div><em>Kapea</em><b>2 × 4</b><span>65 %</span></div></td></tr><tr><th scope="row">3</th><td><div><b>3 × 2</b><span>65 %</span></div></td><td>–</td><td><div><b>3 × 1</b><span>maksimitesti</span></div></td></tr></tbody></table><p class="cap">Testissä kolme nostoa: 92,5 %, 100 % ja ennätysyritys 102,5–105 %.</p></div><div class="parsed oth"><div class="dh"><h3>Muut liikkeet</h3><span>penkin jälkeen</span></div><h4>Treeni A</h4><div class="ex"><span class="xn">Tuettu soutu</span><span class="xg">2 × 8–10</span></div><h4>Treeni B</h4><div class="ex"><span class="xn">Ylätalja</span><span class="xg">2 × 8–10</span></div><div class="ex"><span class="xn">Takaolkapäät laitteessa</span><span class="xg">2 × 12–20</span></div><h4>Treeni C</h4><div class="ex"><span class="xn">Alatalja</span><span class="xg">2 × 8–12</span></div><div class="ex"><span class="xn">Jalkaprässi</span><span class="xg">2 × 8–10</span></div><div class="ex"><span class="xn">Sivuvipunosto taljassa</span><span class="xg">2 × 12–20</span></div><p class="cap">Kierroksella 3 tehdään penkin lisäksi vain alatalja, eikä testipäivänä muuta.</p></div></div></details>
 </div></section>
 <section class="sec alt" id="murikka" aria-labelledby="h-m"><div class="w two">
   <div><p class="sum">Koko keho</p><h2 id="h-m">Murikka</h2>
     <p class="big">Koko keho, seitsemän liikettä.</p>
     <p>Sinulle, joka haluat selkeän ohjelman ilman turhaa säätöä. Painotus on olkapäissä, rinnassa ja selässä.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kaksi vuorottelevaa treeniä, mieluiten kolme kertaa viikossa. 15 sarjaa treenissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li></ul>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kaksi vuorottelevaa treeniä, 15 sarjaa kummassakin.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li></ul>
     
     <div class="copy"><button class="go" type="button" data-copy="t-m">Kopioi Murikka</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jätä isoissa liikkeissä 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Pienissä viimeisen sarjan saa tehdä lähes loppuun.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos painot tai toistot eivät nouse kahteen viikkoon useassa liikkeessä, tee yksi viikko puolilla sarjoilla ja samoilla painoilla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää isoissa liikkeissä 2–3 minuuttia, pienissä 1–2.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tankopenkki tuntuu vieraalta, aloita rintaprässillä tai käsipainoilla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Vatsat voit lisätä loppuun, jos haluat.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Kumpikin treeni käy läpi koko kehon, joten kaksi riittää. Sivuvipunosto on molemmissa, koska leveät olkapäät tulevat pienistä liikkeistä eivätkä pelkästä punnertamisesta. Jaloille on kolme liikettä ja yläkropalle loput.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jätä isoissa liikkeissä 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Pienissä viimeisen sarjan saa tehdä lähes loppuun.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos painot tai toistot eivät nouse kolmella peräkkäisellä kerralla useassa liikkeessä, tee jokainen treeni kerran puolilla sarjoilla ja samoilla painoilla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää isoissa liikkeissä 2–3 minuuttia, pienissä 1–2.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tankopenkki tuntuu vieraalta, aloita rintaprässillä tai käsipainoilla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Vatsat voit lisätä loppuun, jos haluat.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Kumpikin treeni käy läpi koko kehon, joten kaksi riittää. Sivuvipunosto on molemmissa, koska leveät olkapäät tulevat pienistä liikkeistä eivätkä pelkästä punnertamisesta. Jaloille on kolme liikettä ja yläkropalle loput.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-m" tabindex="0">Ohjelman nimi: Murikka
 
-Koko kehon ohjelma, jossa on kaksi vuorottelevaa treeniä. Painotus on olkapäissä, rinnassa ja selässä. Treenaa mieluiten kolme kertaa viikossa, vähintään kaksi, ja pidä treenien välissä vähintään yksi lepopäivä.
+Koko kehon ohjelma, jossa on kaksi vuorottelevaa treeniä. Painotus on olkapäissä, rinnassa ja selässä. Treenaa joka toinen päivä eli pidä jokaisen treenin välissä lepopäivä. Jos väliin tulee ylimääräinen lepopäivä, jatka siitä, mihin jäit.
 Teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Pienissä liikkeissä viimeisen sarjan saa tehdä lähes loppuun.
 Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.
-Jos painot tai toistot eivät nouse kahteen viikkoon useassa liikkeessä, tee yksi viikko puolilla sarjoilla ja samoilla painoilla.
+Jos painot tai toistot eivät nouse kolmella peräkkäisellä kerralla useassa liikkeessä, tee jokainen treeni kerran puolilla sarjoilla ja samoilla painoilla.
 Lepää isoissa liikkeissä 2–3 minuuttia ja pienissä 1–2 minuuttia.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
@@ -633,17 +636,17 @@ Reiden ojennus 2 x 10-15 (RIR 1)</pre></details></div>
   <div><p class="sum">Koko keho</p><h2 id="h-l">Lohkare</h2>
     <p class="big">Murikan isoveli. Joka treenillä on oma pääosa.</p>
     <p>Sinulle, joka olet treenannut pidempään ja haluat enemmän työtä. Koko keho joka kerta, mutta yksi alue saa eniten: rinta, selkä tai olkapäät.</p>
-    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kolme treeniä viikossa, 8 liikettä ja 19–20 sarjaa treenissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ensimmäinen liike on pääliike. Tee se tuoreena.</span></li></ul>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kolme vuorottelevaa treeniä, 8 liikettä ja 19–20 sarjaa treenissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ensimmäinen liike on pääliike. Tee se tuoreena.</span></li></ul>
     
     <div class="copy"><button class="go" type="button" data-copy="t-l">Kopioi Lohkare</button><p class="cs" role="status" aria-live="polite"></p></div>
-      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jätä isoissa liikkeissä 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Pienissä viimeisen sarjan saa tehdä lähes loppuun.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos painot tai toistot eivät nouse kahteen viikkoon useassa liikkeessä, tee yksi viikko puolilla sarjoilla ja samoilla painoilla. Pidä tällainen kevennysviikko viimeistään 8 viikon välein.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää pääliikkeessä noin 3 minuuttia, muissa isoissa 2 ja pienissä 1–2.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos et vielä saa leuanvedossa viittä toistoa, tee ylätaljaa.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Jokainen alue saa työtä kolmesti viikossa mutta on pääosassa vain kerran. Tuoreena tehty pääliike saa parhaat voimat, ja muut liikkeet täydentävät sitä.</p></div></details>
+      <details><summary>Ohjeet ja perustelut</summary><ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jätä isoissa liikkeissä 1–2 toistoa varaa (RIR 1–2, RPE 8–9) ja pienissä yksi (RIR 1, RPE 9). Pienissä viimeisen sarjan saa tehdä lähes loppuun.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos painot tai toistot eivät nouse kolmella peräkkäisellä kerralla useassa liikkeessä, tee jokainen treeni kerran puolilla sarjoilla ja samoilla painoilla. Pidä tällainen kevennys viimeistään 8 kierroksen välein. Yksi kierros on kaikki kolme treeniä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Lepää pääliikkeessä noin 3 minuuttia, muissa isoissa 2 ja pienissä 1–2.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos et vielä saa leuanvedossa viittä toistoa, tee ylätaljaa.</span></li></ul><div class="why"><b>Miksi näin?</b><p>Jokainen alue saa työtä joka treenissä mutta on pääosassa vain joka kolmannella kerralla. Tuoreena tehty pääliike saa parhaat voimat, ja muut liikkeet täydentävät sitä.</p></div></details>
       <details><summary>Näytä koko teksti</summary><pre id="t-l" tabindex="0">Ohjelman nimi: Lohkare
 
-Koko kehon ohjelma, jossa jokaisella treenillä on oma pääosa: rinta, selkä tai olkapäät. Treenaa kolme kertaa viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
+Koko kehon ohjelma, jossa jokaisella treenillä on oma pääosa: rinta, selkä tai olkapäät. Treenaa joka toinen päivä eli pidä jokaisen treenin välissä lepopäivä. Jos väliin tulee ylimääräinen lepopäivä, jatka siitä, mihin jäit.
 Treenin ensimmäinen liike on pääliike. Tee se tuoreena.
 Teho on merkitty RIR-lukuna. RIR kertoo, montako toistoa jää varaa: RIR 2 tarkoittaa, että jaksaisit vielä kaksi. RPE:nä se on 8, RIR 1 on RPE 9 ja RIR 3 on RPE 7. Pienissä liikkeissä viimeisen sarjan saa tehdä lähes loppuun.
 Kun kaikki sarjat yltävät toistovälin ylärajaan, nosta painoa seuraavalla kerralla.
-Jos painot tai toistot eivät nouse kahteen viikkoon useassa liikkeessä, tee yksi viikko puolilla sarjoilla ja samoilla painoilla. Pidä tällainen kevennysviikko viimeistään 8 viikon välein.
+Jos painot tai toistot eivät nouse kolmella peräkkäisellä kerralla useassa liikkeessä, tee jokainen treeni kerran puolilla sarjoilla ja samoilla painoilla. Pidä tällainen kevennys viimeistään 8 kierroksen välein. Yksi kierros on kaikki kolme treeniä.
 Lepää pääliikkeessä noin 3 minuuttia, muissa isoissa liikkeissä 2 minuuttia ja pienissä 1–2 minuuttia.
 Lämmittele ennen jokaista treeniä. Lämmittelyliikkeet ovat osoitteessa jarkale.com/ohjelmat.html.
 
@@ -691,7 +694,7 @@ Ojentajat narulla pään yli 2 x 8-15 (RIR 1)</pre></details></div>
 </main>
 <footer><div class="w"><span><b style="color:var(--tx)">Järkäle</b>&nbsp; Treenipäiväkirja ja kehon seuranta</span><nav><a href="https://jarkale.com/">Etusivu</a><a href="https://jarkale.com/tietosuoja.html">Tietosuoja</a></nav></div></footer>
 <script>
-// Puhelimella viikot ja liikkeet avataan napauttamalla, leveällä näytöllä ne ovat aina näkyvissä.
+// Puhelimella kierrokset ja liikkeet avataan napauttamalla, leveällä näytöllä ne ovat aina näkyvissä.
 (function(){var m=matchMedia("(min-width:900px)"),f=function(){document.querySelectorAll(".cd").forEach(function(d){d.open=m.matches;});};document.documentElement.classList.add("js");f();m.addEventListener("change",f);})();
 // Valikko: korostaa kohdan, jossa ollaan. Kaikki neljä penkkiosaa kuuluvat Penkki-kohtaan.
 (function(){var M={penkki:"penkki",perusta:"penkki",louhinta:"penkki",jarkale:"penkki",hionta:"penkki",murikka:"murikka",lohkare:"lohkare",lammittely:"lammittely",ohje:"ohje"},S=[].slice.call(document.querySelectorAll("main section")),A=document.querySelectorAll(".bar a"),t=0;
@@ -722,7 +725,7 @@ Ojentajat narulla pään yli 2 x 8-15 (RIR 1)</pre></details></div>
       cells.forEach(function(c){var ps=(c.textContent.match(/\d+(?:,\d+)?(?=(?:–\d+(?:,\d+)?)?\s%)/g)||[]).map(num); if(/maksimitesti/.test(c.textContent)) ps=[92.5,100,102.5]; if(!ps.length) return; var rng=/–/.test(c.textContent);
         var e=document.createElement("span"); e.className="kg"; e.innerHTML=rng?fi(kg(max,ps[0]))+"–"+fi(kg(max,ps[1]))+" kg":ps.map(function(p){return fi(kg(max,p))+" kg";}).join("<br>"); c.after(e);});
       document.querySelector("#"+k+" .cd").open=true;
-      var b=orig.split("\n\n"); if(k==="louhinta") b=b.filter(function(x){return x.indexOf("Viikko 1 · A\n")!==0;});
+      var b=orig.split("\n\n"); if(k==="louhinta") b=b.filter(function(x){return x.indexOf("Kierros 1 · A\n")!==0;});
       pre.textContent=b.map(function(x){return x.split("\n").map(function(l){return line(l,max,v);}).join("\n");}).join("\n\n");
     };
     inp.addEventListener("input",function(){box.upd(); var o=k==="jarkale"?"hionta":k==="hionta"?"jarkale":null; if(o){var ob=document.querySelector('[data-calc="'+o+'"]');ob.querySelector("input").value=inp.value;ob.upd();}});
