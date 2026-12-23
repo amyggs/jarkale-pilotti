@@ -78,6 +78,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between
 @media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:72px;}.two.st{grid-template-columns:1fr 1.1fr;}}
 @media (max-width:759px){.hero img{width:100%;opacity:.38;-webkit-mask-image:linear-gradient(to top,transparent,#000 60%);mask-image:linear-gradient(to top,transparent,#000 60%);}}
 .why{border-left:3px solid var(--y);padding:2px 0 2px 18px;margin:0 0 28px;} .why b{display:block;margin-bottom:4px;} .why p{font-size:17px;} .xg{flex:none;}
+.calc{background:var(--s2);box-shadow:0 0 0 1px var(--line);border-radius:18px;padding:18px;margin:0 0 20px;} .calc label{display:block;font-weight:750;font-size:18px;margin-bottom:4px;} .calc p{font-size:15px;}
+.calc .cf{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-weight:700;} .calc input{width:112px;height:52px;border-radius:12px;border:1.5px solid #5b6168;background:var(--bg);color:var(--tx);font:750 22px "Archivo",system-ui,sans-serif;padding:0 14px;} .calc output{display:block;font-size:15px;color:var(--tx);min-height:1.5em;}
+.pct .kg{color:var(--y);font-weight:750;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -275,7 +278,8 @@ Hauiskääntö käsipainoilla 2 x 10-12</pre></details></div>
   <div><p class="sum">Järkäle-penkki · osa 2/4</p><h2 id="h-louhinta">Louhinta</h2>
     <p class="big">Kolme uutta penkkitekniikkaa, yksi kerrallaan.</p><p>Sinulle, jolta penkki sujuu ja joka haluaa siihen lisää voimaa. Mukaan tulevat stoppipenkki, kapea penkki ja nopeuspenkki.</p>
     <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>6 viikkoa, 3 treeniä viikossa.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos tulet suoraan Perustasta, pidä ensin 3–4 lepopäivää.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Ensimmäinen treeni alkaa kovalla viitosella: viisi toistoa, joista jää yksi varaa. Kerro paino luvulla 1,2, niin saat arvion maksimistasi. Järkäleen oma arvio on hieman pienempi, koska se ei tiedä varaan jääneestä toistosta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Viimeisessä treenissä teet saman uudelleen ja näet, paljonko kehityit.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
-    <div class="why"><b>Miksi näin?</b><p>Penkkaat kolmesti viikossa, ja yksi kerta on muita raskaampi. Kaksi muuta opettavat noston eri kohtia: stoppi lähtöä rinnalta, kapea loppuojennusta ja nopeuspenkki räjähtävyyttä. Viimeinen viikko on kevennys, jotta uusi viitonen näyttää, mitä työ tuotti.</p></div><div class="copy"><button class="go" type="button" data-copy="t-louhinta">Kopioi Louhinta</button><p class="cs" role="status" aria-live="polite"></p></div>
+    <div class="why"><b>Miksi näin?</b><p>Penkkaat kolmesti viikossa, ja yksi kerta on muita raskaampi. Kaksi muuta opettavat noston eri kohtia: stoppi lähtöä rinnalta, kapea loppuojennusta ja nopeuspenkki räjähtävyyttä. Viimeinen viikko on kevennys, jotta uusi viitonen näyttää, mitä työ tuotti.</p></div><div class="calc" data-calc="louhinta"><label for="c-louhinta">Viikon 1 kova viitonen</label><p>Tee ensimmäinen treeni ja kirjoita kovan viitosen paino tähän. Kopioitava ohjelma jatkuu silloin seuraavasta treenistä, viikon 1 B:stä, valmiilla kiloilla.</p><div class="cf"><input id="c-louhinta" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-louhinta"><span>kg</span></div><output id="o-louhinta" for="c-louhinta"></output></div>
+    <div class="copy"><button class="go" type="button" data-copy="t-louhinta">Kopioi Louhinta</button><p class="cs" role="status" aria-live="polite"></p></div>
       <details><summary>Näytä koko teksti</summary><pre id="t-louhinta" tabindex="0">Ohjelman nimi: Louhinta
 
 Järkäle-penkin toinen osa. Kuudessa viikossa opit kolme uutta penkkitekniikkaa ja nostat painoja hallitusti. Treenaa kolmesti viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
@@ -403,7 +407,8 @@ Hauiskääntö käsipainoilla 2 x 8-15</pre></details></div>
   <div><p class="sum">Järkäle-penkki · osa 3/4</p><h2 id="h-jarkale">Järkäle</h2>
     <p class="big">Raskaat painot tutuiksi.</p><p>Sinulle, joka olet tehnyt Louhinnan tai penkannut pidempään. Toistot vähenevät ja paino nousee joka viikko.</p>
     <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>5 viikkoa, 3 treeniä viikossa. Viimeinen viikko on kevennys.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä maksimiarviota, jonka sait Louhinnan viimeisestä viitosesta.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Raskaassa penkissä lepo on 3–5 minuuttia.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Slingshot on vapaaehtoinen. Ohje on tekstissä.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Jos toistot jäävät vajaiksi, tee sama paino uudelleen seuraavalla viikolla. Jos niin käy kahdesti peräkkäin, vähennä 5 %.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Käytä raskaissa sarjoissa varmistajaa tai turvarautoja.</span></li></ul>
-    <div class="why"><b>Miksi näin?</b><p>Toistot vähenevät viidestä kahteen, kun paino nousee 80 prosentista lähelle 90:tä. Näin totut raskaaseen tankoon vähitellen. Muuta työtä on vähemmän kuin Louhinnassa, koska raskas penkki vie enemmän palautumista.</p></div><div class="copy"><button class="go" type="button" data-copy="t-jarkale">Kopioi Järkäle</button><p class="cs" role="status" aria-live="polite"></p></div>
+    <div class="why"><b>Miksi näin?</b><p>Toistot vähenevät viidestä kahteen, kun paino nousee 80 prosentista lähelle 90:tä. Näin totut raskaaseen tankoon vähitellen. Muuta työtä on vähemmän kuin Louhinnassa, koska raskas penkki vie enemmän palautumista.</p></div><div class="calc" data-calc="jarkale"><label for="c-jarkale">Louhinnan viimeinen kova viitonen</label><p>Viisi toistoa, joista jäi yksi varaa. Saat jokaisen viikon kilot taulukkoon ja kopioitavaan tekstiin.</p><div class="cf"><input id="c-jarkale" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-jarkale"><span>kg</span></div><output id="o-jarkale" for="c-jarkale"></output></div>
+    <div class="copy"><button class="go" type="button" data-copy="t-jarkale">Kopioi Järkäle</button><p class="cs" role="status" aria-live="polite"></p></div>
       <details><summary>Näytä koko teksti</summary><pre id="t-jarkale" tabindex="0">Ohjelman nimi: Järkäle
 
 Järkäle-penkin kolmas osa. Viidessä viikossa opit käsittelemään raskaita painoja: toistot vähenevät ja paino nousee. Treenaa kolmesti viikossa ja pidä treenien välissä vähintään yksi lepopäivä.
@@ -514,7 +519,8 @@ Hauiskääntö käsipainoilla 2 x 8-12</pre></details></div>
   <div><p class="sum">Järkäle-penkki · osa 4/4</p><h2 id="h-hionta">Hionta</h2>
     <p class="big">Final cut: raskaat ykköset ja uusi maksimi.</p><p>Sinulle, joka olet tehnyt Järkäle-osan. Vähän sarjoja, paljon lepoa ja lopuksi testi.</p>
     <ul class="facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>3 viikkoa. Testi on viikon 3 toinen treeni.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Kahdella ensimmäisellä viikolla yksikään nosto ei saa jäädä kesken.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Pidä ennen testiä kaksi tai kolme lepopäivää.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg><span>Testaa vain varmistajan kanssa tai turvaraudoissa. Jos nosto epäonnistuu, testi päättyy siihen.</span></li></ul>
-    <div class="why"><b>Miksi näin?</b><p>Uutta voimaa ei enää rakenneta, vaan se otetaan esiin. Siksi sarjoja on vähän ja lepoa paljon. Raskaat ykköset opettavat, miltä iso paino tuntuu, ennen kuin testaat.</p></div><div class="copy"><button class="go" type="button" data-copy="t-hionta">Kopioi Hionta</button><p class="cs" role="status" aria-live="polite"></p></div>
+    <div class="why"><b>Miksi näin?</b><p>Uutta voimaa ei enää rakenneta, vaan se otetaan esiin. Siksi sarjoja on vähän ja lepoa paljon. Raskaat ykköset opettavat, miltä iso paino tuntuu, ennen kuin testaat.</p></div><div class="calc" data-calc="hionta"><label for="c-hionta">Louhinnan viimeinen kova viitonen</label><p>Sama luku kuin Järkäle-osassa. Saat kilot taulukkoon ja kopioitavaan tekstiin.</p><div class="cf"><input id="c-hionta" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="80" aria-describedby="o-hionta"><span>kg</span></div><output id="o-hionta" for="c-hionta"></output></div>
+    <div class="copy"><button class="go" type="button" data-copy="t-hionta">Kopioi Hionta</button><p class="cs" role="status" aria-live="polite"></p></div>
       <details><summary>Näytä koko teksti</summary><pre id="t-hionta" tabindex="0">Ohjelman nimi: Hionta
 
 Järkäle-penkin neljäs ja viimeinen osa. Kolmessa viikossa hiot raskaat ykköset ja testaat uuden maksimisi. Tee tämä vasta, kun olet tehnyt Järkäle-osan tai muuten tottunut raskaisiin painoihin.
@@ -662,6 +668,35 @@ Ojentajat narulla pään yli 2 x 8-15</pre></details></div>
 </main>
 <footer><div class="w"><span><b style="color:var(--tx)">Järkäle</b>&nbsp; Treenipäiväkirja ja kehon seuranta</span><nav><a href="https://jarkale.com/">Etusivu</a><a href="https://jarkale.com/tietosuoja.html">Tietosuoja</a></nav></div></footer>
 <script>
+// Laskuri: kova viitonen × 1,2 = maksimiarvio, prosentit kiloiksi 2,5 kg:n tarkkuudella (vähintään tyhjä tanko 20 kg). Luku ei lähde sivulta.
+(function(){
+  var fi=function(n){return String(n).replace(".",",");}, num=function(t){return parseFloat(t.replace(",","."));};
+  var kg=function(max,p){return Math.max(20,Math.round(max*p/100/2.5+1e-9)*2.5);};
+  function line(l,max,five){
+    var m=l.match(/^(.*?) (\d+ x \d+(?: & \d+ x \d+)?) \((.*)\)$/); if(!m||!/enkki|Penkki/.test(m[1])) return l;
+    var note=m[3], main=note.split(". Lämmitt")[0], g=m[2].split(" & "), ps=(main.match(/\d+(?:,\d+)?(?=(?:–\d+(?:,\d+)?)? %)/g)||[]).map(num);
+    if(!ps.length||/kova|Kova/.test(main)) return l;
+    if(/ennätysyritys/.test(main)) return m[1]+" "+ps.slice(0,3).map(function(p){return fi(kg(max,p))+"x1";}).join(", ")+" ("+note+")";
+    if(g.length===2) return m[1]+" "+g.map(function(x,i){var q=x.split(" x ");return fi(kg(max,ps[i]))+"x"+q[1]+"x"+q[0];}).join(", ")+" ("+note+")";
+    return m[1]+" "+m[2]+" "+fi(kg(max,ps[0]))+" kg ("+note+")";
+  }
+  document.querySelectorAll("[data-calc]").forEach(function(box){
+    var k=box.dataset.calc, inp=box.querySelector("input"), out=box.querySelector("output"), pre=document.getElementById("t-"+k), orig=pre.textContent;
+    var btn=document.querySelector('[data-copy="t-'+k+'"]'), name=btn.textContent, cells=document.querySelectorAll("#"+k+" .pct td div>span:last-of-type");
+    box.upd=function(){
+      var t=inp.value.trim(), v=/^\d{2,3}([.,]\d{1,2})?$/.test(t)?num(t):NaN, good=v>=20&&v<=300, max=good?v*1.2:0;
+      document.querySelectorAll("#"+k+" .kg").forEach(function(e){e.remove();});
+      btn.textContent=good?name+" kiloilla":name; btn.parentNode.querySelector(".cs").textContent="";
+      out.textContent=good?"Maksimiarvio "+fi(Math.round(max*2)/2)+" kg. Kilot ovat taulukossa ja kopioitavassa tekstissä.":t?"Kirjoita paino väliltä 20–300 kg.":"";
+      if(!good){pre.textContent=orig;return;}
+      cells.forEach(function(c){var ps=(c.textContent.match(/\d+(?:,\d+)?(?=(?:–\d+(?:,\d+)?)?\s%)/g)||[]).map(num); if(/maksimitesti/.test(c.textContent)) ps=[92.5,100,102.5]; if(!ps.length) return; var rng=/–/.test(c.textContent);
+        var e=document.createElement("span"); e.className="kg"; e.innerHTML=rng?fi(kg(max,ps[0]))+"–"+fi(kg(max,ps[1]))+" kg":ps.map(function(p){return fi(kg(max,p))+" kg";}).join("<br>"); c.after(e);});
+      var b=orig.split("\n\n"); if(k==="louhinta") b=b.filter(function(x){return x.indexOf("Viikko 1 · A\n")!==0;});
+      pre.textContent=b.map(function(x){return x.split("\n").map(function(l){return line(l,max,v);}).join("\n");}).join("\n\n");
+    };
+    inp.addEventListener("input",function(){box.upd(); var o=k==="jarkale"?"hionta":k==="hionta"?"jarkale":null; if(o){var ob=document.querySelector('[data-calc="'+o+'"]');ob.querySelector("input").value=inp.value;ob.upd();}});
+  });
+})();
 document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",async function(){
   var pre=document.getElementById(b.dataset.copy),s=b.parentNode.querySelector(".cs"),ok=false;
   try{await navigator.clipboard.writeText(pre.textContent);ok=true;}catch(e){
