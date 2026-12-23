@@ -1143,7 +1143,7 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .ex-sug .tr-pill{min-height:38px;padding:0 14px;white-space:normal;text-align:left;}
 .ex-sug button i{font-style:normal;font-weight:600;color:var(--dim);}
 .ed-parse b{color:var(--text);}
-.ed-dayfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font:600 12px Manrope,system-ui,sans-serif;color:var(--dim);}
+.ed-dayfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;font:600 12px Manrope,system-ui,sans-serif;color:var(--dim);}
 .ed-dayfoot select{margin-left:4px;height:34px;border-radius:8px;border:1.5px solid var(--bord);background:var(--surf);color:var(--text);font:600 13px Manrope,system-ui,sans-serif;padding:0 6px;max-width:150px;}
 .ed-dayfoot span{display:flex;gap:4px;}
 .ed-dayfoot button{border:none;background:var(--surf2);color:var(--text);border-radius:8px;min-height:34px;min-width:34px;font:700 13px Manrope,system-ui,sans-serif;padding:0 8px;}
@@ -2503,10 +2503,6 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
       <div id="stgl-content-training" style="display:none;margin-bottom:4px">
         <div class="card"><div id="gym-settings"></div></div>
         <div class="card">
-          <div class="ttl-ico" style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:14px"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Treenityypit</div>
-          <div id="training-types-section"></div>
-        </div>
-        <div class="card">
           <div class="ttl-ico" style="color:var(--text);font-weight:700;font-size:15px;margin-bottom:14px"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.8" cy="16.2" r="3.3"/><circle cx="18.2" cy="16.2" r="3.3"/><path d="M5.8 16.2 9.5 9h6l2.7 7.2M9.5 9 8.4 6.5H6.5M15.5 9l-3.6 7.2H5.8"/></svg>Kardiolajit</div>
           <div id="cardio-types-section"></div>
         </div>
@@ -2544,7 +2540,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.301</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.302</span>
       </div>
     </div>
   </div>
@@ -2609,8 +2605,10 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.301", d:"joulukuu 2026", items:[
-    "Aamupainon muutosrivi (7 pv ka tai muutos eilisestä): luku, yksikkö ja nuoli pysyvät yhdessä. Ennen kapeassa otsikkosarakkeessa nuoli saattoi jäädä yksin omalle rivilleen. Testi: test-polish.js."
+  {v:"2.18.302", d:"joulukuu 2026", items:[
+    "Treenityypit poistettu: Asetusten Treenityypit-kortti, ohjelmaeditorin Kirjaa-merkintä-valikko ja Kirjaa-näkymän Treenityyppi-valikko. Tyyppiä ei näytetty missään, ja sama tieto on ohjelman päivän nimessä. Vanhat merkinnät säilyvät datassa, CSV-viennissä ja Drive-synkassa. Tekoälyanalyysin päivärivillä näkyy tyypin sijaan ohjelman päivän nimi.",
+    "Claude API -avaimen kenttä omalla rivillään ja Tallenna- ja Peruuta-napit sen alla (ennen Peruuta valui kortin reunan yli).",
+    "Trendien kirjallinen yhteenveto näkee nyt salitreenit: treenipäivien nimet ja liikkeiden kehityksen jaksolla (ensimmäinen, viimeinen ja paras sarja). Ohje mallille: kuvaa kehitystä, älä ehdota painoja tai ohjelmamuutoksia. Mallit päivitetty (Sonnet 5.6, varamallina Haiku 5.5). Testi: test-trainsec.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -5113,6 +5111,23 @@ function summaryFacts(start,end){
       L.push(`Rinnakkaisvertailu heikommin kulkeneiden (${W.length}) ja muiden arvioitujen treenien (${O.length}) välillä — ${parts.join("; ")}. ${W.length<20?"Alustava: otos on pieni. ":""}Kyse on samanaikaisuudesta, ei syystä.`);
     }
   }
+  // v2.18.302: salitreenit jaksolla, kuvailevasti: treenipäivien nimet ja liikkeiden kehitys (ensimmäinen, viimeinen ja paras sarja).
+  // Vain luvut; tulkinta ei ehdota painoja eikä ohjelmamuutoksia (säännöt alla ja AI_BASE_RULES).
+  const GS=(G.sessions||[]).filter(s=>s.endedAt&&s.date>=start&&s.date<=end).sort((a,b)=>a.date.localeCompare(b.date)||(a.startedAt||0)-(b.startedAt||0));
+  if(GS.length){
+    const byDay={}; GS.forEach(s=>{ const n=String(s.dayName||"Treeni").trim(); byDay[n]=(byDay[n]||0)+1; });
+    L.push(`Salitreenit: ${GS.length} (${Object.entries(byDay).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([n,c])=>`${n} ${c}×`).join(", ")}).`);
+    const EX={};
+    GS.forEach(s=>(s.exercises||[]).forEach(e=>{ const ds=doneSets(e); if(!ds.length) return;
+      const w=ds.filter(r=>r.kg>0&&r.reps>0);
+      const best=w.length?w.reduce((a,r)=>r.kg>a.kg||(r.kg===a.kg&&r.reps>a.reps)?r:a):ds.reduce((a,r)=>(r.reps||0)>(a.reps||0)?r:a);
+      const k=e.key||String(e.name||"").toLowerCase(); const o=EX[k]||(EX[k]={name:e.name,list:[]}); o.name=e.name; o.list.push({date:s.date,r:best,n:ds.length}); }));
+    const st=r=>r.kg>0?`${fi(r.kg)} kg × ${r.reps}`:`${r.reps} toistoa`;
+    const sc=r=>r.kg>0?r.kg*1000+r.reps:(r.reps||0)/1000; // raskain paino, tasapelissä enemmän toistoja
+    const ex=Object.values(EX).filter(o=>o.list.length>=2).sort((a,b)=>b.list.length-a.list.length).slice(0,10);
+    if(ex.length) L.push(`Liikkeiden kehitys jaksolla (kunkin kerran raskain sarja; ensimmäinen → viimeinen, suluissa jakson paras): ${ex.map(o=>{ const a=o.list[0], z=o.list.at(-1), b=o.list.reduce((x,y)=>sc(y.r)>sc(x.r)?y:x);
+      return `${o.name} ${o.list.length} kertaa: ${st(a.r)} → ${st(z.r)}${b!==z&&b!==a?` (paras ${st(b.r)} ${b.date.slice(8,10)}.${b.date.slice(5,7)}.)`:""}`; }).join("; ")}. Kuvaa kehitystä ja sen samanaikaisuutta muun datan kanssa. Älä ehdota painoja, toistoja tai ohjelmamuutoksia: ohjelma on käyttäjän tai valmentajan.`);
+  }
   const PL=planStatusForRange(start,end);
   if(PL&&PL.planned) L.push(`Suunnitellut treenipäivät (viikkorytmi): ${PL.planned}, joista toteutui ${PL.completed}, muuttui ${PL.modified}, jäi väliin ${PL.skipped} ja ei kirjausta ${PL.unknown}. Ylimääräisiä treenejä ${PL.extra}.`);
   // Poikkeamat ja seuraavan päivän palautuminen
@@ -5819,7 +5834,8 @@ function aiDayLine(e){
   if(trk("steps")&&e.steps) p.push(`askeleet ${e.steps}`);
   if(trk("bp")&&e.bp_sys) p.push(`verenpaine ${e.bp_sys}/${e.bp_dia}`);
   if(trk("training")&&e.training_done){
-    const t=[`treeni${e.training_type?` (${e.training_type})`:""}`];
+    const tn=e.training_type||((e.workout_ids||[]).map(id=>(G.sessions||[]).find(x=>x.id===id)).find(x=>x&&!x.free&&x.dayName)||{}).dayName||""; // v2.18.302: ilman tyyppiä ohjelman päivän nimi
+    const t=[`treeni${tn?` (${tn})`:""}`];
     if(e.training_load) t.push(`rasitus ${e.training_load}/5`);
     if(e.training_outcome) t.push(`kulku ${AI_OUTCOME_TXT[e.training_outcome]||e.training_outcome}`);
     if((e.training_modifications||[]).length) t.push(`muutokset: ${e.training_modifications.map(m=>aiLabel(TRAINING_MODIFICATIONS,m)).join(", ")}`);
@@ -5865,7 +5881,7 @@ const AI_TEXT_SYSTEM_PROMPT = `${AI_BASE_RULES}
 
 // v2.11.6: kirjallinen yhteenveto käyttää Sonnetia (Haikun suomi oli kömpelöä). Jos malli ei ole avaimen
 // käytettävissä, kutsu tehdään automaattisesti Haikulla.
-const AI_MODEL_TEXT="claude-sonnet-5-5", AI_MODEL_FALLBACK="claude-haiku-4-5-20251001";
+const AI_MODEL_TEXT="claude-sonnet-5-6", AI_MODEL_FALLBACK="claude-haiku-5-5"; // v2.18.302: uusimmat mallit
 async function callClaudeAI(systemPrompt, userPrompt, maxTokens=600, model=AI_MODEL_FALLBACK) {
   const apiKey=getApiKey();
   if(!apiKey) throw new Error("API-avain puuttuu — lisää se Asetuksista");
@@ -6864,46 +6880,7 @@ async function deleteCardioType(i){
   saveAll(); renderCardioTypes();
 }
 
-let TTYPE_FORM={show:false,editing:null,value:""};
-
-function renderTrainingTypes(){
-  const el=document.getElementById("training-types-section"); if(!el) return;
-  const types=S.settings.trainingTypes||TRAINING_TYPES;
-  let h=types.map((t,i)=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bord)">
-      <span style="flex:1;color:var(--text);font-size:13px">${t}</span>
-      <button onclick="editTrainingType(${i})" style="background:none;border:none;color:var(--dim);font-size:15px;cursor:pointer;padding:6px 8px" aria-label="Muokkaa">${ico("edit",17)}</button>
-      <button onclick="deleteTrainingType(${i})" style="background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;padding:0 4px">×</button>
-    </div>`).join("");
-
-  if(!TTYPE_FORM.show){
-    h+=`<button onclick="showTTypeForm()" style="width:100%;height:38px;border-radius:8px;border:1.5px dashed var(--bord);background:transparent;color:var(--orange);font-size:13px;font-weight:600;cursor:pointer;margin-top:10px">+ Lisää tyyppi</button>`;
-  } else {
-    h+=`<div style="margin-top:12px;display:flex;gap:8px">
-      <input type="text" id="tt-input" value="${esc(TTYPE_FORM.value)}" placeholder="Treenityyppi..." style="flex:1;height:40px;background:var(--surf2);border:1.5px solid var(--bord);border-radius:8px;color:var(--text);font-size:13px;padding:0 12px;outline:none">
-      <button onclick="saveTType()" class="btn-primary" style="padding:0 16px">${TTYPE_FORM.editing!==null?"OK":"Lisää"}</button>
-      <button onclick="TTYPE_FORM.show=false;renderTrainingTypes()" style="height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--bord);background:var(--surf2);color:var(--dim);font-size:13px;cursor:pointer">×</button>
-    </div>`;
-  }
-  el.innerHTML=h;
-  if(TTYPE_FORM.show) document.getElementById("tt-input")?.focus();
-}
-function showTTypeForm(){TTYPE_FORM={show:true,editing:null,value:""};renderTrainingTypes();}
-function editTrainingType(i){TTYPE_FORM={show:true,editing:i,value:S.settings.trainingTypes[i]};renderTrainingTypes();}
-function saveTType(){
-  const val=(document.getElementById("tt-input")?.value||"").trim();
-  if(!val) return;
-  if(TTYPE_FORM.editing!==null) S.settings.trainingTypes[TTYPE_FORM.editing]=val;
-  else S.settings.trainingTypes.push(val);
-  saveAll(); TTYPE_FORM={show:false,editing:null,value:""};
-  renderTrainingTypes();
-}
-async function deleteTrainingType(i){
-  if(S.settings.trainingTypes.length<=1){jAlert("Ainakin yksi tyyppi täytyy olla.");return;}
-  if(!await jConfirm("Poista treenityyppi?",{ok:"Poista",danger:true})) return;
-  S.settings.trainingTypes.splice(i,1);
-  saveAll(); renderTrainingTypes();
-}
+// v2.18.302: Treenityypit-asetus poistettu (sama tieto on ohjelman päivän nimessä). Vanhat merkinnät säilyvät datassa ja CSV:ssä.
 
 // ═══ ASETUKSET RENDERING ════════════════════════════════════════
 const DAY_LBL=["Su","Ma","Ti","Ke","To","Pe","La"]; // getDay()-järjestys hakua varten; näytössä aina maanantai ensin (v2.18.186)
@@ -7091,13 +7068,13 @@ function renderApiKeySection(){
     // Ei avainta tai muokkaus auki
     el.innerHTML=`<div style="margin-bottom:10px">
       <div class="lbl-small">${API_KEY_EDITING?"Uusi avain":"Anthropic API-avain"}</div>
-      <div style="display:flex;gap:8px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
         <input type="password" id="api-key-input" placeholder="sk-ant-api03-..."
-          style="flex:1;height:42px;background:var(--surf2);border:1.5px solid var(--bord);border-radius:12px;color:var(--text);font-size:13px;padding:0 12px;outline:none;font-family:monospace">
+          style="flex:1 1 100%;min-width:0;box-sizing:border-box;height:42px;background:var(--surf2);border:1.5px solid var(--bord);border-radius:12px;color:var(--text);font-size:13px;padding:0 12px;outline:none;font-family:monospace">
         <button onclick="saveApiKey(document.getElementById('api-key-input').value);API_KEY_EDITING=false;"
-          style="height:42px;padding:0 16px;border-radius:12px;border:none;background:var(--seg-on);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer">Tallenna</button>
+          style="flex:1;height:42px;padding:0 16px;border-radius:12px;border:none;background:var(--seg-on);color:var(--on-accent);font-size:13px;font-weight:700;cursor:pointer">Tallenna</button>
         ${API_KEY_EDITING?`<button onclick="API_KEY_EDITING=false;renderApiKeySection()"
-          style="height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--bord);background:transparent;color:var(--dim);font-size:13px;cursor:pointer">Peruuta</button>`:""}
+          style="flex:1;height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--bord);background:transparent;color:var(--dim);font-size:13px;cursor:pointer">Peruuta</button>`:""}
       </div>
     </div>
     <div style="color:var(--dim);font-size:11px;line-height:1.7">
@@ -7130,6 +7107,11 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"23.12.2026", items:[
+    "Asetuksista on poistettu Treenityypit. Sama tieto näkyy jo ohjelman päivän nimessä, joten valikko oli turha. Aiemmat merkintäsi säilyvät.",
+    "Jos käytät tekoälyanalyysiä, Trendien kirjallinen yhteenveto näkee nyt myös salitreenisi: mitä päiviä teit ja miten liikkeiden painot kehittyivät jakson aikana.",
+    "Aamupainon kohdalla ohjeen i-nappi on otsikon vieressä, ja muutos eilisestä pysyy siististi yhdessä."
+  ]},
   {d:"22.12.2026", items:[
     "Järkäleen omat ohjelmat: penkkiohjelma neljässä osassa sekä koko kehon ohjelmat Murikka ja Lohkare löytyvät osoitteesta jarkale.com/ohjelmat.html. Kopioi ohjelman teksti ja liitä se Järkäleeseen. Penkkiohjelman laskuri muuttaa prosentit kiloiksi, ja sivulla on myös lämmittely. Linkki on kohdassa Ohjelmat → + Uusi ohjelma."
   ]},
@@ -7422,7 +7404,6 @@ function renderAsetukset(){
   if(SETTINGS_TOGGLES.profile) renderOwnInfo();
   if(SETTINGS_TOGGLES.training){
     renderGymSettings();
-    renderTrainingTypes();
     renderCardioTypes();
     renderCardioZoneSettings();
     renderSeasons();
@@ -8944,13 +8925,7 @@ function renderTrainingSection(){
             <div class="chips" style="flex-wrap:nowrap">${[[true,"Kyllä, suunniteltu"],[false,"Ei, päätin treenissä"]].map(([v,l])=>`<button class="chip grow${S.planned_lightening===v?" on":""}" aria-pressed="${S.planned_lightening===v}" onclick="setPlannedLightening(${v})">${l}</button>`).join("")}</div></div>`:""}</div>`;
       })()}
     </div>
-    ${gs.length?"":`<div style="margin-bottom:10px">
-      <span class="lbl-small">Treenityyppi (valinnainen)</span>
-      <select onchange="S.training_type=this.value;saveDraft();scheduleAutoSave()" style="width:100%;height:42px;background:var(--surf2);border:1.5px solid var(--bord);border-radius:12px;color:${S.training_type?"var(--text)":"var(--dim)"};font-size:13px;padding:0 12px;outline:none;box-sizing:border-box">
-        <option value="">Valitse tyyppi...</option>
-        ${(S.settings.trainingTypes||TRAINING_TYPES).map(t=>`<option value="${esc(t)}" ${S.training_type===t?"selected":""}>${esc(t)}</option>`).join("")}
-      </select>
-    </div>`}
+    
     ${!(S.training_notes||"").trim()&&!S.showTrNotes?`<button class="df-open" onclick="S.showTrNotes=true;renderTrainingSection();setTimeout(()=>document.querySelector('#training-section textarea')?.focus(),30)">+ Treenihuomio</button>`:`<div>
       <span class="lbl-small">Treenihuomio (valinnainen)</span>
       <textarea oninput="S.training_notes=this.value;saveDraft();scheduleAutoSave()" placeholder="Miten treeni meni..." rows="2" style="width:100%;background:var(--surf2);border:1.5px solid var(--bord);border-radius:12px;color:var(--text);font-size:13px;padding:10px 13px;resize:none;outline:none">${esc(S.training_notes)}</textarea>
@@ -11837,7 +11812,6 @@ async function gCancelEdit(){
 function gEdit(fn){ const p=gProg(GU.progId); if(!p) return; fn(p); touchProg(p); }
 function gEditRender(){ renderGym(); }
 function gymEditHTML(p){
-  const types=S.settings.trainingTypes||TRAINING_TYPES;
   let h=`<div class="view-hero"><div class="tr-hero-row"><input class="g-title-in" value="${esc(p.name)}" aria-label="Ohjelman nimi" oninput="gEdit(p=>p.name=this.value.trim()||'Ohjelma')"></div>
     <div class="g-edit-bar"><button class="tr-pill" onclick="gCancelEdit()">${GU.editSnap&&GU.editSnap.isNew?"Peruuta":"Peru muutokset"}</button>${GU.editSnap&&GU.editSnap.isNew?"":`<button class="tr-pill" onclick="gArchiveProg()">Arkistoi</button>`}<button class="tr-pill dark" onclick="gDoneEdit()">Valmis</button></div>
     <div class="tr-h2" style="padding-bottom:8px">Muutokset tallentuvat heti. ${GU.editSnap&&GU.editSnap.isNew?"Peruuta poistaa uuden ohjelman.":"Peru muutokset palauttaa ohjelman ennalleen."} Aiemmat treenit eivät muutu.</div></div>`;
@@ -11860,7 +11834,7 @@ function gymEditHTML(p){
     });
     h+=`<div class="ed-addrow"><input class="g-in dashed" id="g-add-${d.id}" placeholder="+ Liike, esim. Penkki 3x10" enterkeyhint="done" oninput="gParsePreview('${d.id}',this.value)" onkeydown="if(event.key==='Enter')gAddTplEx(${di},'${d.id}')"><button class="tr-go" onclick="gAddTplEx(${di},'${d.id}')">Lisää</button></div>
       <div class="ed-parse" id="g-prev-${d.id}"></div>
-      <div class="ed-dayfoot"><label>Kirjaa-merkintä <select onchange="gEdit(p=>p.days[${di}].trainingType=this.value)"><option value="">ei treenityyppiä</option>${types.map(t=>`<option value="${esc(t)}" ${d.trainingType===t?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+      <div class="ed-dayfoot">
         <span><button onclick="gMoveDay(${di},-1)" ${di?"":"disabled"} aria-label="Siirrä ylös">↑</button><button onclick="gMoveDay(${di},1)" ${di<p.days.length-1?"":"disabled"} aria-label="Siirrä alas">↓</button><button class="danger" onclick="gDelDay(${di})">Poista päivä</button></span></div></div>`;
   });
   h+=`<button class="tr-go ghost" style="width:100%;height:46px" onclick="gEdit(p=>p.days.push({id:gid(),name:'Päivä '+String.fromCharCode(65+p.days.length),trainingType:'',exercises:[]}));renderGym()">+ Treenipäivä</button>
