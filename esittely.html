@@ -44,7 +44,6 @@ p{max-width:52ch;color:var(--mu);}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-@media (prefers-reduced-motion:reduce){.js .hphone{opacity:1!important;}}
 .pp .parsed .xg{flex:none;} #asennus .in{padding-top:10px;}
 @media (min-width:900px){.split.kir.kir{max-width:var(--max);} .split.kir>div{max-width:760px;}}
 </style>
@@ -71,9 +70,14 @@ p{max-width:52ch;color:var(--mu);}
 .ph1{aspect-ratio:1170/2532;border-radius:46px;background:#000;padding:9px;box-shadow:0 0 0 1.5px #3a3f44 inset,0 40px 90px -20px #000,0 0 0 1px #000;}
 .ph1 img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:38px;}
 .ph2{display:none;}
+/* Puhelimen leveys portaittain, jotta kuvat näkyvät täsmälleen valmiiksi pienennetyssä koossa eivätkä sumene. */
+.hphone{isolation:isolate;}
+@media (min-width:760px){.hphone{--w:242px;--h:524px;width:calc(var(--w) + 18px);transform:none;top:calc(50% - (var(--h) + 18px)*.46);right:round(max(4vw,calc((100vw - 1240px)/2)),1px);} .hphone .ph1:not(.ph2){aspect-ratio:auto;height:calc(var(--h) + 18px);}}
+@media (min-width:1180px) and (min-height:780px){.hphone{--w:278px;--h:602px;}}
+@media (min-width:1360px) and (min-height:870px){.hphone{--w:312px;--h:675px;}}
 @media (min-width:960px){.ph2{display:block;position:absolute;left:-70%;top:5%;width:92%;transform:rotate(-4deg);opacity:.6;z-index:-1;filter:saturate(.85);}}
-.js .hphone{opacity:0;animation:fade 1.2s ease-out .15s forwards;}
-@keyframes fade{to{opacity:1;}}
+.js .hphone{animation:fade 1.2s ease-out .15s backwards;}
+@keyframes fade{from{opacity:0;}}
 @media (max-width:759px){
   .hero{display:block;min-height:0;}
   .hero .w{padding-top:96px;padding-bottom:0;}
@@ -97,7 +101,7 @@ p{max-width:52ch;color:var(--mu);}
     <div class="cta"><a class="go" href="https://amyggs.github.io/jarkale-pilotti/">Avaa Järkäle</a><a class="lnk" href="#ohjelma">Näin se toimii</a></div>
     <p class="meta">Ilmainen. Et tarvitse tiliä. Järkäle toimii puhelimen selaimessa ja sen voi lisätä kotinäytölle. <a class="ml" href="#asennus">Ohje kotinäytölle lisäämiseen</a></p>
   </div>
-  <div class="hphone" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran kilot ja toistot näkyvissä ja uusi ennätys merkitty; taustalla liikkeen kehityskäyrä"><div class="ph1 ph2"><img src="kuvat/esi-kehitys.webp" alt="" width="1170" height="2532" loading="lazy"></div><div class="ph1"><picture><source media="(max-width:759px)" srcset="kuvat/esi-treeni-m.webp" width="1170" height="1320"><img src="kuvat/esi-treeni.webp" alt="" width="1170" height="2532" fetchpriority="high"></picture></div></div>
+  <div class="hphone" role="img" aria-label="Järkäle puhelimessa: treeni käynnissä, viime kerran kilot ja toistot näkyvissä ja uusi ennätys merkitty; taustalla liikkeen kehityskäyrä"><div class="ph1 ph2"><img src="kuvat/esi-kehitys-484.webp" srcset="kuvat/esi-kehitys-242.webp 242w, kuvat/esi-kehitys-278.webp 278w, kuvat/esi-kehitys-312.webp 312w, kuvat/esi-kehitys-484.webp 484w, kuvat/esi-kehitys-556.webp 556w, kuvat/esi-kehitys-624.webp 624w, kuvat/esi-kehitys.webp 1170w" sizes="(min-width:1360px) and (min-height:870px) 624px, (min-width:1180px) and (min-height:780px) 556px, 484px" alt="" width="1170" height="2532" loading="lazy"></div><div class="ph1"><picture><source media="(max-width:759px)" srcset="kuvat/esi-treeni-m.webp" width="1170" height="1320"><img src="kuvat/esi-treeni-484.webp" srcset="kuvat/esi-treeni-242.webp 242w, kuvat/esi-treeni-278.webp 278w, kuvat/esi-treeni-312.webp 312w, kuvat/esi-treeni-484.webp 484w, kuvat/esi-treeni-556.webp 556w, kuvat/esi-treeni-624.webp 624w, kuvat/esi-treeni.webp 1170w" sizes="(min-width:1360px) and (min-height:870px) 312px, (min-width:1180px) and (min-height:780px) 278px, 242px" alt="" width="1170" height="2532" fetchpriority="high"></picture></div></div>
   <div class="w meta-m"><p class="meta">Ilmainen. Et tarvitse tiliä. Järkäle toimii puhelimen selaimessa ja sen voi lisätä kotinäytölle. <a class="ml" href="#asennus">Ohje kotinäytölle lisäämiseen</a></p></div>
 </section>
 
@@ -242,8 +246,8 @@ Ranskalainen punnerrus 2 x max</div>
     <h2 id="h-s">Miltä kehitys näyttää?</h2>
     <p class="big">Yksi treeni kertoo, miten tänään kulki. Liikkeen omasta käyrästä näet, mitä viime kuukausina on tapahtunut. Voit jakaa treenin tai koko viikon kuvana ja kopioida viikon luvut valmentajan taulukkoon.</p>
     <div class="pair">
-      <figure><img src="kuvat/esi-liike.webp" alt="Penkkipunnerruksen kehitys: paras sarja 100 × 5, nousu 12 kerrassa" width="900" height="977" loading="lazy"><figcaption><b>Liikkeen kehitys</b>Paras sarja, viime kerta ja suunta yhdellä silmäyksellä.</figcaption></figure>
-      <figure><img src="kuvat/esi-viikko.webp" alt="Viikon jakokuva: paino, treenipäivät, uni, palautuminen, kivut ja päivittäiset luvut" width="900" height="1594" loading="lazy"><figcaption><b>Viikko valmentajalle</b>Yksi kuva viikosta: treenit, uni, palautuminen, kivut ja luvut päivittäin.</figcaption></figure>
+      <figure><img src="kuvat/esi-liike-840.webp" srcset="kuvat/esi-liike-420.webp 420w, kuvat/esi-liike-840.webp 840w" sizes="(min-width:910px) 420px, 46vw" alt="Penkkipunnerruksen kehitys: paras sarja 100 × 5, nousu 12 kerrassa" width="900" height="977" loading="lazy"><figcaption><b>Liikkeen kehitys</b>Paras sarja, viime kerta ja suunta yhdellä silmäyksellä.</figcaption></figure>
+      <figure><img src="kuvat/esi-viikko-840.webp" srcset="kuvat/esi-viikko-420.webp 420w, kuvat/esi-viikko-840.webp 840w" sizes="(min-width:910px) 420px, 46vw" alt="Viikon jakokuva: paino, treenipäivät, uni, palautuminen, kivut ja päivittäiset luvut" width="900" height="1594" loading="lazy"><figcaption><b>Viikko valmentajalle</b>Yksi kuva viikosta: treenit, uni, palautuminen, kivut ja luvut päivittäin.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -273,7 +277,7 @@ Ranskalainen punnerrus 2 x max</div>
     <ol class="tl">
       <li><span class="n">1</span><div><h3><small>AAMULLA · NOIN 30 SEKUNTIA</small>Paino ja palautuminen</h3><div class="wm">
         <p>Kirjaa aamupaino, arvioi palautuminen asteikolla 1–5 ja merkitse halutessasi yöunet. Painokäyrästä näet, mihin suuntaan keskiarvo liikkuu.</p></div>
-        <figure class="tshot"><img src="kuvat/esi-paino.webp" alt="Painokortti: 88,3 kg, laskua 0,43 kg viikossa, 7 päivän liukuva keskiarvo ja päiväpainot neljän viikon ajalta" width="940" height="730" loading="lazy"></figure></div></li>
+        <figure class="tshot"><img src="kuvat/esi-paino-640.webp" srcset="kuvat/esi-paino-320.webp 320w, kuvat/esi-paino-640.webp 640w, kuvat/esi-paino.webp 940w" sizes="(min-width:430px) 320px, 75vw" alt="Painokortti: 88,3 kg, laskua 0,43 kg viikossa, 7 päivän liukuva keskiarvo ja päiväpainot neljän viikon ajalta" width="940" height="730" loading="lazy"></figure></div></li>
       <li><span class="n">2</span><div><h3><small>KUN JOKIN TUNTUU</small>Kivut</h3><div class="wm">
         <p>Merkitse, mihin sattui, kuinka paljon ja missä liikkeessä kipu tuntui. Voit myöhemmin verrata tuntemuksia treenistä toiseen.</p></div></div></li>
       <li><span class="n">3</span><div><h3><small>KUN PÄIVÄ POIKKEAA</small>Poikkeamat ja ruokavalio</h3><div class="wm">
