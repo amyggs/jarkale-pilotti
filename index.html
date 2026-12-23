@@ -847,6 +847,10 @@ button[onclick^="toggleFieldHint"]::after{content:"";position:absolute;inset:-10
 .tr-proglink::after{content:"";position:absolute;inset:-12px -8px;}
 /* v2.18.240: pienten i-nappien osuma-alue noin 44 px (ei alaspäin, ettei peitä asteikon nappeja) */
 .hint-i{position:relative;}
+.w-hint{flex:none;width:15px;height:15px;padding:0;border-radius:50%!important;border:1.2px solid var(--dim)!important;background:none!important;color:var(--dim)!important;box-shadow:none!important;font:700 9.5px/1 Georgia,'Times New Roman',serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}   /* v2.18.295: pieni pyöreä i otsikon perässä samalla rivillä (ennen laatikko rivittyi otsikon alle) */
+#view-log.lf-m,#view-log.lf-m *{transition:none!important;}   /* logFit mittaa heti muutoksen jälkeen */
+#view-log.whint-lbl .w-hint{display:none!important;}
+#view-log.whint-lbl .w-lblrow .lbl-small{text-decoration:underline dotted;text-decoration-color:var(--dim);text-underline-offset:4px;cursor:pointer;}
 .hint-i::after{content:"";position:absolute;inset:-11px -11px -3px -11px;}
 .tr-curtag{font:700 12px Manrope,system-ui,sans-serif;color:var(--dim);flex-shrink:0;}
 .tr-btn.tr-cur:disabled{opacity:1;}
@@ -2219,7 +2223,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
       <!-- Weight -->
       <div id="track-weight-wrap"><div class="stepper">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
-          <span class="w-lblrow" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%"><span class="lbl-small" style="margin:0">Aamupaino</span><button class="hint-i" onclick="toggleFieldHint('weight-hint')" aria-label="Miten aamupaino punnitaan" style="background:none;border:none;color:var(--dim);font-size:13px;cursor:pointer;padding:2px 6px;border-radius:5px;border:1px solid var(--bord);line-height:1.4;font-weight:700;font-family:Georgia,'Times New Roman',serif">i</button></span>
+          <span class="w-lblrow" style="display:flex;flex-wrap:nowrap;align-items:center;gap:4px;max-width:100%"><span class="lbl-small" style="margin:0" onclick="if(this.closest('.whint-lbl')) toggleFieldHint('weight-hint')">Aamupaino</span><button class="hint-i w-hint" onclick="toggleFieldHint('weight-hint')" aria-label="Miten aamupaino punnitaan">i</button></span>
           <span id="weight-ma-hint" style="display:none;color:var(--dim);font-size:11px"></span><span id="weight-ghost-hint" class="ghost-hint" style="display:none"></span>
         </div>
         <div class="stepper-row">
@@ -2540,7 +2544,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.299</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.300</span>
       </div>
     </div>
   </div>
@@ -2605,8 +2609,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.299", d:"joulukuu 2026", items:[
-    "Junnaako penkki? -kortin teksti: treenien kilot viikkojen kilojen sijaan, koska Järkäleen omat ohjelmat kulkevat nyt kierroksina eikä viikkoina."
+  {v:"2.18.300", d:"joulukuu 2026", items:[
+    "Aamupainon i-nappi otsikon perässä samalla rivillä (ennen iso laatikko rivittyi otsikon alle omalle rivilleen, ja kortti venyi). Kapeimmilla puhelimilla (noin 360 px), joilla nappi ei mahdu viereen pinoamatta rivejä, nappi jää pois ja otsikko itse avaa ohjeen (pisteviiva otsikon alla).",
+    "Kirjaa-näkymän riviasettelu mittaa leveydet nyt oikein myös, kun puhelimessa on Vähennä liikettä -asetus päällä: asetus teki jokaisesta tyylimuutoksesta lyhyen siirtymän, ja heti luettu leveys oli vielä vanha. Mittauksen ajaksi siirtymät ovat pois. Testit: test-polish.js, test-logfit.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -12840,7 +12845,11 @@ function logFit(){ try{
   const k=[innerWidth,trk("weight"),trk("sleep"),trk("steps"),TS_K,de.dataset.palette,de.dataset.theme,document.fonts?document.fonts.status:""].join("|");
   if(k===LOGFIT_K){ if(LOGFIT_N>=3||!logOverflow()) return; LOGFIT_N++; } else LOGFIT_N=0; LOGFIT_K=k;
   let st=document.getElementById("r3fs"); if(!st){ st=document.createElement("style"); st.id="r3fs"; document.head.appendChild(st); } st.textContent="";
-  vl.classList.remove("r3p","lstack"); vl.style.removeProperty("--lw");
+  // Mittauksen ajaksi ei siirtymiä: "vähennä liikettä" -asetuksella jokainen muutos on 0,01 ms siirtymä, ja heti luettu leveys olisi vielä vanha.
+  vl.classList.add("lf-m"); try{ logFitRun(vl,de,phone,st); } finally { vl.classList.remove("lf-m"); }
+}catch(_){ } }
+function logFitRun(vl,de,phone,st){
+  vl.classList.remove("r3p","lstack","whint-lbl"); vl.style.removeProperty("--lw");
   if(!phone) return;
   const iw=document.getElementById("inp-weight"), is=document.getElementById("inp-steps"), hm=document.getElementById("sleep-hm");
   // suhde: paljonko pisin luku saa tilaa / paljonko se vie (≥ 1 = mahtuu). Näkymättömät (ei seurannassa) = 1.
@@ -12870,14 +12879,20 @@ function logFit(){ try{
   const labs=["track-weight-wrap","track-sleep-wrap","track-steps-wrap"].map(id=>document.getElementById(id)).filter(vis).map(w=>w.querySelector(".lbl-small")).filter(Boolean);
   // Otsikko saa viedä enintään 30 % rivistä; pidempi otsikko pienenee (luvut ovat tärkeämpiä kuin otsikot). Teksti-TV: otsikko palkkina rivin yläpuolella.
   const ttv=de.dataset.palette==="tekstitv"; vl.classList.toggle("lstack",ttv);
-  if(labs.length&&!ttv){ const cap=Math.round(vl.clientWidth*0.30), nat=Math.max(...labs.map(l=>tw(l,l.textContent).w)); // v2.18.258: aamupainon i-nappi ei levennä saraketta, vaan rivittyy otsikon alle
-    if(nat>cap){ const f=cap/nat; lcss=labs.map(l=>`#view-log#view-log #${l.closest("[id^=track-]").id} .lbl-small{font-size:${(0.75*parseFloat(getComputedStyle(l).fontSize)*f*0.98).toFixed(2)}pt!important;}`).join(""); }
-    vl.style.setProperty("--lw",(Math.ceil(Math.min(nat,cap))+2)+"px"); }
-  st.textContent=lcss; void vl.offsetWidth;
+  // v2.18.295: aamupainon i-nappi on otsikon perässä samalla rivillä, joten se lasketaan sarakkeen leveyteen (ennen se rivittyi otsikon alle)
+  const iw2=l=>{ const b=l.parentNode.classList.contains("w-lblrow")&&l.parentNode.querySelector(".w-hint"); return b?b.offsetWidth+4:0; };
+  const col=cap=>{ st.textContent=""; void vl.offsetWidth; const nat=Math.max(...labs.map(l=>tw(l,l.textContent).w+iw2(l))); lcss="";
+    if(nat>cap){ const f=Math.min(...labs.map(l=>(cap-iw2(l))/tw(l,l.textContent).w)); lcss=labs.map(l=>`#view-log#view-log #${l.closest("[id^=track-]").id} .lbl-small{font-size:${(0.75*parseFloat(getComputedStyle(l).fontSize)*f*0.98).toFixed(2)}pt!important;}`).join(""); }
+    vl.style.setProperty("--lw",(Math.ceil(Math.min(nat,cap))+2)+"px"); st.textContent=lcss; void vl.offsetWidth; };
+  const cap0=Math.round(vl.clientWidth*0.30);
+  if(labs.length&&!ttv) col(cap0); else { st.textContent=lcss; void vl.offsetWidth; }
   let r=ratios(), m=Math.min(r.w,r.s,r.h);
+  // Kapeimmilla näytöillä (noin 360 px) i-nappi ei mahdu otsikon viereen pakottamatta allekkaista asettelua: nappi piiloon, ja otsikko itse avaa ohjeen (pisteviiva).
+  if(m<0.85&&!ttv&&labs.length&&labs.some(l=>iw2(l))){ vl.classList.add("whint-lbl"); col(cap0); r=ratios(); m=Math.min(r.w,r.s,r.h); }
+  if(m<0.85&&!ttv) vl.classList.remove("whint-lbl");
   if(m<0.85&&!ttv){ lcss=""; vl.classList.add("lstack"); st.textContent=""; void vl.offsetWidth; r=ratios(); m=Math.min(r.w,r.s,r.h); }
   if(m<1) settle({w:m,s:m,h:m},"#view-log#view-log",true);
-}catch(_){ } }
+}
 let FIT_RAF=0; function fitSoon(){ if(FIT_RAF) return; FIT_RAF=requestAnimationFrame(()=>{ FIT_RAF=0; fitText(); }); }
 let FIT_RO=null; function fitWatch(el){ try{ if(!FIT_RO) FIT_RO=new ResizeObserver(fitSoon); if(el&&!el._fitRO){ el._fitRO=1; FIT_RO.observe(el); } }catch(_){} }
 try{ new MutationObserver(()=>{ fitWatch(document.getElementById("gym-timer")); fitSoon(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]}); fitWatch(document.getElementById("nav"));
