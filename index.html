@@ -2540,7 +2540,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.298</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.299</span>
       </div>
     </div>
   </div>
@@ -2605,8 +2605,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.298", d:"joulukuu 2026", items:[
-    "Järkäleen omat ohjelmat löytyvät helpommin: kortti treenipäivien alla, kun käytössä on jokin muu ohjelma (poistuu avaamalla tai Piilota-napilla), ja oma rivi + Uusi ohjelma -valikossa. Korvaa pilotin uutiskortin samasta asiasta."
+  {v:"2.18.299", d:"joulukuu 2026", items:[
+    "Junnaako penkki? -kortin teksti: treenien kilot viikkojen kilojen sijaan, koska Järkäleen omat ohjelmat kulkevat nyt kierroksina eikä viikkoina."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -11913,7 +11913,7 @@ function ownProgsHide(render){ try{ localStorage.setItem(OWN_PROGS_HIDE,"1"); }c
 function ownProgsNudgeHTML(){
   try{ if(localStorage.getItem(OWN_PROGS_HIDE)==="1") return ""; }catch(_){ return ""; }
   if(G.programs.some(x=>OWN_PROGS_NAMES.includes((x.name||"").trim()))) return "";
-  return `<div class="news-card op-nudge"><div class="ni"><b>Junnaako penkki?</b><p>Järkäleellä on nyt omat ohjelmat. Penkkiohjelma laskee viikkojen kilot yhdestä kovasta sarjasta. Mukana on myös kaksi koko kehon ohjelmaa ja lämmittely. Nykyinen ohjelmasi säilyy.</p></div>
+  return `<div class="news-card op-nudge"><div class="ni"><b>Junnaako penkki?</b><p>Järkäleellä on nyt omat ohjelmat. Penkkiohjelma laskee treenien kilot yhdestä kovasta sarjasta. Mukana on myös kaksi koko kehon ohjelmaa ja lämmittely. Nykyinen ohjelmasi säilyy.</p></div>
     <div class="na"><button class="op-hide" onclick="ownProgsHide(true)">Piilota</button><button class="tr-go" onclick="window.open(OWN_PROGS_URL,'_blank','noopener');ownProgsHide()">Katso ohjelmat</button></div></div>`;
 }
 function gymImportHTML(){
