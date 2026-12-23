@@ -84,6 +84,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between
 details+details{border-top:0;} .rir{margin:28px 0;max-width:36em;} .rir>p{padding:4px 0 8px;} .rir>p:last-child{padding-bottom:20px;} details .facts{border-top:0;padding-top:0;margin-top:8px;} .cd .cards{padding:8px 0 20px;}
 @media (max-width:899px){.two{gap:0;} .st,#penkki .two{gap:28px;} .cd{border-top:0;} #lammittely .cd{border-top:1px solid var(--line);margin-top:24px;}}
 @media (min-width:900px){.js .cd{border:0;} .js .cd>summary{display:none;} .js .cd .cards{padding:0;}}
+.bar{position:sticky;top:0;z-index:5;background:rgba(13,15,18,.96);border-bottom:1px solid var(--line);} .bar .w{display:flex;gap:clamp(0px,3vw,28px);justify-content:space-between;}
+.bar a{display:flex;align-items:center;min-height:50px;font-size:15px;font-weight:650;color:var(--mu);text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent;} .bar a:hover{color:var(--tx);} .bar a[aria-current]{color:var(--tx);border-bottom-color:var(--y);}
+section[id]{scroll-margin-top:26px;}
+.pick{border-bottom:1px solid var(--line);} .pick ul{list-style:none;display:grid;gap:14px;margin-top:26px;} .pick li{display:grid;}
+.pick a{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:var(--s2);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--mu);font-size:16px;} .pick a:hover{box-shadow:0 0 0 2px var(--y);}
+.pick .q{color:var(--y);font-weight:650;font-size:15px;} .pick b{color:var(--tx);font-size:30px;line-height:1;font-stretch:75%;font-weight:820;} .pick .m{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;} .pick i{font-style:normal;font-size:14px;color:var(--tx);padding:4px 10px;border-radius:8px;background:var(--s1);box-shadow:0 0 0 1px var(--line);}
+@media (min-width:900px){.pick ul{grid-template-columns:repeat(3,1fr);gap:18px;} .pick a{padding:26px;} .pick b{font-size:38px;} .bar .w{justify-content:flex-start;gap:36px;}}
+@media (max-width:374px){.bar a{font-size:14px;}}
 </style>
 </head>
 <body>
@@ -91,9 +99,10 @@ details+details{border-top:0;} .rir{margin:28px 0;max-width:36em;} .rir>p{paddin
 <main>
 <section class="hero"><img src="kuvat/kuva-maastaveto-800.webp" alt="">
   <div class="w"><h1>Järkäleen omat ohjelmat</h1>
-  <p><b style="color:var(--tx)">Vahva penkki ja leveä yläkroppa.</b> Kuusi ohjelmaa, joissa painotus on olkapäissä, rinnassa ja selässä. Jalatkin treenataan. Kopioi ohjelma, liitä se Järkäleeseen ja aloita.</p>
-  <div class="jump"><a class="lnk" href="#penkki">Järkäle-penkki</a><a class="lnk" href="#murikka">Murikka</a><a class="lnk" href="#lohkare">Lohkare</a><a class="lnk" href="#lammittely">Lämmittely</a><a class="lnk" href="#ohje">Näin liität ohjelman</a></div></div>
+  <p><b style="color:var(--tx)">Vahva penkki ja leveä yläkroppa.</b> Kuusi ohjelmaa, joissa painotus on olkapäissä, rinnassa ja selässä. Jalatkin treenataan. Kopioi ohjelma, liitä se Järkäleeseen ja aloita.</p></div>
 </section>
+<nav class="bar" aria-label="Ohjelmat"><div class="w"><a href="#penkki">Penkki</a><a href="#murikka">Murikka</a><a href="#lohkare">Lohkare</a><a href="#lammittely">Lämmittely</a><a href="#ohje">Ohje</a></div></nav>
+<section class="sec pick" id="valitse" aria-labelledby="h-v"><div class="w"><h2 id="h-v">Valitse ohjelma</h2><ul><li><a href="#penkki"><span class="q">Haluan paremman penkin</span><b>Järkäle-penkki</b><span class="d">Penkki kolmesti viikossa, muu yläkroppa ja jalat mukana. Neljä osaa, joista voit aloittaa ensimmäisestä tai toisesta.</span><span class="m"><i>4 osaa</i><i>22 viikkoa</i></span></a></li><li><a href="#murikka"><span class="q">Haluan yksinkertaisen ohjelman</span><b>Murikka</b><span class="d">Koko keho kahdella vuorottelevalla treenillä. Seitsemän liikettä kerralla, painotus yläkropassa.</span><span class="m"><i>2 treeniä</i><i>2–3 kertaa viikossa</i></span></a></li><li><a href="#lohkare"><span class="q">Haluan enemmän työtä</span><b>Lohkare</b><span class="d">Koko keho joka kerta, ja jokaisella treenillä oma pääosa: rinta, selkä tai olkapäät.</span><span class="m"><i>3 treeniä</i><i>3 kertaa viikossa</i></span></a></li></ul></div></section>
 <section class="sec" aria-labelledby="h-t"><div class="w two st">
   <h2 id="h-t">Kaikki alkoi penkistä</h2>
   <div><p class="pull">Järkäle ei alkanut sovelluksesta. Se alkoi penkkiohjelmasta.</p>
@@ -684,6 +693,11 @@ Ojentajat narulla pään yli 2 x 8-15 (RIR 1)</pre></details></div>
 <script>
 // Puhelimella viikot ja liikkeet avataan napauttamalla, leveällä näytöllä ne ovat aina näkyvissä.
 (function(){var m=matchMedia("(min-width:900px)"),f=function(){document.querySelectorAll(".cd").forEach(function(d){d.open=m.matches;});};document.documentElement.classList.add("js");f();m.addEventListener("change",f);})();
+// Valikko: korostaa kohdan, jossa ollaan. Kaikki neljä penkkiosaa kuuluvat Penkki-kohtaan.
+(function(){var M={penkki:"penkki",perusta:"penkki",louhinta:"penkki",jarkale:"penkki",hionta:"penkki",murikka:"murikka",lohkare:"lohkare",lammittely:"lammittely",ohje:"ohje"},S=[].slice.call(document.querySelectorAll("main section")),A=document.querySelectorAll(".bar a"),t=0;
+  function f(){t=0;var c="";S.forEach(function(x){if(x.getBoundingClientRect().top<=120) c=M[x.id]||"";});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) c="ohje";
+    A.forEach(function(a){if(a.getAttribute("href")==="#"+c) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");});}
+  addEventListener("scroll",function(){if(!t) t=requestAnimationFrame(f);},{passive:true});f();})();
 // Laskuri: kova viitonen × 1,2 = maksimiarvio, prosentit kiloiksi 2,5 kg:n tarkkuudella (vähintään tyhjä tanko 20 kg). Luku ei lähde sivulta.
 (function(){
   var fi=function(n){return String(n).replace(".",",");}, num=function(t){return parseFloat(t.replace(",","."));};
