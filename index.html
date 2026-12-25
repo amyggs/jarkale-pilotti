@@ -2540,7 +2540,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.303</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.304</span>
       </div>
     </div>
   </div>
@@ -2605,8 +2605,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.303", d:"joulukuu 2026", items:[
-    "Trendien kirjallisessa yhteenvedossa on oma Salilla-kappale, kun jaksolla on salitreenejä: mitkä liikkeet nousivat, mitkä pysyivät ennallaan ja mikä osui samaan aikaan muun datan kanssa. Ennen salidata oli syötteessä, mutta kiinteä kolmen kappaleen rakenne jätti sen pois. Liikerivillä valmiiksi laskettu suunta (nousi / ennallaan / laski). Testi: test-trainsec.js."
+  {v:"2.18.304", d:"joulukuu 2026", items:[
+    "Trendien kirjallinen yhteenveto tietää, jos jakso on kesken (esim. kuluva viikko): montako päivää on kulunut ja montako jäljellä. Se ei enää nosta treenien puuttumista havainnoksi tai vertaa keskeneräistä viikkoa viikkotavoitteeseen ja edelliseen kokonaiseen viikkoon. Testi: test-trainsec.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -5198,7 +5198,11 @@ Huomionarvoista: Uni oli keskimäärin 6 h 40 min, ja tavoite 7 h täyttyi vain 
 ${F.gym?`Salilla: Penkki nousi 100 kg × 5:stä 105 kg × 5:een. Maastaveto pysyi 180 kg × 3:ssa koko jakson, samoilla viikoilla kuin uni jäi lyhyeksi. Leuanvedossa toistot nousivat kahdeksasta kymmeneen.
 `:""}Seurattavaa: Pysyykö painon nousu nykytahdissa. Toistuuko lyhyt uni myös seuraavalla jaksolla.
 
-JAKSO: ${start} – ${end} (${F.totalDays} päivää)
+JAKSO: ${start} – ${end} (${F.totalDays} päivää)${(()=>{ // v2.18.304: kesken oleva jakso (esim. kuluva viikko): malli ei arvioi puuttuvia päiviä
+    const td=today(); if(!(start<=td&&end>td)) return "";
+    const dd=(a,b)=>Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5);
+    const gone=dd(start,td)+1, left=dd(td,end);
+    return `\nJAKSO ON KESKEN: kulunut ${gone}/${F.totalDays} päivää tänään mukaan lukien, jäljellä ${left}. Jäljellä olevilta päiviltä ei voi vielä olla kirjauksia eikä treenejä. Älä arvioi viikko- tai jaksotavoitteiden täyttymistä äläkä nosta treenien tai kirjausten vähyyttä havainnoksi: kerro ne korkeintaan muodossa "tähän mennessä". Älä vertaa keskeneräisen jakson määriä (treenit, kirjaukset) edellisen kokonaisen jakson määriin. Keskiarvot (paino, uni, palautuminen) saa kertoa kuluneilta päiviltä.`; })()}
 TAVOITTEET: ${goalsStr||"ei asetettu"}${prof.height?`\nPITUUS: ${prof.height} cm`:""}
 
 VALMIIKSI LASKETUT LUVUT (luotettavat, käytä näitä):
@@ -7110,7 +7114,7 @@ function setGender(val){
 const PILOT_CHANGELOG=[
   {d:"23.12.2026", items:[
     "Asetuksista on poistettu Treenityypit. Sama tieto näkyy jo ohjelman päivän nimessä, joten valikko oli turha. Aiemmat merkintäsi säilyvät.",
-    "Jos käytät tekoälyanalyysiä, Trendien kirjallinen yhteenveto näkee nyt myös salitreenisi: mitä päiviä teit ja miten liikkeiden painot kehittyivät jakson aikana.",
+    "Jos käytät tekoälyanalyysiä, Trendien kirjallinen yhteenveto näkee nyt myös salitreenisi: mitä päiviä teit ja miten liikkeiden painot kehittyivät jakson aikana. Kuluvan viikon yhteenveto ottaa huomioon, että viikko on vielä kesken.",
     "Aamupainon kohdalla ohjeen i-nappi on otsikon vieressä, ja muutos eilisestä pysyy siististi yhdessä."
   ]},
   {d:"22.12.2026", items:[
