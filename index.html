@@ -2540,7 +2540,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.302</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.303</span>
       </div>
     </div>
   </div>
@@ -2605,10 +2605,8 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.302", d:"joulukuu 2026", items:[
-    "Treenityypit poistettu: Asetusten Treenityypit-kortti, ohjelmaeditorin Kirjaa-merkintä-valikko ja Kirjaa-näkymän Treenityyppi-valikko. Tyyppiä ei näytetty missään, ja sama tieto on ohjelman päivän nimessä. Vanhat merkinnät säilyvät datassa, CSV-viennissä ja Drive-synkassa. Tekoälyanalyysin päivärivillä näkyy tyypin sijaan ohjelman päivän nimi.",
-    "Claude API -avaimen kenttä omalla rivillään ja Tallenna- ja Peruuta-napit sen alla (ennen Peruuta valui kortin reunan yli).",
-    "Trendien kirjallinen yhteenveto näkee nyt salitreenit: treenipäivien nimet ja liikkeiden kehityksen jaksolla (ensimmäinen, viimeinen ja paras sarja). Ohje mallille: kuvaa kehitystä, älä ehdota painoja tai ohjelmamuutoksia. Mallit päivitetty (Sonnet 5.6, varamallina Haiku 5.5). Testi: test-trainsec.js."
+  {v:"2.18.303", d:"joulukuu 2026", items:[
+    "Trendien kirjallisessa yhteenvedossa on oma Salilla-kappale, kun jaksolla on salitreenejä: mitkä liikkeet nousivat, mitkä pysyivät ennallaan ja mikä osui samaan aikaan muun datan kanssa. Ennen salidata oli syötteessä, mutta kiinteä kolmen kappaleen rakenne jätti sen pois. Liikerivillä valmiiksi laskettu suunta (nousi / ennallaan / laski). Testi: test-trainsec.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -5126,7 +5124,8 @@ function summaryFacts(start,end){
     const sc=r=>r.kg>0?r.kg*1000+r.reps:(r.reps||0)/1000; // raskain paino, tasapelissä enemmän toistoja
     const ex=Object.values(EX).filter(o=>o.list.length>=2).sort((a,b)=>b.list.length-a.list.length).slice(0,10);
     if(ex.length) L.push(`Liikkeiden kehitys jaksolla (kunkin kerran raskain sarja; ensimmäinen → viimeinen, suluissa jakson paras): ${ex.map(o=>{ const a=o.list[0], z=o.list.at(-1), b=o.list.reduce((x,y)=>sc(y.r)>sc(x.r)?y:x);
-      return `${o.name} ${o.list.length} kertaa: ${st(a.r)} → ${st(z.r)}${b!==z&&b!==a?` (paras ${st(b.r)} ${b.date.slice(8,10)}.${b.date.slice(5,7)}.)`:""}`; }).join("; ")}. Kuvaa kehitystä ja sen samanaikaisuutta muun datan kanssa. Älä ehdota painoja, toistoja tai ohjelmamuutoksia: ohjelma on käyttäjän tai valmentajan.`);
+      const dir=sc(z.r)>sc(a.r)?"nousi":sc(z.r)<sc(a.r)?"laski":"ennallaan";
+      return `${o.name} ${o.list.length} kertaa: ${st(a.r)} → ${st(z.r)}, ${dir}${b!==z&&b!==a?` (paras ${st(b.r)} ${b.date.slice(8,10)}.${b.date.slice(5,7)}.)`:""}`; }).join("; ")}. Kuvaa kehitystä ja sen samanaikaisuutta muun datan kanssa. Älä ehdota painoja, toistoja tai ohjelmamuutoksia: ohjelma on käyttäjän tai valmentajan.`);
   }
   const PL=planStatusForRange(start,end);
   if(PL&&PL.planned) L.push(`Suunnitellut treenipäivät (viikkorytmi): ${PL.planned}, joista toteutui ${PL.completed}, muuttui ${PL.modified}, jäi väliin ${PL.skipped} ja ei kirjausta ${PL.unknown}. Ylimääräisiä treenejä ${PL.extra}.`);
@@ -5160,7 +5159,7 @@ function summaryFacts(start,end){
       d.setDate(d.getDate()+7); }
     L.push(`Viikoittain (alkupäivä): ${wk.join(" · ")}.`);
   }
-  return {lines:L, totalDays:C.n, logged:C.logged};
+  return {lines:L, totalDays:C.n, logged:C.logged, gym:GS.length};
 }
 
 function buildPeriodPrompt(start,end,rangeLabel,curr){
@@ -5172,10 +5171,11 @@ function buildPeriodPrompt(start,end,rangeLabel,curr){
   const dayLines=F.totalDays<=31?ue.map(e=>`  ${e.date} (${DAYS[new Date(e.date+"T00:00:00").getDay()]}): ${aiDayLine(e)}`).join("\n"):"";
   return `Kirjoita käyttäjälle kirjallinen yhteenveto hänen omasta seurantajaksostaan. Tavoite on, että hän näkee kokonaiskuvan ja oppii jotain, mitä ei huomaisi vain lukuja selaamalla. Pelkkä lukujen toistaminen lauseina ei riitä.
 
-RAKENNE (kolme kappaletta, kukin alkaa otsikkosanalla ja kaksoispisteellä, ei muuta muotoilua):
+RAKENNE (${F.gym?"neljä":"kolme"} kappaletta, kukin alkaa otsikkosanalla ja kaksoispisteellä, ei muuta muotoilua):
 Kokonaiskuva: 2–3 lyhyttä virkettä. Aloita tärkeimmästä: miten jakso meni suhteessa tavoitteisiin ja käynnissä olevaan kauteen. Jos kausi on annettu, tulkitse painon muutos sen tavoitetta vasten (esim. kehityskaudella nouseva paino on tavoitteen suuntainen). Enintään 3 lukua. Älä luettele kaikkia mittareita.
 Huomionarvoista: 2–3 asiaa, jotka erottuvat selvästi: muutos edelliseen jaksoon, tavoitteesta jääminen tai sen ylittäminen, poikkeava viikko, kivun kehitys. Kerro luvut, joihin havainto perustuu. Älä mainitse asioita, joissa ei ole eroa tai joiden otos on alle 3.
-Seurattavaa: 1–2 konkreettista asiaa seuraavalle jaksolle, muotoiltuna seurattavaksi asiaksi, ei käskyksi eikä treeni- tai terveysneuvoksi.
+${F.gym?`Salilla: 2–4 virkettä salitreeneistä rivien "Salitreenit" ja "Liikkeiden kehitys" perusteella. Kerro, mitkä liikkeet nousivat ja mitkä pysyivät ennallaan tai laskivat, sarjoina (esim. "Kyykky nousi 140 kg × 5:stä 150 kg × 5:een"). Nosta esiin selvimmät, älä luettele kaikkia. Jos liikkeen kehitys osuu samaan aikaan kuin muu jakson ilmiö (uni, kipu, poikkeava viikko, heikommin kulkeneet treenit), kerro samanaikaisuus. Älä ehdota painoja, toistoja tai ohjelmamuutoksia.
+`:""}Seurattavaa: 1–2 konkreettista asiaa seuraavalle jaksolle, muotoiltuna seurattavaksi asiaksi, ei käskyksi eikä treeni- tai terveysneuvoksi.
 
 SÄÄNNÖT:
 - Käytä vain alla olevia lukuja. Älä laske itse uusia keskiarvoja, äläkä keksi lukuja tai tapahtumia.
@@ -5184,7 +5184,7 @@ SÄÄNNÖT:
 - Jos jokin tieto puuttuu tai kirjauksia on vähän, sano se lyhyesti.
 - Ei lääketieteellisiä tulkintoja, ei tsemppaamista, ei geneerisiä hyvinvointineuvoja.
 - Kirjoita neutraalisti ilman puhuttelua, jotta tekstin voi jakaa sellaisenaan.
-- Pituus 90–160 sanaa. Lyhyempi on parempi kuin täytetty.
+- Pituus ${F.gym?"130–220":"90–160"} sanaa. Lyhyempi on parempi kuin täytetty.
 
 KIELI:
 - Huoliteltua, luontevaa suomen yleiskieltä. Yksi asia per virke. Subjekti ja verbi alkuun: "Treenejä oli viisi", ei "Jakso jäi treenien osalta tavoitteista".
@@ -5195,7 +5195,8 @@ KIELI:
 ESIMERKKI TYYLISTÄ (keksitty data, älä käytä sen lukuja):
 Kokonaiskuva: Kehityskauden viidennellä viikolla paino nousi tavoitteen suuntaisesti, 0,3 kg viikossa. Treenejä oli 4,5 viikossa, eli tavoite täyttyi. Uni jäi tavoitteesta.
 Huomionarvoista: Uni oli keskimäärin 6 h 40 min, ja tavoite 7 h täyttyi vain kolmena yönä kymmenestä. Palautuminen heikkeni edellisestä jaksosta 3,6:sta 3,2:een. Oikean hauiksen kipu on pysynyt tasolla 1/5 jo 19 päivää.
-Seurattavaa: Pysyykö painon nousu nykytahdissa. Toistuuko lyhyt uni myös seuraavalla jaksolla.
+${F.gym?`Salilla: Penkki nousi 100 kg × 5:stä 105 kg × 5:een. Maastaveto pysyi 180 kg × 3:ssa koko jakson, samoilla viikoilla kuin uni jäi lyhyeksi. Leuanvedossa toistot nousivat kahdeksasta kymmeneen.
+`:""}Seurattavaa: Pysyykö painon nousu nykytahdissa. Toistuuko lyhyt uni myös seuraavalla jaksolla.
 
 JAKSO: ${start} – ${end} (${F.totalDays} päivää)
 TAVOITTEET: ${goalsStr||"ei asetettu"}${prof.height?`\nPITUUS: ${prof.height} cm`:""}
