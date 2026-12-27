@@ -2548,7 +2548,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.305</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.306</span>
       </div>
     </div>
   </div>
@@ -2613,9 +2613,10 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.305", d:"joulukuu 2026", items:[
-    "Kirjaa avautuu kuluvaan päivään myös, kun sovellus palaa taustalta uutena päivänä. Ennen Android saattoi pitää sovelluksen muistissa, ja näkyviin jäi eilinen päivä. Sama tarkistus tehdään kerran minuutissa, jos sovellus on auki keskiyön yli. Saman päivän aikana valittu mennyt päivä pysyy ennallaan. Testi: test-dayroll.js.",
-    "Uudenvuoden yllätys (31.12. tai, jos sovellusta ei avattu aattona, 1.1.): kiitos kuluneesta vuodesta, vuoden treenit ja kirjauspäivät sekä ilotulitteet. Näkyy kerran laitteella, ei kesken treenin; yksi napautus sulkee, ja vuosikooste aukeaa samasta näkymästä. Vähennä liikettä -asetuksella pysähtynyt kuva. Testi: test-newyear.js."
+  {v:"2.18.306", d:"joulukuu 2026", items:[
+    "Treenin aktiivisen sarjan kilokenttä: luku mahtuu aina − ja + -nappien väliin. Sovitus mittasi luvun ilman tasalevyisiä numeroita, joten esim. 101,5 arvioitiin liian kapeaksi ja viimeinen numero leikkautui (isolla tekstikoolla ja 360 px:llä). Nyt mitataan samoin fonttiasetuksin kuin kentässä, eikä tekstikoko kasvata mittausta.",
+    "Kuvien jako (treeni, kuukausi, Trendit, viikko, mitat, vuosikooste) lähettää pelkän kuvan ilman otsikkoa. Android välitti otsikon tekstinä, ja osa viestisovelluksista (esim. Instagram-viestit, Messenger) jätti silloin kuvan pois tai hylkäsi jaon. Tiedostonimi kertoo edelleen, mistä kuva on.",
+    "Liikkeen Pienennä toimii myös, kun liikettä on juuri siirretty ⋯-valikon nuolilla. Ennen auki jäänyt valikko esti pienenemisen. Testi: test-gymfit.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7121,6 +7122,11 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"28.12.2026", items:[
+    "Treenissä kilot mahtuvat aina kokonaan kenttään, myös isolla tekstikoolla (esim. 101,5).",
+    "Liikkeen Pienennä toimii myös heti sen jälkeen, kun olet siirtänyt liikettä ylös tai alas.",
+    "Treenikuvan jako viestisovelluksiin (esim. Instagram, Messenger) lähettää nyt pelkän kuvan, mikä toimii luotettavammin."
+  ]},
   {d:"27.12.2026", items:[
     "Kun avaat Järkäleen uutena päivänä, Kirjaa näyttää aina kuluvan päivän. Ennen puhelin saattoi palauttaa taustalta edellisen päivän."
   ]},
@@ -10078,7 +10084,7 @@ function gAdjReps(sid,ei,ri,d){
 }
 // v2.18.241: täytettävänä oleva sarja (− / + -rivi) on aina näkymän isoimmalla: luku saa suurimman koon, joka mahtuu
 // nappien väliin (enintään noin 1,3 × muiden rivien koko), pienimmillään 12 px. Lasketaan luvun mukaan: 80 isona, 142,5 niin isona kuin mahtuu.
-const G_FIT_CV=document.createElement("canvas").getContext("2d");
+let G_FIT_SP=null;
 function gFitAdj(){ try{
   const els=document.querySelectorAll('#view-treeni :is(.kgw,.rpw) input.f'); if(!els.length) return;
   els.forEach(el=>{
@@ -10087,8 +10093,12 @@ function gFitAdj(){ try{
     const cs=getComputedStyle(el), base=other?parseFloat(getComputedStyle(other).fontSize):parseFloat(cs.fontSize)*1.25;
     const cap=Math.round(base*1.3*2)/2, txt=el.value||el.placeholder||"0";
     const free=el.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth)-3; if(free<=0) return; // clientWidth ei luotettava input-kentässä
-    G_FIT_CV.font=`${cs.fontWeight} 100px ${cs.fontFamily}`;
-    const w=G_FIT_CV.measureText(txt).width*1.04+(parseFloat(cs.letterSpacing)||0)*txt.length; // 4 %: tasalevyiset numerot
+    // v2.18.306: mitataan piilotetulla tekstillä samoin fonttiasetuksin (tasalevyiset numerot mukaan). Ennen canvas-mittaus
+    // ohitti tasalevyisyyden: "101,5":n ykköset arvioitiin kapeiksi, ja luku ylitti kentän (isolla tekstikoolla ja 360 px:llä).
+    const sp=G_FIT_SP||(G_FIT_SP=Object.assign(document.createElement("span"),{ariaHidden:"true"}));
+    if(!sp.isConnected){ sp.dataset.nots="1"; sp.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;transition:none!important;font-size:100px;"; document.documentElement.appendChild(sp); } // body:n ulkopuolella: sovituksen MutationObserver (body) ei käynnisty mittauksesta uudelleen
+    sp.style.fontFamily=cs.fontFamily; sp.style.fontWeight=cs.fontWeight; sp.style.fontVariantNumeric=cs.fontVariantNumeric; sp.style.fontFeatureSettings=cs.fontFeatureSettings; sp.style.letterSpacing="0px"; if(sp.textContent!==txt) sp.textContent=txt;
+    const w=sp.getBoundingClientRect().width*1.02+(parseFloat(cs.letterSpacing)||0)*txt.length;
     const px=Math.max(12,Math.min(cap,Math.floor(100*free/w*2)/2));
     el.dataset.nots="1"; el.style.setProperty("font-size",px+"px","important");
     // pitkä luku (esim. 103,75 tai 100 toistoa): saman liikkeen muut rivit samassa sarakkeessa enintään yhtä isoja
@@ -11149,10 +11159,10 @@ async function gShareImage(s,opt,blobP){
   const fname=`jarkale-treeni-${s.date}.png`;
   const file=new File([blob],fname,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title:`Treeni: ${s.dayName}`}); return; }
+    try{ await navigator.share({files:[file]}); return; }
     catch(e){ if(!e||e.name!=="NotAllowedError") throw e;
       if(!await jConfirm("Kuva on valmis.",{ok:"Jaa kuva",cancel:"Peruuta"})) return;
-      await navigator.share({files:[file],title:`Treeni: ${s.dayName}`}); return; }
+      await navigator.share({files:[file]}); return; }
   }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
   showSavedToast("Kuva tallennettu latauksiin");
@@ -11335,7 +11345,7 @@ async function gShareMonth(ym){
     else ym=c.curN?c.cur:c.prev; }
   if(!monthSessions(ym).length){ jAlert("Tältä kuukaudelta ei ole vielä treenejä."); return; }
   try{ const blob=await gMonthImage(ym), fname=`jarkale-${ym}.png`, file=new File([blob],fname,{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:`Treenit ${MTHS_INE[+ym.slice(5)-1]}`}); return; }
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; }
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
     showSavedToast("Kuva tallennettu latauksiin");
   }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
@@ -11402,9 +11412,9 @@ async function shareImage(o){ // o:{title,range,meta,value,sub,chart,legend,tabl
 async function shareBlob(blob,fname,title){
   const file=new File([blob],fname,{type:"image/png"});
   if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title}); return; }
+    try{ await navigator.share({files:[file]}); return; }
     catch(e){ if(e&&e.name==="AbortError") return; if(!e||e.name!=="NotAllowedError") throw e;
-      if(!await jConfirm("Kuva on valmis.",{ok:"Jaa kuva",cancel:"Peruuta"})) return; await navigator.share({files:[file],title}); return; }
+      if(!await jConfirm("Kuva on valmis.",{ok:"Jaa kuva",cancel:"Peruuta"})) return; await navigator.share({files:[file]}); return; }
   }
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
   showSavedToast("Kuva tallennettu latauksiin");
@@ -11839,7 +11849,7 @@ function gymSessionHTML(s){
     h+=`</div><div class="ex-act"><button onclick="gAddSet('${sid}',${ei})">+ Sarja</button>${ex.sets.length&&!ex.sets[ex.sets.length-1].done?`<button onclick="gRemoveSet('${sid}',${ei})">− Sarja</button>`:""}
       <button onclick="GU.note['${ex.id}']=!GU.note['${ex.id}'];renderGym()">${ex.userNote?"Huomio ✓":"Huomio"}</button>
       ${live&&!done.length?`<button onclick="gSkip('${sid}',${ei})">Ohita</button>`:""}
-      ${done.length&&live?`<button style="margin-left:auto" onclick="GU.expanded['${ex.id}']=false;G_FLASH.add('mini-${ex.id}');renderGym()">Pienennä</button>`:""}</div>`;
+      ${done.length&&live?`<button style="margin-left:auto" onclick="GU.expanded['${ex.id}']=false;if(GU.menu==='${ex.id}')GU.menu=null;G_FLASH.add('mini-${ex.id}');renderGym()">Pienennä</button>`:""}</div>`;
     if(done.length) h+=`<div class="ex-feel"><span>Tuntuma</span>${FEELS.map(f=>`<button class="${ex.feel===f.id?"on":""}${G_FLASH.has("feel-"+ex.id+"-"+f.id)?" pop":""}" aria-pressed="${ex.feel===f.id}" onclick="gFeel('${sid}',${ei},'${f.id}')">${f.l}</button>`).join("")}</div>`;
     if(GU.note[ex.id]||ex.userNote) h+=`<textarea class="g-note" rows="2" placeholder="Huomio liikkeestä (valinnainen)…" oninput="gNote('${sid}',${ei},this.value);this.nextElementSibling&&(this.nextElementSibling.disabled=!this.value.trim())">${esc(ex.userNote||"")}</textarea><button class="g-pinbtn" ${(ex.userNote||"").trim()?"":"disabled"} onclick="gPinFromNote('${sid}',${ei})">${ico("pin",14)} Kiinnitä liikkeeseen${exMeta(ex.key).pin?" (korvaa nykyisen)":""}</button>`;
     h+=`</div>`;
