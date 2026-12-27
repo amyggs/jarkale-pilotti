@@ -1214,6 +1214,14 @@ html.g-run #view-treeni{padding-bottom:96px!important;}
 .wrapov .wo-l{margin-top:12px;display:flex;flex-direction:column;gap:2px;}
 .wrapov .wo-l div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--bord);font-weight:700;font-size:16px;color:var(--text);}
 .wrapov .wo-l div span{color:var(--dim);font-weight:600;white-space:nowrap;}
+/* v2.18.305: uudenvuoden yllätys (31.12. ja 1.1.) */
+.nyov canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.nyov .wo-body{align-items:center;text-align:center;}
+.nyov .ny-y{font-weight:800;font-size:clamp(56px,20vw,88px);line-height:1;color:var(--orange);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.nyov .wo-t{max-width:30em;}
+.nyov .ny-n{margin-top:14px;font-weight:700;font-size:15px;color:var(--text);}
+.nyov .wo-nav{flex-direction:column;align-items:stretch;}
+.nyov .wo-nav .tr-go,.nyov .wo-nav .tr-pill{width:100%;flex:none;}
 .wrapov .wo-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;}
 .wrapov .wo-nav .tr-go{min-height:50px;flex:1;font-size:16px;}
 .wrapov .wo-nav .tr-pill{min-height:50px;min-width:50px;padding:0 18px;}
@@ -2540,7 +2548,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.304</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.305</span>
       </div>
     </div>
   </div>
@@ -2605,8 +2613,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.304", d:"joulukuu 2026", items:[
-    "Trendien kirjallinen yhteenveto tietää, jos jakso on kesken (esim. kuluva viikko): montako päivää on kulunut ja montako jäljellä. Se ei enää nosta treenien puuttumista havainnoksi tai vertaa keskeneräistä viikkoa viikkotavoitteeseen ja edelliseen kokonaiseen viikkoon. Testi: test-trainsec.js."
+  {v:"2.18.305", d:"joulukuu 2026", items:[
+    "Kirjaa avautuu kuluvaan päivään myös, kun sovellus palaa taustalta uutena päivänä. Ennen Android saattoi pitää sovelluksen muistissa, ja näkyviin jäi eilinen päivä. Sama tarkistus tehdään kerran minuutissa, jos sovellus on auki keskiyön yli. Saman päivän aikana valittu mennyt päivä pysyy ennallaan. Testi: test-dayroll.js.",
+    "Uudenvuoden yllätys (31.12. tai, jos sovellusta ei avattu aattona, 1.1.): kiitos kuluneesta vuodesta, vuoden treenit ja kirjauspäivät sekä ilotulitteet. Näkyy kerran laitteella, ei kesken treenin; yksi napautus sulkee, ja vuosikooste aukeaa samasta näkymästä. Vähennä liikettä -asetuksella pysähtynyt kuva. Testi: test-newyear.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7112,6 +7121,9 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"27.12.2026", items:[
+    "Kun avaat Järkäleen uutena päivänä, Kirjaa näyttää aina kuluvan päivän. Ennen puhelin saattoi palauttaa taustalta edellisen päivän."
+  ]},
   {d:"23.12.2026", items:[
     "Asetuksista on poistettu Treenityypit. Sama tieto näkyy jo ohjelman päivän nimessä, joten valikko oli turha. Aiemmat merkintäsi säilyvät.",
     "Jos käytät tekoälyanalyysiä, Trendien kirjallinen yhteenveto näkee nyt myös salitreenisi: mitä päiviä teit ja miten liikkeiden painot kehittyivät jakson aikana. Kuluvan viikon yhteenveto ottaa huomioon, että viikko on vielä kesken.",
@@ -11646,6 +11658,55 @@ async function wrapShare(){
     await shareBlob(blob,`jarkale-vuosi-${W.Y}.png`,`Vuosi ${W.Y}`);
   }catch(e){ if(e&&e.name==="AbortError") return; jAlert("Kuvan teko ei onnistunut."); }
 }
+// ═══ UUDENVUODEN YLLÄTYS (v2.18.305) ═══════════════════════════════
+// Kerran laitteella 31.12. tai, jos sovellusta ei avattu aattona, 1.1. Ei kesken treenin eikä ennen käyttöönottoa.
+// Ilotulitteet ~5 s piirtopinnalla; Vähennä liikettä -asetuksella pysähtynyt kuva. Yksi napautus sulkee.
+function nyYear(){ const t=today(); return t.slice(5)==="12-31"?+t.slice(0,4):t.slice(5)==="01-01"?+t.slice(0,4)-1:null; }
+function nyMaybe(){
+  const Y=nyYear(); if(!Y) return false;
+  if(navigator.webdriver&&!window.__NY_TEST) return false;             // automaattitestit: vain kun testi pyytää
+  try{ if(localStorage.getItem("seuranta-setup-done")!=="1"||localStorage.getItem("jarkale-ny-"+Y)) return false; }catch(_){ return false; }
+  if(document.hidden||document.getElementById("nyov")||document.getElementById("wrapov")||document.querySelector(".jdlg-ov,.jdlg"))  return false;
+  if(typeof activeSession==="function"&&activeSession()) return false;
+  nyOpen(Y); return true;
+}
+function nyOpen(Y){
+  try{ localStorage.setItem("jarkale-ny-"+Y,"1"); }catch(_){}
+  const W=wrapData(Y), pilot=document.documentElement.classList.contains("pilot"), eve=today().slice(5)==="12-31";
+  const parts=[]; if(W.n) parts.push(`${W.n} ${W.n===1?"treeni":"treeniä"}`); if(W.logged) parts.push(`${W.logged} ${W.logged===1?"kirjauspäivä":"kirjauspäivää"}`);
+  const o=document.createElement("div"); o.id="nyov"; o.className="wrapov nyov"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true"); o.setAttribute("aria-label","Hyvää uutta vuotta");
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div class="wo-top"><span></span><button class="wo-x" aria-label="Sulje">×</button></div>
+    <div class="wo-body"><div class="wo-sl">
+      <div class="ny-y">${Y+1}</div>
+      <h2 class="wo-h">${eve?"Kiitos vuodesta "+Y+"!":"Hyvää uutta vuotta!"}</h2>
+      <p class="wo-t">${eve?"Jokainen kirjattu treeni ja päivä on tallessa.":"Kiitos, että pidit kirjaa Järkäleessä."}${pilot?" Kiitos myös, että olit mukana pilotissa.":""} Tammikuussa sali täyttyy lupauksista. Sinulla on jo ohjelma, ja viime kerran luvut odottavat valmiina.</p>
+      ${parts.length?`<div class="ny-n">Vuosi ${Y}: ${parts.join(" ja ")}</div>`:""}
+    </div></div>
+    <div class="wo-nav"><button class="tr-go" data-a="close">${eve?"Hyvää uutta vuotta":"Kiitos, samoin"}</button>${W.ok?`<button class="tr-pill" data-a="wrap">Katso vuosi ${Y}</button>`:""}</div>`;
+  document.body.appendChild(o); void o.offsetWidth; o.classList.add("in");
+  o.addEventListener("click",e=>{ const a=e.target.closest("button[data-a]")?.dataset.a; nyClose(); if(a==="wrap") wrapOpen(Y); });
+  document.addEventListener("keydown",nyKey); haptic(12);
+  nyFireworks(o.querySelector("canvas"));
+}
+function nyKey(e){ if(e.key==="Escape") nyClose(); }
+function nyClose(){ const o=document.getElementById("nyov"); document.removeEventListener("keydown",nyKey); if(o){ o.remove(); return true; } return false; }
+function nyFireworks(cv){
+  if(!cv) return; const ctx=cv.getContext&&cv.getContext("2d"); if(!ctx) return;
+  const dpr=Math.min(2,window.devicePixelRatio||1), w=cv.clientWidth, h=cv.clientHeight; cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr);
+  const cs=getComputedStyle(document.documentElement), col=["--orange","--blue","--green","--text"].map(v=>cs.getPropertyValue(v).trim()).filter(Boolean);
+  const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const P=[]; const burst=(x,y,n)=>{ const c=col[(Math.random()*col.length)|0]||"#fc3"; for(let i=0;i<n;i++){ const a=Math.PI*2*i/n+Math.random()*.2, v=1.2+Math.random()*2.6; P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c}); } };
+  if(still){ for(let k=0;k<5;k++){ const x=w*(.15+.7*Math.random()), y=h*(.12+.3*Math.random()); const c=col[k%col.length]||"#fc3"; ctx.fillStyle=c; ctx.globalAlpha=.55;
+      for(let i=0;i<22;i++){ const a=Math.PI*2*i/22, r=26+Math.random()*30; ctx.beginPath(); ctx.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,1.8,0,7); ctx.fill(); } } ctx.globalAlpha=1; return; }
+  const t0=performance.now(); let next=0;
+  const f=t=>{ if(!cv.isConnected) return; const el=t-t0;
+    if(el<4200&&el>=next){ burst(w*(.15+.7*Math.random()),h*(.1+.35*Math.random()),38+((Math.random()*24)|0)); next=el+380+Math.random()*420; }
+    ctx.clearRect(0,0,w,h);
+    for(let i=P.length-1;i>=0;i--){ const q=P[i]; q.x+=q.vx; q.y+=q.vy; q.vy+=.035; q.vx*=.985; q.vy*=.985; q.l-=.011; if(q.l<=0){ P.splice(i,1); continue; }
+      ctx.globalAlpha=Math.max(0,q.l)*.9; ctx.fillStyle=q.c; ctx.beginPath(); ctx.arc(q.x,q.y,2.4,0,7); ctx.fill(); }
+    ctx.globalAlpha=1; if(el<4200||P.length) requestAnimationFrame(f); else ctx.clearRect(0,0,w,h); };
+  requestAnimationFrame(f);
+}
 function wrapCardHTML(){
   const Y=wrapYear(); if(!Y) return "";
   try{ if(localStorage.getItem("jarkale-wrap-"+Y)) return ""; }catch(_){ return ""; }
@@ -12881,6 +12942,7 @@ window.addEventListener("popstate",e=>{
   if(NAV_PENDING){ NAV_PENDING=false; NAV_LEN=jk; navUpdate(); return; }
   // Käyttäjän takaisin-ele: noustaan taso ylöspäin
   NAV_LEN=jk;
+  if(typeof nyClose==="function"&&nyClose()){ navUpdate(); return; }      // v2.18.305: uudenvuoden yllätys
   if(typeof wrapClose==="function"&&wrapClose()){ navUpdate(); return; }   // vuosikooste auki: takaisin sulkee sen
   if(S.tab==="treeni"&&GU.mode!=="home"){ gBack(); } // v2.18.184: sama paluu kuin Takaisin-napilla (liikkeen sivulta listan kohtaan)
   else if(S.tab!=="log") setTab("log");
@@ -13188,6 +13250,24 @@ if('serviceWorker' in navigator){
     document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&reloadPending&&!refreshing){ refreshing=true; window.location.reload(); } });
   });
 }
+
+// v2.18.305: Android pitää sovelluksen taustalla muistissa, joten käynnistys ei aina tapahdu uudelleen.
+// Kun sovellus palaa näkyviin (tai on auki keskiyön yli) uutena päivänä, Kirjaa siirtyy kuluvaan päivään.
+// Saman päivän aikana valittu mennyt päivä pysyy ennallaan.
+let DAY_SEEN=today();
+function dayRollover(){
+  const t=today(); if(t===DAY_SEEN) return false; DAY_SEEN=t;
+  flushPendingAutoSave();
+  S.date=t; S.showDatePicker=false; loadDayIntoForm(t);
+  renderAll(); if(S.tab==="treeni"&&typeof renderGym==="function") renderGym();
+  setTimeout(nyMaybe,600);
+  return true;
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") dayRollover(); });
+setTimeout(()=>{ try{ nyMaybe(); }catch(_){} },900);   // v2.18.305: uudenvuoden yllätys käynnistyksessä
+window.addEventListener("pageshow",dayRollover);
+window.addEventListener("focus",dayRollover);
+setInterval(()=>{ if(document.visibilityState==="visible") dayRollover(); },60e3);
 
 // Varmista ettei kesken kirjoitettu arvo katoa kun sivu suljetaan tai piilotetaan
 window.addEventListener('pagehide', flushPendingAutoSave);
