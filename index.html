@@ -2548,7 +2548,7 @@ html.ios-sa #app{bottom:auto;height:var(--ios-h,100%);}
 
       <div style="color:var(--dim);font-size:11px;text-align:center;line-height:1.7;padding:0 10px 16px">
         <span id="stg-foot-data"></span>
-        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.306</span>
+        <span style="color:var(--dim);font-weight:600">Pilotti v2.18.307</span>
       </div>
     </div>
   </div>
@@ -2613,10 +2613,9 @@ if(TS_K!==1) tsApply();
 // ═══ HISTORICAL DATA ═══════════════════════════════════════════
 const HIST_W=[];const HIST_S=[];const HIST_BP=[];const HIST_MEAS=[];const WEEK1=new Date("2020-01-01");
 const CHANGELOG=[
-  {v:"2.18.306", d:"joulukuu 2026", items:[
-    "Treenin aktiivisen sarjan kilokenttä: luku mahtuu aina − ja + -nappien väliin. Sovitus mittasi luvun ilman tasalevyisiä numeroita, joten esim. 101,5 arvioitiin liian kapeaksi ja viimeinen numero leikkautui (isolla tekstikoolla ja 360 px:llä). Nyt mitataan samoin fonttiasetuksin kuin kentässä, eikä tekstikoko kasvata mittausta.",
-    "Kuvien jako (treeni, kuukausi, Trendit, viikko, mitat, vuosikooste) lähettää pelkän kuvan ilman otsikkoa. Android välitti otsikon tekstinä, ja osa viestisovelluksista (esim. Instagram-viestit, Messenger) jätti silloin kuvan pois tai hylkäsi jaon. Tiedostonimi kertoo edelleen, mistä kuva on.",
-    "Liikkeen Pienennä toimii myös, kun liikettä on juuri siirretty ⋯-valikon nuolilla. Ennen auki jäänyt valikko esti pienenemisen. Testi: test-gymfit.js."
+  {v:"2.18.307", d:"tammikuu 2027", items:[
+    "Kuukausikuva samaan ilmeeseen kuin treenin jakokuva: otsakkeena tumma kuvakaistale (neutraali levypino), treenien määrä Archivo-fontilla ja kuukausi sen alla. Selitteessä yksi treenipäivä riviä kohden ja määrä oikeassa reunassa; pitkä nimi jatkuu toiselle riville (ennen loppu jäi pois).",
+    "Kuukausikuvan kalenterin värit: teeman korostusväri ja kiinteä hillitty sarja ilman punaista, joka luettiin epäonnistuneeksi päiväksi. Värit valitaan niin, että ne erottuvat toisistaan ja kortista, ja päivän numeron kontrasti on vähintään 4,5. Kuusnelosen vaalea teema saa tumman kortin värit. Pallojen pystysauma poistettu. Testi: test-month.js."
   ]},
 ];
 const TRAINING_TYPES=[
@@ -7122,6 +7121,9 @@ function setGender(val){
 // v2.18.111: pilotin Mitä uutta = vain käyttäjälle merkittävät muutokset päivittäin ryhmiteltynä (ei versioita, ei korjauslokia).
 // Julkaisun yhteydessä: lisää kohta tänne vain, jos pilotti huomaa muutoksen tai hyötyy siitä.
 const PILOT_CHANGELOG=[
+  {d:"1.1.2027", items:[
+    "Kuukausikuva on uudistettu: sama kuva-aihe ja iso otsikko kuin treenin jakokuvassa, selkeämpi luettelo treenipäivistä ja rauhallisemmat värit kalenterissa. Treeni → Tehdyt treenit → Jaa kuukausi."
+  ]},
   {d:"28.12.2026", items:[
     "Treenissä kilot mahtuvat aina kokonaan kenttään, myös isolla tekstikoolla (esim. 101,5).",
     "Liikkeen Pienennä toimii myös heti sen jälkeen, kun olet siirtänyt liikettä ylös tai alas.",
@@ -11270,14 +11272,19 @@ function monthSummary(ym){
     return g>0.005?{name,a,b,g}:null; }).filter(Boolean).sort((x,y)=>y.g-x.g).slice(0,3);
   return {ym,Y,M,dim,ss,byDay,types,order,days,count:ss.length,planned,prog};
 }
+// Ensimmäinen väri = teeman korostus, muut kiinteästä hillitystä sarjasta. Ei punaista: se luetaan epäonnistuneeksi päiväksi.
+// Sarjasta valitaan aina väri, joka erottuu parhaiten jo käytetyistä ja kortin taustasta. Vaalea/tumma kortin taustan mukaan (Kuusnelosen vaaleassa kortti on tumma).
 function monthDayColors(n,C){
-  // ensimmäinen väri = teeman korostus, muut kiertävät väriympyrää korostuksesta poispäin; vaalea/tumma teeman mukaan
-  const light=document.documentElement.getAttribute("data-theme")==="light";
-  const cv=document.createElement("canvas").getContext("2d"); cv.fillStyle=C.acc; const hex=cv.fillStyle;
-  let h0=0; if(/^#([0-9a-f]{6})$/i.test(hex)){ const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
-    h0=d?(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60:0; if(h0<0) h0+=360; }
-  const out=[C.acc]; const steps=[150,220,80,290,40];
-  for(let i=1;i<n;i++) out.push(`hsl(${Math.round((h0+steps[(i-1)%steps.length])%360)} ${light?62:70}% ${light?42:60}%)`);
+  const cv=document.createElement("canvas").getContext("2d");
+  const lab=c=>{ cv.fillStyle=c; const h=cv.fillStyle, m=/^#/.test(h)?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):h.match(/[\d.]+/g).slice(0,3).map(Number);
+    const [r,g,b]=m.map(v=>{ v/=255; return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4); });
+    const l=Math.cbrt(.4122*r+.5363*g+.0815*b), a=Math.cbrt(.2119*r+.6807*g+.1074*b), s=Math.cbrt(.0883*r+.2817*g+.63*b);
+    return [.2105*l+.7936*a-.0041*s,1.978*l-2.4286*a+.4506*s,.0259*l+.7828*a-.8087*s]; };
+  // sävyero painaa enemmän kuin vaaleusero, ettei viereen tule kahta saman sävyn väriä
+  const dist=(a,b)=>Math.hypot((a[0]-b[0])*.4,a[1]-b[1],a[2]-b[2]), surf=lab(C.surf);
+  const pool=(surf[0]>.6?["#2F6FC4","#1A7A71","#D39A1E","#7A55B8","#7C9A3A","#6B7686","#62B0D6"]:["#6FA8F0","#3FB8A8","#E3AE4C","#A98BEA","#A3C76A","#9AA5B4","#F0E2B8"]).map(c=>({c,l:lab(c)}));
+  const out=[C.acc], used=[surf,lab(C.acc)];
+  while(out.length<n&&pool.length){ const near=o=>Math.min(...used.map(u=>dist(u,o.l))); let k=0; pool.forEach((o,i)=>{ if(near(o)>near(pool[k])) k=i; }); const o=pool.splice(k,1)[0]; out.push(o.c); used.push(o.l); }
   return out;
 }
 async function gMonthImage(ym){
@@ -11289,21 +11296,26 @@ async function gMonthImage(ym){
   const FB=probe(".tr-row .n",'Manrope, system-ui, sans-serif'), FH=probe(".tr-h1",FB);
   const K=2.6, W=412, P=20, IW=W-2*P;
   const logo=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src="./icon-192.png?v=4"; });
+  const photo=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src="./treeni-muu.webp"; });
+  try{ await document.fonts.load('820 40px "Archivo"'); }catch(_){}
+  const FA='"Archivo", '+FH;
   const cols=monthDayColors(Math.max(1,MS.order.length),C), colOf=n=>cols[Math.max(0,MS.order.indexOf(n))%cols.length];
   const cv=document.createElement("canvas"), x=cv.getContext("2d");
-  const font=(w,sz,f)=>{ x.font=`${w} ${sz}px ${f}`; };
+  const font=(w,sz,f)=>{ x.font=`${w} ${sz}px ${f}`; if("fontStretch" in x) x.fontStretch=f===FA?"condensed":"normal"; };
   const wrap=(t,maxW)=>{ const out=[]; let line=""; String(t).split(/\s+/).forEach(wd=>{ const tst=line?line+" "+wd:wd; if(x.measureText(tst).width>maxW&&line){ out.push(line); line=wd; } else line=tst; }); if(line) out.push(line); return out.length?out:[""]; };
   const rr=(X,Y,w,h,r,fill)=>{ x.beginPath(); x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h); x.fillStyle=fill; x.fill(); };
   const render=Mm=>{
     const draw=!!Mm; let y=P; x.textBaseline="top"; x.textAlign="left";
     if(draw){ x.fillStyle=C.bg; x.fillRect(0,0,W,Mm.h); rr(P,Mm.cardY,IW,Mm.cardH,18,C.surf); }
-    if(draw&&logo) x.drawImage(logo,P,y,30,30);
-    font(800,18,FH); if(draw){ x.fillStyle=C.text; x.textBaseline="middle"; x.fillText("Järkäle",P+38,y+15); x.textBaseline="top"; }
-    y+=48;
-    font(800,40,FH); if(draw){ x.fillStyle=C.text; x.fillText(String(MS.count),P,y); } const cw=x.measureText(String(MS.count)).width;
-    font(800,20,FH); if(draw){ x.fillStyle=C.text; x.fillText(MS.count===1?"treeni":"treeniä",P+cw+10,y+4); }
-    font(600,15,FB); if(draw){ x.fillStyle=C.dim; x.fillText(`${MTHS_INE[MS.M-1]} ${MS.Y}`,P+cw+10,y+28); }
-    y+=54;
+    // otsake kuvakaistaleena kuten treenin jakokuvassa: määrä Archivo-fontilla ja kuukausi sen alla
+    const bh=190;
+    if(draw){ x.fillStyle="#000"; x.fillRect(0,0,W,bh);
+      if(photo){ const sc=Math.max(W/photo.width,bh/photo.height), dw=photo.width*sc, dh=photo.height*sc; x.drawImage(photo,W-dw,(bh-dh)/2,dw,dh); }
+      if(logo) x.drawImage(logo,P,P,30,30);
+      font(800,17,FH); x.fillStyle="#f3f2ee"; x.textBaseline="middle"; x.fillText("Järkäle",P+38,P+15);
+      x.textBaseline="alphabetic"; font(820,44,FA); x.fillText(`${MS.count} ${MS.count===1?"treeni":"treeniä"}.`,P,bh-44);
+      font(600,15,FB); x.fillStyle="#cfcec8"; x.fillText(`${MTHS_INE[MS.M-1]} ${MS.Y}`,P,bh-19); x.textBaseline="top"; }
+    y=bh+16;
     // v2.18.140: ei "15 / 18 suunniteltua" – vajaa luku näytti epäonnistumiselta, toteutuminen näkyy kalenterista
     if(MS.days!==MS.count){ font(600,14,FB); const t=tpvN(MS.days); if(draw){ x.fillStyle=C.text; x.fillText(t,P,y); } y+=24; }
     const cardY=y; y+=18;
@@ -11313,14 +11325,16 @@ async function gMonthImage(ym){
     const first=(new Date(MS.Y,MS.M-1,1).getDay()+6)%7, rows=Math.ceil((first+MS.dim)/7), td=today();
     for(let d=1;d<=MS.dim;d++){ const i=first+d-1, X=cx+cell*(i%7)+cell/2, Yc=y+Math.floor(i/7)*(r0*2+8)+r0, ds=`${MS.Y}-${String(MS.M).padStart(2,"0")}-${String(d).padStart(2,"0")}`, tr=MS.byDay[ds];
       if(draw){
-        if(tr){ const c1=colOf(tr[0]), c2=tr[1]?colOf(tr[1]):c1; x.beginPath(); x.arc(X,Yc,r0,Math.PI/2,Math.PI*1.5); x.fillStyle=c1; x.fill(); x.beginPath(); x.arc(X,Yc,r0,-Math.PI/2,Math.PI/2); x.fillStyle=c2; x.fill(); }
+        if(tr){ const c1=colOf(tr[0]), c2=tr[1]?colOf(tr[1]):c1; x.beginPath(); x.arc(X,Yc,r0,0,Math.PI*2); x.fillStyle=c1; x.fill(); if(c2!==c1){ x.beginPath(); x.arc(X,Yc,r0,-Math.PI/2,Math.PI/2); x.fillStyle=c2; x.fill(); } }
         font(tr?800:600,13,FB); x.textAlign="center"; x.textBaseline="middle"; x.fillStyle=tr?accentInkFor(colOf(tr[0])):C.dim; x.globalAlpha=tr?1:(ds>td?.35:.75); x.fillText(String(d),X,Yc+1); x.globalAlpha=1; x.textAlign="left"; x.textBaseline="top"; } }
     y+=rows*(r0*2+8)+8;
-    // selite: treenipäivä ja määrä
-    font(600,13,FB); let lx=cx, ly=y;
-    MS.order.forEach((n,i)=>{ const t=`${n} ${MS.types[n]}`, w=Math.min(x.measureText(t).width,cwid-18)+30; if(lx+w>cx+cwid&&lx>cx){ lx=cx; ly+=22; }
-      if(draw){ x.beginPath(); x.arc(lx+6,ly+8,6,0,Math.PI*2); x.fillStyle=cols[i%cols.length]; x.fill(); x.fillStyle=C.text; x.fillText(wrap(t,cwid-18)[0],lx+18,ly); } lx+=w; });
-    y=ly+(MS.order.length?28:0);
+    // selite: yksi treenipäivä riviä kohden, määrä oikeassa reunassa; pitkä nimi jatkuu seuraavalle riville
+    x.textBaseline="middle";
+    MS.order.forEach((n,i)=>{ font(600,14,FB); const L=wrap(n,cwid-18-34);
+      if(draw){ x.beginPath(); x.arc(cx+6,y+9,6,0,Math.PI*2); x.fillStyle=cols[i%cols.length]; x.fill(); x.fillStyle=C.text; L.forEach((l,k)=>x.fillText(l,cx+20,y+10+k*18));
+        font(700,14,FB); x.textAlign="right"; x.fillText(String(MS.types[n]),cx+cwid,y+10); x.textAlign="left"; }
+      y+=L.length*18+6; });
+    x.textBaseline="top"; y+=6;
     if(MS.prog.length){
       if(draw){ x.fillStyle=C.bord; x.globalAlpha=.6; x.fillRect(cx,y,cwid,1); x.globalAlpha=1; } y+=12;
       font(700,12,FB); if(draw){ x.fillStyle=C.dim; x.fillText("KEHITTYI",cx,y); } y+=22;
@@ -11336,7 +11350,7 @@ async function gMonthImage(ym){
   return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
 }
 function accentInkFor(c){ const cv=document.createElement("canvas").getContext("2d"); cv.fillStyle=c; const h=cv.fillStyle; if(!/^#/.test(h)) return "#000";
-  const L=[1,3,5].map(i=>{ let v=parseInt(h.slice(i,i+2),16)/255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }); const l=.2126*L[0]+.7152*L[1]+.0722*L[2]; return l>.36?"#111312":"#ffffff"; }
+  const L=[1,3,5].map(i=>{ let v=parseInt(h.slice(i,i+2),16)/255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); }); const l=.2126*L[0]+.7152*L[1]+.0722*L[2]; return (l+.05)/.056>1.05/(l+.05)?"#111312":"#ffffff"; }
 function monthChoices(){ const t=new Date(today()+"T00:00:00"), cur=today().slice(0,7), pv=new Date(t.getFullYear(),t.getMonth()-1,1), prev=`${pv.getFullYear()}-${String(pv.getMonth()+1).padStart(2,"0")}`;
   return {cur,prev,curN:monthSessions(cur).length,prevN:monthSessions(prev).length}; }
 async function gShareMonth(ym){
